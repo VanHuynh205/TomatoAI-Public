@@ -716,6 +716,46 @@ def test_cnn_gru_release_requires_passing_selection(
         release.build_manifest(root)
 
 
+def test_cnn_gru_release_exploratory_hold_opt_in_and_strict_enforcement(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, care_payload: dict[str, Any]
+) -> None:
+    release = importlib.import_module("desktop.release")
+    root = _build_cnn_gru_release_dir(tmp_path, monkeypatch, care_payload)
+    model = root / "_internal/model"
+    metadata_path = model / "leaf-classifier.json"
+    manifest_path = model / "cnn-gru-release.json"
+
+    def set_model_meta(**updates: Any) -> None:
+        metadata = json.loads(metadata_path.read_bytes())
+        metadata.update(updates)
+        write_json(metadata_path, metadata)
+        m = json.loads(manifest_path.read_bytes())
+        m["sha256"][metadata_path.name] = hashlib.sha256(
+            metadata_path.read_bytes()
+        ).hexdigest()
+        write_json(manifest_path, m)
+
+    # Without exploratory_hold=True, even explicit opt-in must reject.
+    set_model_meta(guardrail_passed=False, exploratory_hold=False)
+    with pytest.raises(ValueError, match="selection guardrail"):
+        release.build_manifest(root, allow_exploratory_hold=True)
+
+    # With exploratory_hold=True, default still rejects; opt-in seals and validates.
+    set_model_meta(guardrail_passed=False, exploratory_hold=True)
+    with pytest.raises(ValueError, match="selection guardrail"):
+        release.build_manifest(root)
+    manifest = release.build_manifest(root, allow_exploratory_hold=True)
+    assert manifest["exploratory_hold"] is True
+    write_json(root / release.MANIFEST_NAME, manifest)
+    assert release.validate_release(root) is None
+
+    # Tampering manifest exploratory_hold to False must fail validation.
+    manifest["exploratory_hold"] = False
+    write_json(root / release.MANIFEST_NAME, manifest)
+    with pytest.raises(ValueError, match="selection guardrail"):
+        release.validate_release(root)
+
+
 @pytest.mark.parametrize(
     "defect",
     [

@@ -4,12 +4,12 @@ Tomato Desktop nhận diện dấu hiệu bệnh trên ảnh lá cà chua bằng
 
 ## Bắt đầu trên máy mới
 
+- Mở [hướng dẫn chạy app EXE có sẵn](docs/SETUP_WINDOWS.md#chạy-app-có-sẵn) để tải `TomatoDesktop-Windows-x64-g2-v4.zip`, xác minh SHA-256 và mở ngay `TomatoDesktop\TomatoDesktop.exe` chạy sẵn `G2_v4_B_fresh384`.
 - Mở [hướng dẫn chạy từ mã nguồn](docs/SETUP_WINDOWS.md#chạy-từ-mã-nguồn) để tải gói trọng số G2-Leaf v4 (`TomatoDesktop-G2-v4-model.zip`), xác minh SHA-256 và chạy `./Start.ps1`.
-- Mở [hướng dẫn chạy app EXE có sẵn](docs/SETUP_WINDOWS.md#chạy-app-có-sẵn) nếu muốn dùng gói `TomatoDesktop.exe` đóng gói sẵn của mốc trước (`v0.1.0-g2-convnext-tiny-bigru`).
 - Mở [hướng dẫn phát triển và kiểm thử](docs/SETUP_WINDOWS.md#phát-triển-và-kiểm-thử) để build frontend, chạy kiểm thử hoặc tiếp tục phát triển tính năng.
 - Mở [hướng dẫn huấn luyện thêm và chạy benchmark](docs/SETUP_WINDOWS.md#huấn-luyện-thêm-và-chạy-benchmark-trên-máy-mới) để tái lập huấn luyện trên Colab/GPU và đo độ chính xác model sau khi train.
 
-Trọng số `G2_v4_B_fresh384` đã huấn luyện được phân phối dưới dạng ZIP qua GitHub Releases. Cây mã nguồn giữ nguyên đường dẫn module, tệp cấu hình, báo cáo từng đợt train, bộ script benchmark và kiểm thử. [GitHub Releases (`v0.2.0-g2-leaf-v4-fresh384`)](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.2.0-g2-leaf-v4-fresh384)
+Gói Windows (`TomatoDesktop.exe` tích hợp sẵn `G2_v4_B_fresh384`) và gói trọng số riêng đều được phân phối dưới dạng ZIP qua GitHub Releases. Cây mã nguồn giữ nguyên đường dẫn module, tệp cấu hình, báo cáo từng đợt train, bộ script benchmark và kiểm thử. [GitHub Releases (`v0.2.0-g2-leaf-v4-fresh384`)](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.2.0-g2-leaf-v4-fresh384)
 
 ## Tiếp tục phát triển và huấn luyện
 

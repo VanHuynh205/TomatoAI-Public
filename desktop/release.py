@@ -96,6 +96,7 @@ class _Manifest(BaseModel):
     api_version: Literal["1"]
     model_version: _Version
     knowledge_version: _Version
+    exploratory_hold: bool = Field(default=False, strict=True)
     dependencies: dict[_Version, _Version] = Field(min_length=1, max_length=1000)
     build_os: _BuildOS
     architecture: Literal["x64"]
@@ -281,7 +282,9 @@ def _frontend(internal: Path, files: dict[str, Path]) -> None:
                 raise ValueError("fixture frontend forbidden in release")
 
 
-def _release_metadata(root: Path, files: dict[str, Path]) -> dict[str, Any]:
+def _release_metadata(
+    root: Path, files: dict[str, Path], *, allow_exploratory_hold: bool = False
+) -> dict[str, Any]:
     dinov2 = f"_internal/model/{DINO_V2_MANIFEST}" in files
     cnn_gru = f"_internal/model/{CNN_GRU_MANIFEST}" in files
     if dinov2 and cnn_gru:
@@ -309,6 +312,7 @@ def _release_metadata(root: Path, files: dict[str, Path]) -> dict[str, Any]:
     internal = root / "_internal"
     _frontend(internal, files)
     dependencies = _dependencies(internal)
+    exploratory_hold = False
     if dinov2:
         if not {"transformers", "safetensors"} <= dependencies.keys():
             raise ValueError("bundled DINOv2 runtime is incomplete")
@@ -318,8 +322,13 @@ def _release_metadata(root: Path, files: dict[str, Path]) -> dict[str, Any]:
         if not {"safetensors", "numpy"} <= dependencies.keys():
             raise ValueError("bundled CNN-GRU runtime is incomplete")
         meta = validate_cnn_gru_export(internal / "model", require_trained=True)
+        raw_meta = _json(_read(internal / "model/leaf-classifier.json"))
+        is_exploratory = raw_meta.get("exploratory_hold") is True
         if not meta["guardrail_passed"]:
-            raise ValueError("CNN-GRU release requires a passed selection guardrail")
+            if allow_exploratory_hold and is_exploratory:
+                exploratory_hold = True
+            else:
+                raise ValueError("CNN-GRU release requires a passed selection guardrail")
         model_version = meta["model_version"]
         class_ids = CLASSES[:-1]
     else:
@@ -352,6 +361,7 @@ def _release_metadata(root: Path, files: dict[str, Path]) -> dict[str, Any]:
         "api_version": API_VERSION,
         "model_version": model_version,
         "knowledge_version": catalog.knowledge_version,
+        "exploratory_hold": exploratory_hold,
         "dependencies": dependencies,
     }
 
@@ -382,11 +392,15 @@ def validate_care_export(knowledge_dir: Path, sources_dir: Path) -> None:
             raise ValueError("care bundle differs from allowlisted source export")
 
 
-def build_manifest(release_dir: Path) -> dict[str, Any]:
+def build_manifest(
+    release_dir: Path, *, allow_exploratory_hold: bool = False
+) -> dict[str, Any]:
     """Describe a valid onedir candidate without writing to the install directory."""
     root = _root(release_dir)
     files = _files(root)
-    metadata = _release_metadata(root, files)
+    metadata = _release_metadata(
+        root, files, allow_exploratory_hold=allow_exploratory_hold
+    )
     validate_care_export(root / "_internal/knowledge", _CARE_SOURCES)
     if (
         platform.machine().lower() not in {"amd64", "x86_64"}
@@ -437,7 +451,9 @@ def validate_release(release_dir: Path) -> None:
     for name, expected in manifest.files.items():
         if _hash(files[name]) != expected:
             raise ValueError(f"manifest hash mismatch: {name}")
-    metadata = _release_metadata(root, files)
+    metadata = _release_metadata(
+        root, files, allow_exploratory_hold=manifest.exploratory_hold
+    )
     for key, expected in metadata.items():
         if getattr(manifest, key) != expected:
             raise ValueError(f"release {key} mismatch")
@@ -447,10 +463,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("build-manifest", "verify"))
     parser.add_argument("--directory", required=True, type=Path)
+    parser.add_argument("--allow-exploratory-hold", action="store_true")
     args = parser.parse_args(argv)
     try:
         if args.command == "build-manifest":
-            manifest = build_manifest(args.directory)
+            manifest = build_manifest(
+                args.directory,
+                allow_exploratory_hold=args.allow_exploratory_hold,
+            )
             # Existing releases stay immutable; rebuild into a new candidate directory.
             with (_root(args.directory) / MANIFEST_NAME).open(
                 "x", encoding="utf-8"

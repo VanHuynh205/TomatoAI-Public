@@ -45,11 +45,12 @@ Nếu báo thiếu bundle, kiểm tra đường dẫn `ai/artifacts/g2-leaf-v4-2
 
 ## Chạy app có sẵn
 
-Bản `v0.2.0` phát hành trọng số chạy từ mã nguồn (vì `desktop/release.py` yêu cầu `guardrail_passed: true` khi đóng gói EXE chính thức). Nếu cần mở nhanh tệp `TomatoDesktop.exe` không cần cài Python:
+1. Tải `TomatoDesktop-Windows-x64-g2-v4.zip` và `SHA256SUMS.txt` từ [Release `v0.2.0-g2-leaf-v4-fresh384`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.2.0-g2-leaf-v4-fresh384).
+2. Chạy `Get-FileHash .\TomatoDesktop-Windows-x64-g2-v4.zip -Algorithm SHA256`. Chuỗi băm phải trùng dòng mang cùng tên ZIP trong `SHA256SUMS.txt`.
+3. Giải nén toàn bộ ZIP và mở `TomatoDesktop\TomatoDesktop.exe`. Giữ `_internal/` và `release-manifest.json` cùng thư mục với EXE.
+4. Chọn ảnh PNG hoặc JPEG rồi bấm **Nhận diện**. Ứng dụng hiển thị nhãn mô hình `G2 · 30/11/2026` (`G2_v4_B_fresh384`, `384 px`) và tri thức `care-v1`.
 
-1. Tải `TomatoDesktop-Windows-x64-g2.zip` và `SHA256SUMS.txt` từ mốc [v0.1.0-g2-convnext-tiny-bigru](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.1.0-g2-convnext-tiny-bigru).
-2. Kiểm tra `Get-FileHash .\TomatoDesktop-Windows-x64-g2.zip -Algorithm SHA256` khớp `SHA256SUMS.txt`.
-3. Giải nén toàn bộ ZIP và mở `desktop/dist/field-guide-20261118/TomatoDesktop/TomatoDesktop.exe`. Giữ `_internal/` và `release-manifest.json` cùng thư mục với EXE.
+Windows có thể hiện cảnh báo nếu EXE chưa ký Authenticode. Đối chiếu nguồn tải và checksum trước khi quyết định chạy. Máy đã có WebView2 Evergreen có thể suy luận offline; các liên kết nguồn chăm sóc mở qua trình duyệt ngoài.
 
 ## Phát triển và kiểm thử
 
@@ -111,10 +112,13 @@ Kho mã nguồn chứa đầy đủ công cụ huấn luyện, hiệu chuẩn, �
      - `docs/progress/2026-12-01-g2-leaf-v4-1/eval_v4_1_benchmark.py` và `eval_v4_1_hold_diag.py` (chấm điểm guardrail và sàn tụt lùi cứng).
      - `docs/progress/2026-12-03-g2-leaf-v4-2/eval_v4_2_pilot_gate.py` và `eval_v4_2_fresh_baselines.py` (đánh giá 2-view FP32 trên `val_select`, `eval-fresh` và hiệu chuẩn kép).
 
-## Đóng gói Windows onedir (khi có model đạt `guardrail_passed: true`)
+## Đóng gói Windows onedir
 
 ```powershell
 & ./.venv-runtime/Scripts/python.exe -m PyInstaller desktop/app.spec
+# Với model đạt guardrail_passed: true:
 & ./.venv-runtime/Scripts/python.exe -m desktop.release build-manifest --directory dist/TomatoDesktop
+# Với model exploratory_hold: true (như G2_v4_B_fresh384):
+& ./.venv-runtime/Scripts/python.exe -m desktop.release build-manifest --directory dist/TomatoDesktop --allow-exploratory-hold
 & ./.venv-runtime/Scripts/python.exe -m desktop.release verify --directory dist/TomatoDesktop
 ```
