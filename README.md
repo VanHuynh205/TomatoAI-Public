@@ -1,27 +1,28 @@
 # Tomato Desktop
 
-Tomato Desktop nhận diện dấu hiệu bệnh trên ảnh lá cà chua bằng mô hình G2 ConvNeXt-Tiny + BiGRU. Ứng dụng chạy trên CPU Windows, xử lý ảnh tại máy và hiển thị thẻ chăm sóc tiếng Việt có nguồn.
+Tomato Desktop nhận diện dấu hiệu bệnh trên ảnh lá cà chua bằng mô hình **G2-Leaf v4 (`G2_v4_B_fresh384`, ConvNeXt-Tiny + Axial-BiGRU, `384 px`)**. Ứng dụng chạy trên CPU Windows, xử lý ảnh tại máy và hiển thị thẻ chăm sóc tiếng Việt có nguồn.
 
 ## Bắt đầu trên máy mới
 
-- Mở [hướng dẫn Windows](docs/SETUP_WINDOWS.md#chạy-app-có-sẵn) để tải, xác minh và chạy gói có `TomatoDesktop.exe`.
-- Mở [hướng dẫn chạy từ mã nguồn](docs/SETUP_WINDOWS.md#chạy-từ-mã-nguồn) để đặt bundle G2 và chạy `Start.ps1`.
-- Mở [hướng dẫn phát triển](docs/SETUP_WINDOWS.md#phát-triển-và-kiểm-thử) để build frontend, chạy kiểm thử hoặc đóng gói Windows.
+- Mở [hướng dẫn chạy từ mã nguồn](docs/SETUP_WINDOWS.md#chạy-từ-mã-nguồn) để tải gói trọng số G2-Leaf v4 (`TomatoDesktop-G2-v4-model.zip`), xác minh SHA-256 và chạy `./Start.ps1`.
+- Mở [hướng dẫn chạy app EXE có sẵn](docs/SETUP_WINDOWS.md#chạy-app-có-sẵn) nếu muốn dùng gói `TomatoDesktop.exe` đóng gói sẵn của mốc trước (`v0.1.0-g2-convnext-tiny-bigru`).
+- Mở [hướng dẫn phát triển và kiểm thử](docs/SETUP_WINDOWS.md#phát-triển-và-kiểm-thử) để build frontend, chạy kiểm thử hoặc tiếp tục phát triển tính năng.
+- Mở [hướng dẫn huấn luyện thêm và chạy benchmark](docs/SETUP_WINDOWS.md#huấn-luyện-thêm-và-chạy-benchmark-trên-máy-mới) để tái lập huấn luyện trên Colab/GPU và đo độ chính xác model sau khi train.
 
-State dict G2 đã huấn luyện và gói Windows được phân phối dưới dạng ZIP qua GitHub Releases. Cây mã nguồn giữ nguyên đường dẫn module, tệp cấu hình và kiểm thử. [GitHub Releases](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.1.0-g2-convnext-tiny-bigru)
+Trọng số `G2_v4_B_fresh384` đã huấn luyện được phân phối dưới dạng ZIP qua GitHub Releases. Cây mã nguồn giữ nguyên đường dẫn module, tệp cấu hình, báo cáo từng đợt train, bộ script benchmark và kiểm thử. [GitHub Releases (`v0.2.0-g2-leaf-v4-fresh384`)](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.2.0-g2-leaf-v4-fresh384)
 
-## Tiếp tục phát triển
+## Tiếp tục phát triển và huấn luyện
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| `ai/` | Model, runtime suy luận, huấn luyện, hiệu chuẩn và công cụ đánh giá |
+| `ai/` | Model, runtime suy luận, huấn luyện (`cnn_gru_train.py`), hiệu chuẩn (`calibration.py`), sàng lọc dữ liệu và công cụ benchmark |
 | `backend/` | API nội bộ, giới hạn đầu vào và catalog chăm sóc |
 | `desktop/` | Launcher Windows, build PyInstaller, thông báo thành phần và kiểm thử |
 | `frontend/` | React, TypeScript, OpenAPI types, kiểm thử và giao diện đã build |
 | `infra/knowledge/` | Catalog và đầu vào chăm sóc đã duyệt |
-| `tests/` | Kiểm thử AI và kiểm tra checkout Public |
-
-[Kế hoạch CNN/BiGRU](docs/superpowers/plans/2026-11-18-cnn-bigru-colab-training.md) và [kết quả benchmark](docs/experiments/cnn-bigru-benchmark-2026-11-18.md) mô tả cách chọn G2. [Bàn giao DINOv2 cho hướng video](docs/training/IMAGE_TO_VIDEO_HANDOFF.md) áp dụng cho bản DINOv2 trước đó.
+| `docs/experiments/` | Tổng hợp benchmark [G2-Leaf v1–v4.2](docs/experiments/g2-leaf-v4-benchmark-2026-12-03.md) và [mốc v1](docs/experiments/cnn-bigru-benchmark-2026-11-18.md) |
+| `docs/progress/` | Báo cáo chi tiết từng model, kinh nghiệm (`wave1-retro-lessons.md`), notebook Colab, cấu hình đăng ký và bộ script đánh giá độ chính xác |
+| `tests/` | Kiểm thử AI (`tests/ai/`), kiểm thử hợp đồng đóng gói/đánh giá và kiểm tra checkout Public (`tests/test_public_release.py`) |
 
 ## Giấy phép
 

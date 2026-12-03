@@ -40,8 +40,6 @@ class PredictorContract(Protocol):
 class Runtime:
     predictor: PredictorContract
     catalog: CareCatalog
-    ready: bool = True
-    reason: str | None = None
     slot: threading.Lock = field(default_factory=threading.Lock)
     workers: set[asyncio.Task[PredictResponse]] = field(default_factory=set)
     stopping: threading.Event = field(default_factory=threading.Event)
@@ -79,11 +77,12 @@ class Runtime:
                         warnings=[],
                     )
                 except Exception as error:
-                    self.ready = False
-                    self.reason = (
-                        "Mô hình không sẵn sàng. Vui lòng khởi động lại ứng dụng."
-                    )
-                    raise ApiError(503, "model_unavailable", self.reason) from error
+                    # One bad inference fails only this request; the next image may succeed.
+                    raise ApiError(
+                        503,
+                        "model_unavailable",
+                        "Mô hình chưa xử lý được ảnh này. Vui lòng thử lại.",
+                    ) from error
         finally:
             self.slot.release()
 
@@ -106,12 +105,12 @@ router = APIRouter(
 )
 async def health(request: Request) -> JSONResponse:
     runtime = cast(Runtime, request.app.state.runtime)
-    ready = runtime.ready and not runtime.stopping.is_set()
+    ready = not runtime.stopping.is_set()
     body = HealthResponse(
         ready=ready,
         model_version=runtime.predictor.model_version,
         knowledge_version=runtime.catalog.knowledge_version,
-        reason="Ứng dụng đang đóng." if runtime.stopping.is_set() else runtime.reason,
+        reason=None if ready else "Ứng dụng đang đóng.",
     )
     return JSONResponse(body.model_dump(), status_code=200 if ready else 503)
 
@@ -149,10 +148,8 @@ async def care(class_id: str, request: Request) -> CareResponse:
 )
 async def predict(request: Request) -> PredictResponse:
     runtime = cast(Runtime, request.app.state.runtime)
-    if not runtime.ready or runtime.stopping.is_set():
-        raise ApiError(
-            503, "model_unavailable", runtime.reason or "Mô hình không sẵn sàng."
-        )
+    if runtime.stopping.is_set():
+        raise ApiError(503, "model_unavailable", "Ứng dụng đang đóng.")
     if not runtime.slot.acquire(blocking=False):
         raise ApiError(
             429, "busy", "Ứng dụng đang nhận diện một ảnh. Vui lòng thử lại sau."

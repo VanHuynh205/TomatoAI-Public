@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-02T19:07:23.388111+00:00",
+  "inputs": {
+    "v4_manifest": {
+      "path": ".scratch/g2-leaf-v4-20261130/manifests/train-val-calib-v4.csv",
+      "sha256": "f3603f41c69c3948489bcfd48288cdec40aeb765fef7bdbff86412502fd0cd8a"
+    },
+    "v4_1_manifest": {
+      "path": ".scratch/g2-leaf-v4-1-20261201/manifests/train-val-calib-v4-1.csv",
+      "sha256": "7980f789bee50857b8de7151fc8ba4272873f8ca03edc759f2480a271bdbbd38"
+    },
+    "holdout_lock": {
+      "path": "docs/progress/2026-12-01-g2-leaf-v4-1/holdout-reference-lock-v4-1.json",
+      "items": 3793,
+      "sha256": "828d0b70783580ad247de21178c3bf4f684752bd43fa2d24431acda693f5f805"
+    },
+    "clean_allowlist": {
+      "path": "docs/progress/2026-12-03-g2-leaf-v4-2/v4-2-clean-allowlist.json",
+      "items": 342,
+      "sha256": "93505af2b864d86865ecb43f561c5e71c8fc6718a7968aecca48e7fece83ec29"
+    }
+  },
+  "manifests": {
+    "train_val_calib": {
+      "path": ".scratch/g2-leaf-v4-2-20261203/manifests/train-val-calib-v4-2.csv",
+      "rows": 17743,
+      "bytes": 12063092,
+      "sha256": "b5f209abafe3a68403d5684fa777f2dc8fa90a365eb4c5aad1544dd2b6deaff6",
+      "splits": {
+        "train": {
+          "row_count": 14658,
+          "by_class": {
+            "bacterial_spot": 1364,
+            "early_blight": 1540,
+            "healthy": 2708,
+            "late_blight": 1852,
+            "leaf_mold": 731,
+            "not_tomato_leaf": 3346,
+            "septoria_leaf_spot": 1360,
+            "spider_mites": 868,
+            "yellow_leaf_curl": 889
+          },
+          "by_domain": {
+            "controlled": 4902,
+            "field": 6784,
+            "greenhouse": 1623,
+            "mixed": 163,
+            "other": 142,
+            "soil_capture": 335,
+            "web": 709
+          },
+          "by_source": {
+            "barak_valley_tomato_2026": 826,
+            "chen_tomato_disease_2025": 355,
+            "eggplant_realfield_bd_2026": 300,
+            "fieldplant_v11": 767,
+            "ghana_ccmt": 822,
+            "hossain_v1": 921,
+            "imtiaz": 204,
+            "inat_pathogens_open": 11,
+            "inat_wikimedia_open_p1p2": 6,
+            "lb_inat_group_a": 3,
+            "lb_wikimedia_expanded": 1,
+            "leaf_fruit_swtt5wy2pr": 44,
+            "openimages_hands": 130,
+            "plantcity": 1777,
+            "plantdoc": 237,
+            "plantdoc_other_leaves": 320,
+            "plantseg_v7": 165,
+            "plantvillage": 2507,
+            "potato_bari_2026": 72,
+            "potato_stagewise_lb_2026": 783,
+            "potatomato_2026": 22,
+            "roboflow_1501_v2": 45,
+            "roboflow_ripeness_rotten": 21,
+            "roboflow_tfdd9": 32,
+            "scidb_multimodal_tomato_2026": 313,
+            "sheikh_v1": 1471,
+            "slif_brinjal_2026": 450,
+            "sls_inat_ccbync": 15,
+            "soilclass": 335,
+            "tomato_greenhouse_burusa": 200,
+            "wikimedia_hard_oos_distractors": 75,
+            "wikimedia_hard_oos_misc": 100,
+            "wikimedia_hard_oos_stem_flower": 57,
+            "wikimedia_tomato_p3p5": 7,
+            "wur_spidermite_v1": 1109,
+            "yeesi_tanzania_2022": 155
+          }
+        },
+        "val_select": {
+          "row_count": 1493,
+          "by_class": {
+            "bacterial_spot": 84,
+            "early_blight": 226,
+            "healthy": 291,
+            "late_blight": 91,
+            "leaf_mold": 220,
+            "not_tomato_leaf": 175,
+            "septoria_leaf_spot": 221,
+            "spider_mites": 55,
+            "yellow_leaf_curl": 130
+          },
+          "by_domain": {
+            "controlled": 445,
+            "field": 841,
+            "greenhouse": 2,
+            "mixed": 28,
+            "soil_capture": 56,
+            "web": 121
+          },
+          "by_source": {
+            "agmmu_v1_extension": 21,
+            "agmmu_v1_sls": 12,
+            "bapari_2025_v1": 161,
+            "fieldplant_v11": 76,
+            "ghana_ccmt": 217,
+            "imtiaz": 40,
+            "inat_alternaria_eb": 15,
+            "inat_sls_new": 5,
+            "lb_inat_group_a": 4,
+            "lb_wikimedia_expanded": 2,
+            "openimages_hands": 23,
+            "plantcity": 280,
+            "plantdoc": 41,
+            "plantdoc_other_leaves": 57,
+            "plantseg_v7": 28,
+            "plantvillage": 445,
+            "sls_inat_ccbync": 3,
+            "soilclass": 56,
+            "ucipm_tylcv_field": 3,
+            "us_extension_bs_galleries": 4
+          }
+        },
+        "val_calib": {
+          "row_count": 1592,
+          "by_class": {
+            "bacterial_spot": 63,
+            "early_blight": 144,
+            "healthy": 283,
+            "late_blight": 84,
+            "leaf_mold": 148,
+            "not_tomato_leaf": 476,
+            "septoria_leaf_spot": 217,
+            "spider_mites": 55,
+            "yellow_leaf_curl": 122
+          },
+          "by_domain": {
+            "controlled": 445,
+            "field": 924,
+            "mixed": 29,
+            "soil_capture": 72,
+            "web": 122
+          },
+          "by_source": {
+            "bapari_2025_v1": 159,
+            "fieldplant_v11": 76,
+            "ghana_ccmt": 223,
+            "imtiaz": 38,
+            "inat_hard_oos_distractors": 43,
+            "inat_hard_oos_insects": 25,
+            "inat_hard_oos_stem_flower": 24,
+            "inat_solanaceae_weeds": 70,
+            "makerere_ibean_field": 79,
+            "openimages_hands": 23,
+            "plantcity": 140,
+            "plantdoc": 42,
+            "plantdoc_other_leaves": 57,
+            "plantseg_v7": 29,
+            "plantvillage": 445,
+            "sls_inat_ccbync": 3,
+            "soilclass": 72,
+            "tom2024": 33,
+            "wikimedia_hard_oos_tools_pots_calib": 11
+          }
+        }
+      }
+    },
+    "oos_stress_inat_spots": {
+      "path": ".scratch/g2-leaf-v4-2-20261203/manifests/oos-stress-inat-spots.csv",
+      "rows": 55,
+      "bytes": 44892,
+      "sha256": "3dc8873b226fa20f4f2d062ab59afc1517c15f15d3318077ca566319188df5c8",
+      "row_count": 55,
+      "by_class": {
+        "not_tomato_leaf": 55
+      },
+      "by_domain": {
+        "field": 55
+      },
+      "by_source": {
+        "inat_nontomato_leaf_spots": 55
+      },
+      "by_pathogen_taxon": {
+        "Pseudoperonospora cubensis": 27,
+        "Septoria apiicola": 28
+      }
+    },
+    "eval_fresh_v4_2_supp": {
+      "path": ".scratch/g2-leaf-v4-2-20261203/manifests/eval-fresh-v4-2-supp.csv",
+      "rows": 342,
+      "bytes": 195933,
+      "sha256": "2e0bf4a99d3a0c22341d5a9108a70391dc23ff7a7f41dda5776b5077afab75b5",
+      "row_count": 342,
+      "by_class": {
+        "bacterial_spot": 16,
+        "early_blight": 14,
+        "healthy": 4,
+        "late_blight": 8,
+        "leaf_mold": 41,
+        "not_tomato_leaf": 240,
+        "septoria_leaf_spot": 6,
+        "spider_mites": 1,
+        "yellow_leaf_curl": 12
+      },
+      "by_domain": {
+        "field": 326,
+        "greenhouse": 16
+      },
+      "by_source": {
+        "agmmu_v1_lookalikes": 14,
+        "bugwood_ipm": 48,
+        "inat_fulvia_fulva_lm": 32,
+        "khetleaf_gujarat_2026": 240,
+        "uc_ipm": 2,
+        "uf_ifas_edis": 4,
+        "us_ext_diag_galleries": 2
+      },
+      "by_qa_flag": {
+        "clean": 326,
+        "clean_zero_stamp": 6,
+        "corner_id_stamp": 10
+      },
+      "bacterial_spot_by_qa_flag": {
+        "clean_zero_stamp": 6,
+        "corner_id_stamp": 10
+      }
+    }
+  },
+  "zero_overlap_proofs": {
+    "zero_overlap_train_vs_val_select": true,
+    "zero_overlap_train_vs_val_calib": true,
+    "zero_overlap_val_select_vs_val_calib": true,
+    "zero_overlap_train_val_calib_vs_oos_stress": true,
+    "zero_overlap_eval_fresh_vs_train_val_calib": true,
+    "zero_overlap_eval_fresh_vs_oos_stress": true,
+    "zero_overlap_all_vs_locked_holdouts": true,
+    "zero_pixel_overlap_eval_fresh_vs_locked_holdouts": true
+  },
+  "all_checks_passed": true
+}

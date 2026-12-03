@@ -1,0 +1,2335 @@
+{
+  "schema_version": 2,
+  "generated_utc": "2026-12-02T08:45:24.615497+00:00",
+  "passed": true,
+  "total_rows": 18731,
+  "selected_mode": "S1",
+  "val_select_mode": "exploratory_29_clean",
+  "promotion_eligible": false,
+  "min_bs_support": 25,
+  "mode_gate": {
+    "selected_mode": "S1",
+    "val_select_mode": "exploratory_29_clean",
+    "promotion_eligible": false,
+    "min_bs_support": 25,
+    "bs_nonlab_total": 29,
+    "bs_nonlab_sources": 3,
+    "bs_nonlab_max_source_share": 0.724138,
+    "bs_nonlab_by_source": {
+      "agmmu_v1_extension": 21,
+      "plantdoc": 4,
+      "us_extension_bs_galleries": 4
+    },
+    "s2_rejection_reasons": [
+      "s1_default_no_s2_rf_val_rows"
+    ]
+  },
+  "split_counts": {
+    "train": 15591,
+    "val_calib": 1647,
+    "val_select": 1493
+  },
+  "per_source_counts": {
+    "agmmu_v1_extension": 21,
+    "agmmu_v1_sls": 49,
+    "bapari_2025_v1": 320,
+    "barak_valley_tomato_2026": 826,
+    "chen_tomato_disease_2025": 355,
+    "deepweeds_field": 180,
+    "digigreen_ylcv_rem": 9,
+    "eggplant_realfield_bd_2026": 300,
+    "eppo_tylcv0_rem": 5,
+    "fieldplant_v11": 919,
+    "ghana_ccmt": 1262,
+    "hossain_v1": 921,
+    "ict_designed": 91,
+    "imtiaz": 282,
+    "inat_alternaria_eb": 76,
+    "inat_hard_oos_distractors": 43,
+    "inat_hard_oos_insects": 25,
+    "inat_hard_oos_stem_flower": 24,
+    "inat_nontomato_leaf_spots": 153,
+    "inat_pathogens_open": 11,
+    "inat_sls_new": 19,
+    "inat_solanaceae_weeds": 200,
+    "inat_wikimedia_open_p1p2": 6,
+    "lb_inat_group_a": 7,
+    "lb_wikimedia_expanded": 3,
+    "leaf_fruit_swtt5wy2pr": 44,
+    "makerere_ibean_field": 79,
+    "openimages_hands": 176,
+    "plantcity": 2197,
+    "plantdoc": 320,
+    "plantdoc_other_leaves": 434,
+    "plantseg_v7": 222,
+    "plantvillage": 3397,
+    "potato_bari_2026": 72,
+    "potato_stagewise_lb_2026": 783,
+    "potatomato_2026": 22,
+    "roboflow_1501_v2": 45,
+    "roboflow_ripeness_rotten": 21,
+    "roboflow_tfdd9": 32,
+    "scidb_multimodal_tomato_2026": 313,
+    "shabrina_potato_field_2024": 177,
+    "sheikh_v1": 1471,
+    "slif_brinjal_2026": 450,
+    "sls_inat_ccbync": 21,
+    "soilclass": 463,
+    "tom2024": 33,
+    "tomato_greenhouse_burusa": 200,
+    "tomatoyolo12_crops": 131,
+    "ucipm_tylcv_field": 3,
+    "us_extension_bs_galleries": 4,
+    "wikimedia_hard_oos_distractors": 75,
+    "wikimedia_hard_oos_misc": 100,
+    "wikimedia_hard_oos_stem_flower": 57,
+    "wikimedia_hard_oos_tools_pots_calib": 11,
+    "wikimedia_tomato_p3p5": 7,
+    "wur_spidermite_v1": 1109,
+    "yeesi_tanzania_2022": 155
+  },
+  "per_class_counts": {
+    "bacterial_spot": 1634,
+    "early_blight": 1971,
+    "healthy": 3282,
+    "late_blight": 2027,
+    "leaf_mold": 1099,
+    "not_tomato_leaf": 4637,
+    "septoria_leaf_spot": 1857,
+    "spider_mites": 978,
+    "yellow_leaf_curl": 1246
+  },
+  "per_domain_counts": {
+    "controlled": 5854,
+    "field": 9446,
+    "greenhouse": 1654,
+    "mixed": 220,
+    "other": 142,
+    "soil_capture": 463,
+    "web": 952
+  },
+  "per_split_class_domain_counts": {
+    "train": {
+      "bacterial_spot:controlled": 692,
+      "bacterial_spot:field": 527,
+      "bacterial_spot:greenhouse": 230,
+      "bacterial_spot:web": 38,
+      "early_blight:controlled": 816,
+      "early_blight:field": 708,
+      "early_blight:mixed": 44,
+      "early_blight:web": 33,
+      "healthy:controlled": 793,
+      "healthy:field": 1317,
+      "healthy:greenhouse": 592,
+      "healthy:web": 6,
+      "late_blight:controlled": 960,
+      "late_blight:field": 763,
+      "late_blight:greenhouse": 34,
+      "late_blight:mixed": 23,
+      "late_blight:web": 72,
+      "leaf_mold:controlled": 314,
+      "leaf_mold:field": 292,
+      "leaf_mold:greenhouse": 50,
+      "leaf_mold:mixed": 36,
+      "leaf_mold:web": 39,
+      "not_tomato_leaf:field": 2804,
+      "not_tomato_leaf:greenhouse": 200,
+      "not_tomato_leaf:other": 142,
+      "not_tomato_leaf:soil_capture": 335,
+      "not_tomato_leaf:web": 450,
+      "septoria_leaf_spot:controlled": 315,
+      "septoria_leaf_spot:field": 1015,
+      "septoria_leaf_spot:mixed": 26,
+      "septoria_leaf_spot:web": 63,
+      "spider_mites:controlled": 312,
+      "spider_mites:field": 39,
+      "spider_mites:greenhouse": 517,
+      "yellow_leaf_curl:controlled": 762,
+      "yellow_leaf_curl:field": 161,
+      "yellow_leaf_curl:greenhouse": 29,
+      "yellow_leaf_curl:mixed": 34,
+      "yellow_leaf_curl:web": 8
+    },
+    "val_calib": {
+      "bacterial_spot:controlled": 56,
+      "bacterial_spot:web": 7,
+      "early_blight:controlled": 56,
+      "early_blight:field": 73,
+      "early_blight:mixed": 8,
+      "early_blight:web": 7,
+      "healthy:controlled": 56,
+      "healthy:field": 226,
+      "healthy:web": 1,
+      "late_blight:controlled": 56,
+      "late_blight:field": 15,
+      "late_blight:mixed": 5,
+      "late_blight:web": 8,
+      "leaf_mold:controlled": 56,
+      "leaf_mold:field": 80,
+      "leaf_mold:mixed": 6,
+      "leaf_mold:web": 6,
+      "not_tomato_leaf:field": 379,
+      "not_tomato_leaf:soil_capture": 72,
+      "not_tomato_leaf:web": 80,
+      "septoria_leaf_spot:controlled": 55,
+      "septoria_leaf_spot:field": 146,
+      "septoria_leaf_spot:mixed": 5,
+      "septoria_leaf_spot:web": 11,
+      "spider_mites:controlled": 55,
+      "yellow_leaf_curl:controlled": 55,
+      "yellow_leaf_curl:field": 60,
+      "yellow_leaf_curl:mixed": 5,
+      "yellow_leaf_curl:web": 2
+    },
+    "val_select": {
+      "bacterial_spot:controlled": 55,
+      "bacterial_spot:field": 23,
+      "bacterial_spot:greenhouse": 2,
+      "bacterial_spot:web": 4,
+      "early_blight:controlled": 56,
+      "early_blight:field": 157,
+      "early_blight:mixed": 7,
+      "early_blight:web": 6,
+      "healthy:controlled": 56,
+      "healthy:field": 233,
+      "healthy:web": 2,
+      "late_blight:controlled": 56,
+      "late_blight:field": 23,
+      "late_blight:mixed": 4,
+      "late_blight:web": 8,
+      "leaf_mold:controlled": 56,
+      "leaf_mold:field": 150,
+      "leaf_mold:mixed": 7,
+      "leaf_mold:web": 7,
+      "not_tomato_leaf:field": 39,
+      "not_tomato_leaf:soil_capture": 56,
+      "not_tomato_leaf:web": 80,
+      "septoria_leaf_spot:controlled": 55,
+      "septoria_leaf_spot:field": 151,
+      "septoria_leaf_spot:mixed": 4,
+      "septoria_leaf_spot:web": 11,
+      "spider_mites:controlled": 55,
+      "yellow_leaf_curl:controlled": 56,
+      "yellow_leaf_curl:field": 65,
+      "yellow_leaf_curl:mixed": 6,
+      "yellow_leaf_curl:web": 3
+    }
+  },
+  "locked_4_classes_verified": true,
+  "historical_train_blocks_verified": {
+    "wur_sm_train": 517,
+    "plantcity_bs_train": 399,
+    "scidb_bs_train": 230,
+    "scidb_lm_train": 50,
+    "scidb_lb_train": 33
+  },
+  "bapari_policy": {
+    "split_counts": {
+      "val_calib": 159,
+      "val_select": 161
+    },
+    "bs_rows_remaining": 0,
+    "ylc_val_select": 62,
+    "ylc_val_calib": 60,
+    "cross_split_sift_pairs": 0
+  },
+  "val_select_with_and_without_bapari": {
+    "with_bapari": {
+      "total": 1493,
+      "by_class": {
+        "bacterial_spot": 84,
+        "early_blight": 226,
+        "healthy": 291,
+        "late_blight": 91,
+        "leaf_mold": 220,
+        "not_tomato_leaf": 175,
+        "septoria_leaf_spot": 221,
+        "spider_mites": 55,
+        "yellow_leaf_curl": 130
+      },
+      "nonlab_by_class": {
+        "bacterial_spot": 29,
+        "early_blight": 170,
+        "healthy": 235,
+        "late_blight": 35,
+        "leaf_mold": 164,
+        "not_tomato_leaf": 175,
+        "septoria_leaf_spot": 166,
+        "yellow_leaf_curl": 74
+      }
+    },
+    "without_bapari": {
+      "total": 1332,
+      "by_class": {
+        "bacterial_spot": 84,
+        "early_blight": 226,
+        "healthy": 204,
+        "late_blight": 91,
+        "leaf_mold": 220,
+        "not_tomato_leaf": 175,
+        "septoria_leaf_spot": 209,
+        "spider_mites": 55,
+        "yellow_leaf_curl": 68
+      },
+      "nonlab_by_class": {
+        "bacterial_spot": 29,
+        "early_blight": 170,
+        "healthy": 148,
+        "late_blight": 35,
+        "leaf_mold": 164,
+        "not_tomato_leaf": 175,
+        "septoria_leaf_spot": 154,
+        "yellow_leaf_curl": 12
+      }
+    }
+  },
+  "val_calib_with_and_without_bapari": {
+    "with_bapari": {
+      "total": 1647,
+      "by_class": {
+        "bacterial_spot": 63,
+        "early_blight": 144,
+        "healthy": 283,
+        "late_blight": 84,
+        "leaf_mold": 148,
+        "not_tomato_leaf": 531,
+        "septoria_leaf_spot": 217,
+        "spider_mites": 55,
+        "yellow_leaf_curl": 122
+      },
+      "nonlab_by_class": {
+        "bacterial_spot": 7,
+        "early_blight": 88,
+        "healthy": 227,
+        "late_blight": 28,
+        "leaf_mold": 92,
+        "not_tomato_leaf": 531,
+        "septoria_leaf_spot": 162,
+        "yellow_leaf_curl": 67
+      }
+    },
+    "without_bapari": {
+      "total": 1488,
+      "by_class": {
+        "bacterial_spot": 63,
+        "early_blight": 144,
+        "healthy": 197,
+        "late_blight": 84,
+        "leaf_mold": 148,
+        "not_tomato_leaf": 531,
+        "septoria_leaf_spot": 204,
+        "spider_mites": 55,
+        "yellow_leaf_curl": 62
+      },
+      "nonlab_by_class": {
+        "bacterial_spot": 7,
+        "early_blight": 88,
+        "healthy": 141,
+        "late_blight": 28,
+        "leaf_mold": 92,
+        "not_tomato_leaf": 531,
+        "septoria_leaf_spot": 149,
+        "yellow_leaf_curl": 7
+      }
+    }
+  },
+  "val_calib_counts": {
+    "total_neg": 531,
+    "hard_oos_total": 340,
+    "hard_oos_buckets": {
+      "F": 33,
+      "S": 24,
+      "M": 170,
+      "X": 113
+    },
+    "nonlab_bs_by_source": {
+      "plantdoc": 7
+    },
+    "nonlab_bs_total": 7,
+    "low_bs_nonlab_coverage_note": "After removing 5 bapari_2025_v1 BS rows from val_calib, only 7 plantdoc non-lab BS rows remain in val_calib; report BS non-lab calibration coverage caveat explicitly."
+  },
+  "hard_oos_inat_independent_disjointness": {
+    "inat_nontomato_leaf_spots": {
+      "obs_id": {
+        "train_unique": 91,
+        "val_calib_unique": 55,
+        "intersection": 0
+      },
+      "session_group": {
+        "train_unique": 84,
+        "val_calib_unique": 55,
+        "intersection": 0
+      },
+      "pathogen_taxon": {
+        "train_unique": 4,
+        "val_calib_unique": 2,
+        "intersection": 0
+      }
+    },
+    "inat_solanaceae_weeds": {
+      "obs_id": {
+        "train_unique": 130,
+        "val_calib_unique": 70,
+        "intersection": 0
+      },
+      "session_group": {
+        "train_unique": 122,
+        "val_calib_unique": 69,
+        "intersection": 0
+      },
+      "host_taxon": {
+        "train_unique": 2,
+        "val_calib_unique": 2,
+        "intersection": 0
+      }
+    }
+  },
+  "holdout_hash_overlap": 0,
+  "missing_license_or_attribution": 0,
+  "v4_baseline_rows": 17665,
+  "dropped_bapari_bs_rows": 26,
+  "dropped_bapari_ylc_rows": 105,
+  "added_v4_1_rows": 1197,
+  "manifest_csv": ".scratch/g2-leaf-v4-1-20261201/manifests/train-val-calib-v4-1.csv",
+  "manifest_sha256": "7980f789bee50857b8de7151fc8ba4272873f8ca03edc759f2480a271bdbbd38",
+  "sampler_v4_1_audit": {
+    "schema_version": 1,
+    "v4_recipe": {
+      "samples": 5760,
+      "caps": {
+        "field": 1.6,
+        "greenhouse": 0.45,
+        "other": 1.5,
+        "controlled": 1.15,
+        "negative": 1.05
+      },
+      "domain_shares": {
+        "field": 0.6,
+        "greenhouse": 0.12,
+        "controlled": 0.18,
+        "other": 0.1
+      },
+      "max_class_ratio": 1.05,
+      "max_source_share": 0.45,
+      "max_domain_shares": {
+        "greenhouse": 0.35
+      }
+    },
+    "v4_1_recipe": {
+      "samples": 5760,
+      "caps": {
+        "field": 1.6,
+        "greenhouse": 0.45,
+        "other": 1.5,
+        "controlled": 1.15,
+        "negative": 1.05
+      },
+      "domain_shares": {
+        "field": 0.58,
+        "greenhouse": 0.12,
+        "controlled": 0.22,
+        "other": 0.08
+      },
+      "max_class_ratio": 1.05,
+      "max_source_share": 0.45,
+      "max_domain_shares": {
+        "greenhouse": 0.35
+      },
+      "source_cap_transfer_order": [
+        "other",
+        "greenhouse",
+        "field",
+        "controlled"
+      ],
+      "per_class_caps": {
+        "bacterial_spot": {
+          "greenhouse": 1.0
+        },
+        "yellow_leaf_curl": {
+          "greenhouse": 1.0
+        }
+      },
+      "per_class_max_domain_shares": {
+        "bacterial_spot": {
+          "greenhouse": 0.36,
+          "controlled": 0.3
+        },
+        "yellow_leaf_curl": {
+          "greenhouse": 0.2
+        }
+      },
+      "per_class_max_source_share": {
+        "bacterial_spot": 0.35,
+        "septoria_leaf_spot": 0.35
+      }
+    },
+    "v4_summary": {
+      "train_rows": 14658,
+      "samples": 5760,
+      "weight_sum": 5760.000000000001,
+      "weight_sum_abs_err": 9.094947017729282e-13,
+      "max_abs_delta": 5.26245713672338e-14,
+      "deltas_by_class": {
+        "bacterial_spot": 2.3314683517128016e-14,
+        "early_blight": -5.26245713672338e-14,
+        "late_blight": -2.675637489346663e-14,
+        "leaf_mold": -1.321165399303945e-14,
+        "septoria_leaf_spot": 6.661338147750917e-15,
+        "spider_mites": 2.2204460492502885e-14,
+        "yellow_leaf_curl": 4.6629367034256464e-15,
+        "healthy": 4.929390229335573e-14,
+        "not_tomato_leaf": -4.773959005888184e-15
+      }
+    },
+    "v4_1_summary": {
+      "train_rows": 15591,
+      "samples": 5760,
+      "weight_sum": 5760.0,
+      "weight_sum_abs_err": 0.0,
+      "max_abs_delta": 4.0856207306206594e-14,
+      "deltas_by_class": {
+        "bacterial_spot": 6.661338147750937e-16,
+        "early_blight": 3.1086244689504336e-15,
+        "late_blight": 2.8865798640253654e-14,
+        "leaf_mold": 1.5321077739827044e-14,
+        "septoria_leaf_spot": 8.215650382226125e-15,
+        "spider_mites": 2.2204460492502885e-14,
+        "yellow_leaf_curl": -6.883382752675994e-15,
+        "healthy": -1.5099033134902243e-14,
+        "not_tomato_leaf": -4.0856207306206594e-14
+      }
+    },
+    "positive_weight_check": {
+      "total_train_rows": 15591,
+      "positive_weight_rows": 15591,
+      "zero_or_negative_rows": 0,
+      "min_weight": 0.03912515964240102,
+      "new_train_rows_total": 933,
+      "new_train_rows_positive": 933,
+      "new_train_rows_min_weight": 0.1637176331130033,
+      "all_positive": true
+    },
+    "key_metrics": {
+      "max_abs_delta": {
+        "v4": 5.26245713672338e-14,
+        "v4_1": 4.0856207306206594e-14
+      },
+      "weight_sum": {
+        "v4": 5760.000000000001,
+        "v4_1": 5760.0
+      },
+      "bs_nonlab_draws": {
+        "v4": 347.57,
+        "v4_1": 539.14
+      },
+      "bs_nonlab_share": {
+        "v4": 0.543078,
+        "v4_1": 0.842406
+      },
+      "bs_controlled_draws": {
+        "v4": 292.43,
+        "v4_1": 100.86
+      },
+      "bs_controlled_share": {
+        "v4": 0.456922,
+        "v4_1": 0.157594
+      },
+      "bs_greenhouse_draws_report_only": {
+        "v4": 103.5,
+        "v4_1": 214.3
+      },
+      "bs_greenhouse_share_report_only": {
+        "v4": 0.161719,
+        "v4_1": 0.334844
+      },
+      "spider_mites_greenhouse_draws": {
+        "v4": 224.0,
+        "v4_1": 224.0
+      },
+      "spider_mites_greenhouse_share": {
+        "v4": 0.35,
+        "v4_1": 0.35
+      },
+      "ylc_nonlab_draws": {
+        "v4": 260.371,
+        "v4_1": 302.32
+      },
+      "ylc_nonlab_share": {
+        "v4": 0.40683,
+        "v4_1": 0.472375
+      },
+      "sls_field_draws": {
+        "v4": 426.327273,
+        "v4_1": 439.272727
+      },
+      "sls_field_source_shares": {
+        "v4": {
+          "ghana_ccmt": 0.460594,
+          "inat_pathogens_open": 0.022518,
+          "plantcity": 0.460594,
+          "sls_inat_ccbync": 0.056295
+        },
+        "v4_1": {
+          "agmmu_v1_sls": 0.134768,
+          "ghana_ccmt": 0.354305,
+          "inat_pathogens_open": 0.021854,
+          "inat_sls_new": 0.050993,
+          "plantcity": 0.354305,
+          "sls_inat_ccbync": 0.054636,
+          "tomatoyolo12_crops": 0.029139
+        }
+      },
+      "sls_field_max_source_share": {
+        "v4": 0.460594,
+        "v4_1": 0.354305
+      },
+      "sls_field_soft_cap_note": "Option A accepted: exact Astra-approved v4.1 recipe unchanged; per_class_max_source_share['septoria_leaf_spot']=0.35 is a soft cap per Plan Section 4.2. ghana_ccmt and plantcity each dropped from 46.0594% (v4) to 35.4305% (-10.63 pp) because 59 post-QA SLS field additions (37 agmmu_v1_sls + 14 inat_sls_new + 8 tomatoyolo12_crops) plus 21 historical small-source rows cap at 80*1.6=128.0 draws, and a 17.454545-draw transfer from 'other' brings SLS field to 439.272727 draws (+3.781818 soft-relaxation split evenly between ghana_ccmt and plantcity)."
+    },
+    "gates": {
+      "max_abs_delta_le_0_0001": true,
+      "weight_sum_within_1e_6": true,
+      "bs_nonlab_ge_0_75": true,
+      "bs_controlled_le_0_25": true,
+      "spider_mites_greenhouse_le_0_35": true,
+      "sls_field_max_source_share_le_0_36": true,
+      "all_train_rows_positive_weight": true,
+      "all_passed": true,
+      "violations": []
+    },
+    "class_domain_source_table": {
+      "bacterial_spot": {
+        "v4_draws": 640.0,
+        "v4_1_draws": 640.0,
+        "delta_draws": -0.0,
+        "domains": {
+          "controlled": {
+            "v4_count": 692,
+            "v4_1_count": 692,
+            "v4_draws": 292.43,
+            "v4_1_draws": 100.86,
+            "delta_draws": -191.57,
+            "v4_class_share": 0.456922,
+            "v4_1_class_share": 0.157594,
+            "sources": {
+              "hossain_v1": {
+                "v4_count": 376,
+                "v4_1_count": 376,
+                "v4_draws": 145.065,
+                "v4_1_draws": 49.28,
+                "delta_draws": -95.785,
+                "v4_domain_share": 0.496067,
+                "v4_1_domain_share": 0.488598,
+                "v4_class_share": 0.226664,
+                "v4_1_class_share": 0.077
+              },
+              "plantseg_v7": {
+                "v4_count": 2,
+                "v4_1_count": 2,
+                "v4_draws": 2.3,
+                "v4_1_draws": 2.3,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.007865,
+                "v4_1_domain_share": 0.022804,
+                "v4_class_share": 0.003594,
+                "v4_1_class_share": 0.003594
+              },
+              "plantvillage": {
+                "v4_count": 314,
+                "v4_1_count": 314,
+                "v4_draws": 145.065,
+                "v4_1_draws": 49.28,
+                "delta_draws": -95.785,
+                "v4_domain_share": 0.496067,
+                "v4_1_domain_share": 0.488598,
+                "v4_class_share": 0.226664,
+                "v4_1_class_share": 0.077
+              }
+            }
+          },
+          "field": {
+            "v4_count": 404,
+            "v4_1_count": 527,
+            "v4_draws": 187.07,
+            "v4_1_draws": 267.84,
+            "delta_draws": 80.77,
+            "v4_class_share": 0.292297,
+            "v4_1_class_share": 0.4185,
+            "sources": {
+              "imtiaz": {
+                "v4_count": 5,
+                "v4_1_count": 5,
+                "v4_draws": 8.0,
+                "v4_1_draws": 8.0,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.042765,
+                "v4_1_domain_share": 0.029869,
+                "v4_class_share": 0.0125,
+                "v4_1_class_share": 0.0125
+              },
+              "plantcity": {
+                "v4_count": 399,
+                "v4_1_count": 399,
+                "v4_draws": 179.07,
+                "v4_1_draws": 129.92,
+                "delta_draws": -49.15,
+                "v4_domain_share": 0.957235,
+                "v4_1_domain_share": 0.485066,
+                "v4_class_share": 0.279797,
+                "v4_1_class_share": 0.203
+              },
+              "tomatoyolo12_crops": {
+                "v4_count": 0,
+                "v4_1_count": 123,
+                "v4_draws": 0.0,
+                "v4_1_draws": 129.92,
+                "delta_draws": 129.92,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 0.485066,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.203
+              }
+            }
+          },
+          "greenhouse": {
+            "v4_count": 230,
+            "v4_1_count": 230,
+            "v4_draws": 103.5,
+            "v4_1_draws": 214.3,
+            "delta_draws": 110.8,
+            "v4_class_share": 0.161719,
+            "v4_1_class_share": 0.334844,
+            "sources": {
+              "scidb_multimodal_tomato_2026": {
+                "v4_count": 230,
+                "v4_1_count": 230,
+                "v4_draws": 103.5,
+                "v4_1_draws": 214.3,
+                "delta_draws": 110.8,
+                "v4_domain_share": 1.0,
+                "v4_1_domain_share": 1.0,
+                "v4_class_share": 0.161719,
+                "v4_1_class_share": 0.334844
+              }
+            }
+          },
+          "other": {
+            "v4_count": 38,
+            "v4_1_count": 38,
+            "v4_draws": 57.0,
+            "v4_1_draws": 57.0,
+            "delta_draws": 0.0,
+            "v4_class_share": 0.089062,
+            "v4_1_class_share": 0.089062,
+            "sources": {
+              "plantdoc": {
+                "v4_count": 38,
+                "v4_1_count": 38,
+                "v4_draws": 57.0,
+                "v4_1_draws": 57.0,
+                "delta_draws": 0.0,
+                "v4_domain_share": 1.0,
+                "v4_1_domain_share": 1.0,
+                "v4_class_share": 0.089062,
+                "v4_1_class_share": 0.089062
+              }
+            }
+          }
+        }
+      },
+      "early_blight": {
+        "v4_draws": 640.0,
+        "v4_1_draws": 640.0,
+        "delta_draws": 0.0,
+        "domains": {
+          "controlled": {
+            "v4_count": 816,
+            "v4_1_count": 816,
+            "v4_draws": 128.963636,
+            "v4_1_draws": 148.6,
+            "delta_draws": 19.636364,
+            "v4_class_share": 0.201506,
+            "v4_1_class_share": 0.232188,
+            "sources": {
+              "hossain_v1": {
+                "v4_count": 4,
+                "v4_1_count": 4,
+                "v4_draws": 4.6,
+                "v4_1_draws": 4.6,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.035669,
+                "v4_1_domain_share": 0.030956,
+                "v4_class_share": 0.007188,
+                "v4_1_class_share": 0.007187
+              },
+              "plantvillage": {
+                "v4_count": 313,
+                "v4_1_count": 313,
+                "v4_draws": 62.181818,
+                "v4_1_draws": 72.0,
+                "delta_draws": 9.818182,
+                "v4_domain_share": 0.482166,
+                "v4_1_domain_share": 0.484522,
+                "v4_class_share": 0.097159,
+                "v4_1_class_share": 0.1125
+              },
+              "sheikh_v1": {
+                "v4_count": 499,
+                "v4_1_count": 499,
+                "v4_draws": 62.181818,
+                "v4_1_draws": 72.0,
+                "delta_draws": 9.818182,
+                "v4_domain_share": 0.482166,
+                "v4_1_domain_share": 0.484522,
+                "v4_class_share": 0.097159,
+                "v4_1_class_share": 0.1125
+              }
+            }
+          },
+          "field": {
+            "v4_count": 647,
+            "v4_1_count": 708,
+            "v4_draws": 436.363636,
+            "v4_1_draws": 427.636364,
+            "delta_draws": -8.727273,
+            "v4_class_share": 0.681818,
+            "v4_1_class_share": 0.668182,
+            "sources": {
+              "barak_valley_tomato_2026": {
+                "v4_count": 213,
+                "v4_1_count": 213,
+                "v4_draws": 109.187879,
+                "v4_1_draws": 84.567273,
+                "delta_draws": -24.620606,
+                "v4_domain_share": 0.250222,
+                "v4_1_domain_share": 0.197755,
+                "v4_class_share": 0.170606,
+                "v4_1_class_share": 0.132136
+              },
+              "chen_tomato_disease_2025": {
+                "v4_count": 156,
+                "v4_1_count": 156,
+                "v4_draws": 109.187879,
+                "v4_1_draws": 84.567273,
+                "delta_draws": -24.620606,
+                "v4_domain_share": 0.250222,
+                "v4_1_domain_share": 0.197755,
+                "v4_class_share": 0.170606,
+                "v4_1_class_share": 0.132136
+              },
+              "imtiaz": {
+                "v4_count": 65,
+                "v4_1_count": 65,
+                "v4_draws": 104.0,
+                "v4_1_draws": 84.567273,
+                "delta_draws": -19.432727,
+                "v4_domain_share": 0.238333,
+                "v4_1_domain_share": 0.197755,
+                "v4_class_share": 0.1625,
+                "v4_1_class_share": 0.132136
+              },
+              "inat_alternaria_eb": {
+                "v4_count": 0,
+                "v4_1_count": 61,
+                "v4_draws": 0.0,
+                "v4_1_draws": 84.567273,
+                "delta_draws": 84.567273,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 0.197755,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.132136
+              },
+              "inat_pathogens_open": {
+                "v4_count": 1,
+                "v4_1_count": 1,
+                "v4_draws": 1.6,
+                "v4_1_draws": 1.6,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.003667,
+                "v4_1_domain_share": 0.003741,
+                "v4_class_share": 0.0025,
+                "v4_1_class_share": 0.0025
+              },
+              "plantcity": {
+                "v4_count": 210,
+                "v4_1_count": 210,
+                "v4_draws": 109.187879,
+                "v4_1_draws": 84.567273,
+                "delta_draws": -24.620606,
+                "v4_domain_share": 0.250222,
+                "v4_1_domain_share": 0.197755,
+                "v4_class_share": 0.170606,
+                "v4_1_class_share": 0.132136
+              },
+              "wikimedia_tomato_p3p5": {
+                "v4_count": 2,
+                "v4_1_count": 2,
+                "v4_draws": 3.2,
+                "v4_1_draws": 3.2,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.007333,
+                "v4_1_domain_share": 0.007483,
+                "v4_class_share": 0.005,
+                "v4_1_class_share": 0.005
+              }
+            }
+          },
+          "other": {
+            "v4_count": 77,
+            "v4_1_count": 77,
+            "v4_draws": 74.672727,
+            "v4_1_draws": 63.763636,
+            "delta_draws": -10.909091,
+            "v4_class_share": 0.116676,
+            "v4_1_class_share": 0.099631,
+            "sources": {
+              "plantdoc": {
+                "v4_count": 33,
+                "v4_1_count": 33,
+                "v4_draws": 37.336364,
+                "v4_1_draws": 31.881818,
+                "delta_draws": -5.454545,
+                "v4_domain_share": 0.5,
+                "v4_1_domain_share": 0.5,
+                "v4_class_share": 0.058338,
+                "v4_1_class_share": 0.049815
+              },
+              "plantseg_v7": {
+                "v4_count": 44,
+                "v4_1_count": 44,
+                "v4_draws": 37.336364,
+                "v4_1_draws": 31.881818,
+                "delta_draws": -5.454545,
+                "v4_domain_share": 0.5,
+                "v4_1_domain_share": 0.5,
+                "v4_class_share": 0.058338,
+                "v4_1_class_share": 0.049815
+              }
+            }
+          }
+        }
+      },
+      "late_blight": {
+        "v4_draws": 640.0,
+        "v4_1_draws": 640.0,
+        "delta_draws": 0.0,
+        "domains": {
+          "controlled": {
+            "v4_count": 960,
+            "v4_1_count": 960,
+            "v4_draws": 127.779545,
+            "v4_1_draws": 156.175,
+            "delta_draws": 28.395455,
+            "v4_class_share": 0.199656,
+            "v4_1_class_share": 0.244023,
+            "sources": {
+              "hossain_v1": {
+                "v4_count": 154,
+                "v4_1_count": 154,
+                "v4_draws": 42.209848,
+                "v4_1_draws": 51.675,
+                "delta_draws": 9.465152,
+                "v4_domain_share": 0.330333,
+                "v4_1_domain_share": 0.330879,
+                "v4_class_share": 0.065953,
+                "v4_1_class_share": 0.080742
+              },
+              "lb_wikimedia_expanded": {
+                "v4_count": 1,
+                "v4_1_count": 1,
+                "v4_draws": 1.15,
+                "v4_1_draws": 1.15,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.009,
+                "v4_1_domain_share": 0.007364,
+                "v4_class_share": 0.001797,
+                "v4_1_class_share": 0.001797
+              },
+              "plantvillage": {
+                "v4_count": 313,
+                "v4_1_count": 313,
+                "v4_draws": 42.209848,
+                "v4_1_draws": 51.675,
+                "delta_draws": 9.465152,
+                "v4_domain_share": 0.330333,
+                "v4_1_domain_share": 0.330879,
+                "v4_class_share": 0.065953,
+                "v4_1_class_share": 0.080742
+              },
+              "sheikh_v1": {
+                "v4_count": 492,
+                "v4_1_count": 492,
+                "v4_draws": 42.209848,
+                "v4_1_draws": 51.675,
+                "delta_draws": 9.465152,
+                "v4_domain_share": 0.330333,
+                "v4_1_domain_share": 0.330879,
+                "v4_class_share": 0.065953,
+                "v4_1_class_share": 0.080742
+              }
+            }
+          },
+          "field": {
+            "v4_count": 763,
+            "v4_1_count": 763,
+            "v4_draws": 425.931818,
+            "v4_1_draws": 411.734091,
+            "delta_draws": -14.197727,
+            "v4_class_share": 0.665518,
+            "v4_1_class_share": 0.643335,
+            "sources": {
+              "barak_valley_tomato_2026": {
+                "v4_count": 154,
+                "v4_1_count": 154,
+                "v4_draws": 118.510606,
+                "v4_1_draws": 113.77803,
+                "delta_draws": -4.732576,
+                "v4_domain_share": 0.278238,
+                "v4_1_domain_share": 0.276339,
+                "v4_class_share": 0.185173,
+                "v4_1_class_share": 0.177778
+              },
+              "fieldplant_v11": {
+                "v4_count": 283,
+                "v4_1_count": 283,
+                "v4_draws": 118.510606,
+                "v4_1_draws": 113.77803,
+                "delta_draws": -4.732576,
+                "v4_domain_share": 0.278238,
+                "v4_1_domain_share": 0.276339,
+                "v4_class_share": 0.185173,
+                "v4_1_class_share": 0.177778
+              },
+              "imtiaz": {
+                "v4_count": 41,
+                "v4_1_count": 41,
+                "v4_draws": 65.6,
+                "v4_1_draws": 65.6,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.154015,
+                "v4_1_domain_share": 0.159326,
+                "v4_class_share": 0.1025,
+                "v4_1_class_share": 0.1025
+              },
+              "lb_inat_group_a": {
+                "v4_count": 2,
+                "v4_1_count": 2,
+                "v4_draws": 3.2,
+                "v4_1_draws": 3.2,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.007513,
+                "v4_1_domain_share": 0.007772,
+                "v4_class_share": 0.005,
+                "v4_1_class_share": 0.005
+              },
+              "plantcity": {
+                "v4_count": 282,
+                "v4_1_count": 282,
+                "v4_draws": 118.510606,
+                "v4_1_draws": 113.77803,
+                "delta_draws": -4.732576,
+                "v4_domain_share": 0.278238,
+                "v4_1_domain_share": 0.276339,
+                "v4_class_share": 0.185173,
+                "v4_1_class_share": 0.177778
+              },
+              "wikimedia_tomato_p3p5": {
+                "v4_count": 1,
+                "v4_1_count": 1,
+                "v4_draws": 1.6,
+                "v4_1_draws": 1.6,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.003756,
+                "v4_1_domain_share": 0.003886,
+                "v4_class_share": 0.0025,
+                "v4_1_class_share": 0.0025
+              }
+            }
+          },
+          "greenhouse": {
+            "v4_count": 34,
+            "v4_1_count": 34,
+            "v4_draws": 7.335,
+            "v4_1_draws": 7.335,
+            "delta_draws": 0.0,
+            "v4_class_share": 0.011461,
+            "v4_1_class_share": 0.011461,
+            "sources": {
+              "lb_inat_group_a": {
+                "v4_count": 1,
+                "v4_1_count": 1,
+                "v4_draws": 0.45,
+                "v4_1_draws": 0.45,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.06135,
+                "v4_1_domain_share": 0.06135,
+                "v4_class_share": 0.000703,
+                "v4_1_class_share": 0.000703
+              },
+              "scidb_multimodal_tomato_2026": {
+                "v4_count": 33,
+                "v4_1_count": 33,
+                "v4_draws": 6.885,
+                "v4_1_draws": 6.885,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.93865,
+                "v4_1_domain_share": 0.93865,
+                "v4_class_share": 0.010758,
+                "v4_1_class_share": 0.010758
+              }
+            }
+          },
+          "other": {
+            "v4_count": 95,
+            "v4_1_count": 95,
+            "v4_draws": 78.953636,
+            "v4_1_draws": 64.755909,
+            "delta_draws": -14.197727,
+            "v4_class_share": 0.123365,
+            "v4_1_class_share": 0.101181,
+            "sources": {
+              "plantdoc": {
+                "v4_count": 50,
+                "v4_1_count": 50,
+                "v4_draws": 26.317879,
+                "v4_1_draws": 21.585303,
+                "delta_draws": -4.732576,
+                "v4_domain_share": 0.333333,
+                "v4_1_domain_share": 0.333333,
+                "v4_class_share": 0.041122,
+                "v4_1_class_share": 0.033727
+              },
+              "plantseg_v7": {
+                "v4_count": 23,
+                "v4_1_count": 23,
+                "v4_draws": 26.317879,
+                "v4_1_draws": 21.585303,
+                "delta_draws": -4.732576,
+                "v4_domain_share": 0.333333,
+                "v4_1_domain_share": 0.333333,
+                "v4_class_share": 0.041122,
+                "v4_1_class_share": 0.033727
+              },
+              "potatomato_2026": {
+                "v4_count": 22,
+                "v4_1_count": 22,
+                "v4_draws": 26.317879,
+                "v4_1_draws": 21.585303,
+                "delta_draws": -4.732576,
+                "v4_domain_share": 0.333333,
+                "v4_1_domain_share": 0.333333,
+                "v4_class_share": 0.041122,
+                "v4_1_class_share": 0.033727
+              }
+            }
+          }
+        }
+      },
+      "leaf_mold": {
+        "v4_draws": 640.0,
+        "v4_1_draws": 640.0,
+        "delta_draws": 0.0,
+        "domains": {
+          "controlled": {
+            "v4_count": 314,
+            "v4_1_count": 314,
+            "v4_draws": 62.608341,
+            "v4_1_draws": 70.61875,
+            "delta_draws": 8.010409,
+            "v4_class_share": 0.097826,
+            "v4_1_class_share": 0.110342,
+            "sources": {
+              "hossain_v1": {
+                "v4_count": 1,
+                "v4_1_count": 1,
+                "v4_draws": 1.15,
+                "v4_1_draws": 1.15,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.018368,
+                "v4_1_domain_share": 0.016285,
+                "v4_class_share": 0.001797,
+                "v4_1_class_share": 0.001797
+              },
+              "plantvillage": {
+                "v4_count": 313,
+                "v4_1_count": 313,
+                "v4_draws": 61.458341,
+                "v4_1_draws": 69.46875,
+                "delta_draws": 8.010409,
+                "v4_domain_share": 0.981632,
+                "v4_1_domain_share": 0.983715,
+                "v4_class_share": 0.096029,
+                "v4_1_class_share": 0.108545
+              }
+            }
+          },
+          "field": {
+            "v4_count": 292,
+            "v4_1_count": 292,
+            "v4_draws": 442.391659,
+            "v4_1_draws": 434.38125,
+            "delta_draws": -8.010409,
+            "v4_class_share": 0.691237,
+            "v4_1_class_share": 0.678721,
+            "sources": {
+              "chen_tomato_disease_2025": {
+                "v4_count": 120,
+                "v4_1_count": 120,
+                "v4_draws": 192.0,
+                "v4_1_draws": 192.0,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.434005,
+                "v4_1_domain_share": 0.442008,
+                "v4_class_share": 0.3,
+                "v4_1_class_share": 0.3
+              },
+              "imtiaz": {
+                "v4_count": 2,
+                "v4_1_count": 2,
+                "v4_draws": 3.2,
+                "v4_1_draws": 3.2,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.007233,
+                "v4_1_domain_share": 0.007367,
+                "v4_class_share": 0.005,
+                "v4_1_class_share": 0.005
+              },
+              "inat_pathogens_open": {
+                "v4_count": 2,
+                "v4_1_count": 2,
+                "v4_draws": 3.2,
+                "v4_1_draws": 3.2,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.007233,
+                "v4_1_domain_share": 0.007367,
+                "v4_class_share": 0.005,
+                "v4_1_class_share": 0.005
+              },
+              "plantcity": {
+                "v4_count": 166,
+                "v4_1_count": 166,
+                "v4_draws": 240.791659,
+                "v4_1_draws": 232.78125,
+                "delta_draws": -8.010409,
+                "v4_domain_share": 0.544295,
+                "v4_1_domain_share": 0.535892,
+                "v4_class_share": 0.376237,
+                "v4_1_class_share": 0.363721
+              },
+              "wikimedia_tomato_p3p5": {
+                "v4_count": 2,
+                "v4_1_count": 2,
+                "v4_draws": 3.2,
+                "v4_1_draws": 3.2,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.007233,
+                "v4_1_domain_share": 0.007367,
+                "v4_class_share": 0.005,
+                "v4_1_class_share": 0.005
+              }
+            }
+          },
+          "greenhouse": {
+            "v4_count": 50,
+            "v4_1_count": 50,
+            "v4_draws": 22.5,
+            "v4_1_draws": 22.5,
+            "delta_draws": 0.0,
+            "v4_class_share": 0.035156,
+            "v4_1_class_share": 0.035156,
+            "sources": {
+              "scidb_multimodal_tomato_2026": {
+                "v4_count": 50,
+                "v4_1_count": 50,
+                "v4_draws": 22.5,
+                "v4_1_draws": 22.5,
+                "delta_draws": 0.0,
+                "v4_domain_share": 1.0,
+                "v4_1_domain_share": 1.0,
+                "v4_class_share": 0.035156,
+                "v4_1_class_share": 0.035156
+              }
+            }
+          },
+          "other": {
+            "v4_count": 75,
+            "v4_1_count": 75,
+            "v4_draws": 112.5,
+            "v4_1_draws": 112.5,
+            "delta_draws": 0.0,
+            "v4_class_share": 0.175781,
+            "v4_1_class_share": 0.175781,
+            "sources": {
+              "plantdoc": {
+                "v4_count": 39,
+                "v4_1_count": 39,
+                "v4_draws": 58.5,
+                "v4_1_draws": 58.5,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.52,
+                "v4_1_domain_share": 0.52,
+                "v4_class_share": 0.091406,
+                "v4_1_class_share": 0.091406
+              },
+              "plantseg_v7": {
+                "v4_count": 36,
+                "v4_1_count": 36,
+                "v4_draws": 54.0,
+                "v4_1_draws": 54.0,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.48,
+                "v4_1_domain_share": 0.48,
+                "v4_class_share": 0.084375,
+                "v4_1_class_share": 0.084375
+              }
+            }
+          }
+        }
+      },
+      "septoria_leaf_spot": {
+        "v4_draws": 640.0,
+        "v4_1_draws": 640.0,
+        "delta_draws": 0.0,
+        "domains": {
+          "controlled": {
+            "v4_count": 315,
+            "v4_1_count": 315,
+            "v4_draws": 139.185455,
+            "v4_1_draws": 160.0,
+            "delta_draws": 20.814545,
+            "v4_class_share": 0.217477,
+            "v4_1_class_share": 0.25,
+            "sources": {
+              "plantvillage": {
+                "v4_count": 315,
+                "v4_1_count": 315,
+                "v4_draws": 139.185455,
+                "v4_1_draws": 160.0,
+                "delta_draws": 20.814545,
+                "v4_domain_share": 1.0,
+                "v4_1_domain_share": 1.0,
+                "v4_class_share": 0.217477,
+                "v4_1_class_share": 0.25
+              }
+            }
+          },
+          "field": {
+            "v4_count": 956,
+            "v4_1_count": 1015,
+            "v4_draws": 426.327273,
+            "v4_1_draws": 439.272727,
+            "delta_draws": 12.945455,
+            "v4_class_share": 0.666136,
+            "v4_1_class_share": 0.686364,
+            "sources": {
+              "agmmu_v1_sls": {
+                "v4_count": 0,
+                "v4_1_count": 37,
+                "v4_draws": 0.0,
+                "v4_1_draws": 59.2,
+                "delta_draws": 59.2,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 0.134768,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.0925
+              },
+              "ghana_ccmt": {
+                "v4_count": 600,
+                "v4_1_count": 600,
+                "v4_draws": 196.363636,
+                "v4_1_draws": 155.636364,
+                "delta_draws": -40.727273,
+                "v4_domain_share": 0.460594,
+                "v4_1_domain_share": 0.354305,
+                "v4_class_share": 0.306818,
+                "v4_1_class_share": 0.243182
+              },
+              "inat_pathogens_open": {
+                "v4_count": 6,
+                "v4_1_count": 6,
+                "v4_draws": 9.6,
+                "v4_1_draws": 9.6,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.022518,
+                "v4_1_domain_share": 0.021854,
+                "v4_class_share": 0.015,
+                "v4_1_class_share": 0.015
+              },
+              "inat_sls_new": {
+                "v4_count": 0,
+                "v4_1_count": 14,
+                "v4_draws": 0.0,
+                "v4_1_draws": 22.4,
+                "delta_draws": 22.4,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 0.050993,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.035
+              },
+              "plantcity": {
+                "v4_count": 335,
+                "v4_1_count": 335,
+                "v4_draws": 196.363636,
+                "v4_1_draws": 155.636364,
+                "delta_draws": -40.727273,
+                "v4_domain_share": 0.460594,
+                "v4_1_domain_share": 0.354305,
+                "v4_class_share": 0.306818,
+                "v4_1_class_share": 0.243182
+              },
+              "sls_inat_ccbync": {
+                "v4_count": 15,
+                "v4_1_count": 15,
+                "v4_draws": 24.0,
+                "v4_1_draws": 24.0,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.056295,
+                "v4_1_domain_share": 0.054636,
+                "v4_class_share": 0.0375,
+                "v4_1_class_share": 0.0375
+              },
+              "tomatoyolo12_crops": {
+                "v4_count": 0,
+                "v4_1_count": 8,
+                "v4_draws": 0.0,
+                "v4_1_draws": 12.8,
+                "delta_draws": 12.8,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 0.029139,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.02
+              }
+            }
+          },
+          "other": {
+            "v4_count": 89,
+            "v4_1_count": 89,
+            "v4_draws": 74.487273,
+            "v4_1_draws": 40.727273,
+            "delta_draws": -33.76,
+            "v4_class_share": 0.116386,
+            "v4_1_class_share": 0.063636,
+            "sources": {
+              "plantdoc": {
+                "v4_count": 63,
+                "v4_1_count": 63,
+                "v4_draws": 37.243636,
+                "v4_1_draws": 20.363636,
+                "delta_draws": -16.88,
+                "v4_domain_share": 0.5,
+                "v4_1_domain_share": 0.5,
+                "v4_class_share": 0.058193,
+                "v4_1_class_share": 0.031818
+              },
+              "plantseg_v7": {
+                "v4_count": 26,
+                "v4_1_count": 26,
+                "v4_draws": 37.243636,
+                "v4_1_draws": 20.363636,
+                "delta_draws": -16.88,
+                "v4_domain_share": 0.5,
+                "v4_1_domain_share": 0.5,
+                "v4_class_share": 0.058193,
+                "v4_1_class_share": 0.031818
+              }
+            }
+          }
+        }
+      },
+      "spider_mites": {
+        "v4_draws": 640.0,
+        "v4_1_draws": 640.0,
+        "delta_draws": 0.0,
+        "domains": {
+          "controlled": {
+            "v4_count": 312,
+            "v4_1_count": 312,
+            "v4_draws": 358.8,
+            "v4_1_draws": 358.8,
+            "delta_draws": 0.0,
+            "v4_class_share": 0.560625,
+            "v4_1_class_share": 0.560625,
+            "sources": {
+              "plantvillage": {
+                "v4_count": 312,
+                "v4_1_count": 312,
+                "v4_draws": 358.8,
+                "v4_1_draws": 358.8,
+                "delta_draws": 0.0,
+                "v4_domain_share": 1.0,
+                "v4_1_domain_share": 1.0,
+                "v4_class_share": 0.560625,
+                "v4_1_class_share": 0.560625
+              }
+            }
+          },
+          "field": {
+            "v4_count": 39,
+            "v4_1_count": 39,
+            "v4_draws": 57.2,
+            "v4_1_draws": 57.2,
+            "delta_draws": 0.0,
+            "v4_class_share": 0.089375,
+            "v4_1_class_share": 0.089375,
+            "sources": {
+              "chen_tomato_disease_2025": {
+                "v4_count": 34,
+                "v4_1_count": 34,
+                "v4_draws": 49.2,
+                "v4_1_draws": 49.2,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.86014,
+                "v4_1_domain_share": 0.86014,
+                "v4_class_share": 0.076875,
+                "v4_1_class_share": 0.076875
+              },
+              "inat_wikimedia_open_p1p2": {
+                "v4_count": 5,
+                "v4_1_count": 5,
+                "v4_draws": 8.0,
+                "v4_1_draws": 8.0,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.13986,
+                "v4_1_domain_share": 0.13986,
+                "v4_class_share": 0.0125,
+                "v4_1_class_share": 0.0125
+              }
+            }
+          },
+          "greenhouse": {
+            "v4_count": 517,
+            "v4_1_count": 517,
+            "v4_draws": 224.0,
+            "v4_1_draws": 224.0,
+            "delta_draws": 0.0,
+            "v4_class_share": 0.35,
+            "v4_1_class_share": 0.35,
+            "sources": {
+              "wur_spidermite_v1": {
+                "v4_count": 517,
+                "v4_1_count": 517,
+                "v4_draws": 224.0,
+                "v4_1_draws": 224.0,
+                "delta_draws": 0.0,
+                "v4_domain_share": 1.0,
+                "v4_1_domain_share": 1.0,
+                "v4_class_share": 0.35,
+                "v4_1_class_share": 0.35
+              }
+            }
+          }
+        }
+      },
+      "yellow_leaf_curl": {
+        "v4_draws": 640.0,
+        "v4_1_draws": 640.0,
+        "delta_draws": -0.0,
+        "domains": {
+          "controlled": {
+            "v4_count": 700,
+            "v4_1_count": 762,
+            "v4_draws": 379.629,
+            "v4_1_draws": 337.68,
+            "delta_draws": -41.949,
+            "v4_class_share": 0.59317,
+            "v4_1_class_share": 0.527625,
+            "sources": {
+              "hossain_v1": {
+                "v4_count": 386,
+                "v4_1_count": 386,
+                "v4_draws": 189.8145,
+                "v4_1_draws": 133.19,
+                "delta_draws": -56.6245,
+                "v4_domain_share": 0.5,
+                "v4_1_domain_share": 0.394427,
+                "v4_class_share": 0.296585,
+                "v4_1_class_share": 0.208109
+              },
+              "ict_designed": {
+                "v4_count": 0,
+                "v4_1_count": 62,
+                "v4_draws": 0.0,
+                "v4_1_draws": 71.3,
+                "delta_draws": 71.3,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 0.211147,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.111406
+              },
+              "plantvillage": {
+                "v4_count": 314,
+                "v4_1_count": 314,
+                "v4_draws": 189.8145,
+                "v4_1_draws": 133.19,
+                "delta_draws": -56.6245,
+                "v4_domain_share": 0.5,
+                "v4_1_domain_share": 0.394427,
+                "v4_class_share": 0.296585,
+                "v4_1_class_share": 0.208109
+              }
+            }
+          },
+          "field": {
+            "v4_count": 147,
+            "v4_1_count": 161,
+            "v4_draws": 197.371,
+            "v4_1_draws": 232.97,
+            "delta_draws": 35.599,
+            "v4_class_share": 0.308392,
+            "v4_1_class_share": 0.364016,
+            "sources": {
+              "chen_tomato_disease_2025": {
+                "v4_count": 45,
+                "v4_1_count": 45,
+                "v4_draws": 72.0,
+                "v4_1_draws": 72.0,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.364795,
+                "v4_1_domain_share": 0.309053,
+                "v4_class_share": 0.1125,
+                "v4_1_class_share": 0.1125
+              },
+              "digigreen_ylcv_rem": {
+                "v4_count": 0,
+                "v4_1_count": 9,
+                "v4_draws": 0.0,
+                "v4_1_draws": 14.4,
+                "delta_draws": 14.4,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 0.061811,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.0225
+              },
+              "eppo_tylcv0_rem": {
+                "v4_count": 0,
+                "v4_1_count": 5,
+                "v4_draws": 0.0,
+                "v4_1_draws": 8.0,
+                "delta_draws": 8.0,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 0.034339,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.0125
+              },
+              "fieldplant_v11": {
+                "v4_count": 102,
+                "v4_1_count": 102,
+                "v4_draws": 125.371,
+                "v4_1_draws": 138.57,
+                "delta_draws": 13.199,
+                "v4_domain_share": 0.635205,
+                "v4_1_domain_share": 0.594798,
+                "v4_class_share": 0.195892,
+                "v4_1_class_share": 0.216516
+              }
+            }
+          },
+          "greenhouse": {
+            "v4_count": 0,
+            "v4_1_count": 29,
+            "v4_draws": 0.0,
+            "v4_1_draws": 29.0,
+            "delta_draws": 29.0,
+            "v4_class_share": 0.0,
+            "v4_1_class_share": 0.045313,
+            "sources": {
+              "ict_designed": {
+                "v4_count": 0,
+                "v4_1_count": 29,
+                "v4_draws": 0.0,
+                "v4_1_draws": 29.0,
+                "delta_draws": 29.0,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 1.0,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.045313
+              }
+            }
+          },
+          "other": {
+            "v4_count": 42,
+            "v4_1_count": 42,
+            "v4_draws": 63.0,
+            "v4_1_draws": 40.35,
+            "delta_draws": -22.65,
+            "v4_class_share": 0.098437,
+            "v4_1_class_share": 0.063047,
+            "sources": {
+              "plantdoc": {
+                "v4_count": 8,
+                "v4_1_count": 8,
+                "v4_draws": 12.0,
+                "v4_1_draws": 12.0,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.190476,
+                "v4_1_domain_share": 0.297398,
+                "v4_class_share": 0.01875,
+                "v4_1_class_share": 0.01875
+              },
+              "plantseg_v7": {
+                "v4_count": 34,
+                "v4_1_count": 34,
+                "v4_draws": 51.0,
+                "v4_1_draws": 28.35,
+                "delta_draws": -22.65,
+                "v4_domain_share": 0.809524,
+                "v4_1_domain_share": 0.702602,
+                "v4_class_share": 0.079687,
+                "v4_1_class_share": 0.044297
+              }
+            }
+          }
+        }
+      },
+      "healthy": {
+        "v4_draws": 640.0,
+        "v4_1_draws": 640.0,
+        "delta_draws": -0.0,
+        "domains": {
+          "controlled": {
+            "v4_count": 793,
+            "v4_1_count": 793,
+            "v4_draws": 113.58,
+            "v4_1_draws": 135.802174,
+            "delta_draws": 22.222174,
+            "v4_class_share": 0.177469,
+            "v4_1_class_share": 0.212191,
+            "sources": {
+              "plantvillage": {
+                "v4_count": 313,
+                "v4_1_count": 313,
+                "v4_draws": 56.79,
+                "v4_1_draws": 67.901087,
+                "delta_draws": 11.111087,
+                "v4_domain_share": 0.5,
+                "v4_1_domain_share": 0.5,
+                "v4_class_share": 0.088734,
+                "v4_1_class_share": 0.106095
+              },
+              "sheikh_v1": {
+                "v4_count": 480,
+                "v4_1_count": 480,
+                "v4_draws": 56.79,
+                "v4_1_draws": 67.901087,
+                "delta_draws": 11.111087,
+                "v4_domain_share": 0.5,
+                "v4_1_domain_share": 0.5,
+                "v4_class_share": 0.088734,
+                "v4_1_class_share": 0.106095
+              }
+            }
+          },
+          "field": {
+            "v4_count": 1317,
+            "v4_1_count": 1317,
+            "v4_draws": 420.666667,
+            "v4_1_draws": 397.804348,
+            "delta_draws": -22.862319,
+            "v4_class_share": 0.657292,
+            "v4_1_class_share": 0.621569,
+            "sources": {
+              "barak_valley_tomato_2026": {
+                "v4_count": 459,
+                "v4_1_count": 459,
+                "v4_draws": 84.133333,
+                "v4_1_draws": 79.56087,
+                "delta_draws": -4.572464,
+                "v4_domain_share": 0.2,
+                "v4_1_domain_share": 0.2,
+                "v4_class_share": 0.131458,
+                "v4_1_class_share": 0.124314
+              },
+              "fieldplant_v11": {
+                "v4_count": 160,
+                "v4_1_count": 160,
+                "v4_draws": 84.133333,
+                "v4_1_draws": 79.56087,
+                "delta_draws": -4.572464,
+                "v4_domain_share": 0.2,
+                "v4_1_domain_share": 0.2,
+                "v4_class_share": 0.131458,
+                "v4_1_class_share": 0.124314
+              },
+              "ghana_ccmt": {
+                "v4_count": 222,
+                "v4_1_count": 222,
+                "v4_draws": 84.133333,
+                "v4_1_draws": 79.56087,
+                "delta_draws": -4.572464,
+                "v4_domain_share": 0.2,
+                "v4_1_domain_share": 0.2,
+                "v4_class_share": 0.131458,
+                "v4_1_class_share": 0.124314
+              },
+              "imtiaz": {
+                "v4_count": 91,
+                "v4_1_count": 91,
+                "v4_draws": 84.133333,
+                "v4_1_draws": 79.56087,
+                "delta_draws": -4.572464,
+                "v4_domain_share": 0.2,
+                "v4_1_domain_share": 0.2,
+                "v4_class_share": 0.131458,
+                "v4_1_class_share": 0.124314
+              },
+              "plantcity": {
+                "v4_count": 385,
+                "v4_1_count": 385,
+                "v4_draws": 84.133333,
+                "v4_1_draws": 79.56087,
+                "delta_draws": -4.572464,
+                "v4_domain_share": 0.2,
+                "v4_1_domain_share": 0.2,
+                "v4_class_share": 0.131458,
+                "v4_1_class_share": 0.124314
+              }
+            }
+          },
+          "greenhouse": {
+            "v4_count": 592,
+            "v4_1_count": 592,
+            "v4_draws": 96.753333,
+            "v4_1_draws": 97.393478,
+            "delta_draws": 0.640145,
+            "v4_class_share": 0.151177,
+            "v4_1_class_share": 0.152177,
+            "sources": {
+              "wur_spidermite_v1": {
+                "v4_count": 592,
+                "v4_1_count": 592,
+                "v4_draws": 96.753333,
+                "v4_1_draws": 97.393478,
+                "delta_draws": 0.640145,
+                "v4_domain_share": 1.0,
+                "v4_1_domain_share": 1.0,
+                "v4_class_share": 0.151177,
+                "v4_1_class_share": 0.152177
+              }
+            }
+          },
+          "other": {
+            "v4_count": 6,
+            "v4_1_count": 6,
+            "v4_draws": 9.0,
+            "v4_1_draws": 9.0,
+            "delta_draws": 0.0,
+            "v4_class_share": 0.014062,
+            "v4_1_class_share": 0.014063,
+            "sources": {
+              "plantdoc": {
+                "v4_count": 6,
+                "v4_1_count": 6,
+                "v4_draws": 9.0,
+                "v4_1_draws": 9.0,
+                "delta_draws": 0.0,
+                "v4_domain_share": 1.0,
+                "v4_1_domain_share": 1.0,
+                "v4_class_share": 0.014062,
+                "v4_1_class_share": 0.014063
+              }
+            }
+          }
+        }
+      },
+      "not_tomato_leaf": {
+        "v4_draws": 640.0,
+        "v4_1_draws": 640.0,
+        "delta_draws": -0.0,
+        "domains": {
+          "negative": {
+            "v4_count": 3346,
+            "v4_1_count": 3931,
+            "v4_draws": 640.0,
+            "v4_1_draws": 640.0,
+            "delta_draws": -0.0,
+            "v4_class_share": 1.0,
+            "v4_1_class_share": 1.0,
+            "sources": {
+              "deepweeds_field": {
+                "v4_count": 0,
+                "v4_1_count": 180,
+                "v4_draws": 0.0,
+                "v4_1_draws": 30.635,
+                "delta_draws": 30.635,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.047867
+              },
+              "eggplant_realfield_bd_2026": {
+                "v4_count": 300,
+                "v4_1_count": 300,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "fieldplant_v11": {
+                "v4_count": 222,
+                "v4_1_count": 222,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "inat_nontomato_leaf_spots": {
+                "v4_count": 0,
+                "v4_1_count": 98,
+                "v4_draws": 0.0,
+                "v4_1_draws": 30.635,
+                "delta_draws": 30.635,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.047867
+              },
+              "inat_pathogens_open": {
+                "v4_count": 2,
+                "v4_1_count": 2,
+                "v4_draws": 2.1,
+                "v4_1_draws": 2.1,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.003281,
+                "v4_1_domain_share": 0.003281,
+                "v4_class_share": 0.003281,
+                "v4_1_class_share": 0.003281
+              },
+              "inat_solanaceae_weeds": {
+                "v4_count": 0,
+                "v4_1_count": 130,
+                "v4_draws": 0.0,
+                "v4_1_draws": 30.635,
+                "delta_draws": 30.635,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.047867
+              },
+              "inat_wikimedia_open_p1p2": {
+                "v4_count": 1,
+                "v4_1_count": 1,
+                "v4_draws": 1.05,
+                "v4_1_draws": 1.05,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.001641,
+                "v4_1_domain_share": 0.001641,
+                "v4_class_share": 0.001641,
+                "v4_1_class_share": 0.001641
+              },
+              "leaf_fruit_swtt5wy2pr": {
+                "v4_count": 44,
+                "v4_1_count": 44,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "openimages_hands": {
+                "v4_count": 130,
+                "v4_1_count": 130,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "plantdoc_other_leaves": {
+                "v4_count": 320,
+                "v4_1_count": 320,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "potato_bari_2026": {
+                "v4_count": 72,
+                "v4_1_count": 72,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "potato_stagewise_lb_2026": {
+                "v4_count": 783,
+                "v4_1_count": 783,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "roboflow_1501_v2": {
+                "v4_count": 45,
+                "v4_1_count": 45,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "roboflow_ripeness_rotten": {
+                "v4_count": 21,
+                "v4_1_count": 21,
+                "v4_draws": 22.05,
+                "v4_1_draws": 22.05,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.034453,
+                "v4_1_domain_share": 0.034453,
+                "v4_class_share": 0.034453,
+                "v4_1_class_share": 0.034453
+              },
+              "roboflow_tfdd9": {
+                "v4_count": 32,
+                "v4_1_count": 32,
+                "v4_draws": 33.6,
+                "v4_1_draws": 30.635,
+                "delta_draws": -2.965,
+                "v4_domain_share": 0.0525,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.0525,
+                "v4_1_class_share": 0.047867
+              },
+              "shabrina_potato_field_2024": {
+                "v4_count": 0,
+                "v4_1_count": 177,
+                "v4_draws": 0.0,
+                "v4_1_draws": 30.635,
+                "delta_draws": 30.635,
+                "v4_domain_share": 0.0,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.0,
+                "v4_1_class_share": 0.047867
+              },
+              "slif_brinjal_2026": {
+                "v4_count": 450,
+                "v4_1_count": 450,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "soilclass": {
+                "v4_count": 335,
+                "v4_1_count": 335,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "tomato_greenhouse_burusa": {
+                "v4_count": 200,
+                "v4_1_count": 200,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "wikimedia_hard_oos_distractors": {
+                "v4_count": 75,
+                "v4_1_count": 75,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "wikimedia_hard_oos_misc": {
+                "v4_count": 100,
+                "v4_1_count": 100,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "wikimedia_hard_oos_stem_flower": {
+                "v4_count": 57,
+                "v4_1_count": 57,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              },
+              "wikimedia_tomato_p3p5": {
+                "v4_count": 2,
+                "v4_1_count": 2,
+                "v4_draws": 2.1,
+                "v4_1_draws": 2.1,
+                "delta_draws": 0.0,
+                "v4_domain_share": 0.003281,
+                "v4_1_domain_share": 0.003281,
+                "v4_class_share": 0.003281,
+                "v4_1_class_share": 0.003281
+              },
+              "yeesi_tanzania_2022": {
+                "v4_count": 155,
+                "v4_1_count": 155,
+                "v4_draws": 38.606667,
+                "v4_1_draws": 30.635,
+                "delta_draws": -7.971667,
+                "v4_domain_share": 0.060323,
+                "v4_1_domain_share": 0.047867,
+                "v4_class_share": 0.060323,
+                "v4_1_class_share": 0.047867
+              }
+            }
+          }
+        }
+      }
+    },
+    "negative_sources_table": {
+      "deepweeds_field": {
+        "v4_count": 0,
+        "v4_1_count": 180,
+        "v4_draws": 0.0,
+        "v4_1_draws": 30.635,
+        "delta_draws": 30.635,
+        "v4_share": 0.0,
+        "v4_1_share": 0.047867
+      },
+      "eggplant_realfield_bd_2026": {
+        "v4_count": 300,
+        "v4_1_count": 300,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "fieldplant_v11": {
+        "v4_count": 222,
+        "v4_1_count": 222,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "inat_nontomato_leaf_spots": {
+        "v4_count": 0,
+        "v4_1_count": 98,
+        "v4_draws": 0.0,
+        "v4_1_draws": 30.635,
+        "delta_draws": 30.635,
+        "v4_share": 0.0,
+        "v4_1_share": 0.047867
+      },
+      "inat_pathogens_open": {
+        "v4_count": 2,
+        "v4_1_count": 2,
+        "v4_draws": 2.1,
+        "v4_1_draws": 2.1,
+        "delta_draws": 0.0,
+        "v4_share": 0.003281,
+        "v4_1_share": 0.003281
+      },
+      "inat_solanaceae_weeds": {
+        "v4_count": 0,
+        "v4_1_count": 130,
+        "v4_draws": 0.0,
+        "v4_1_draws": 30.635,
+        "delta_draws": 30.635,
+        "v4_share": 0.0,
+        "v4_1_share": 0.047867
+      },
+      "inat_wikimedia_open_p1p2": {
+        "v4_count": 1,
+        "v4_1_count": 1,
+        "v4_draws": 1.05,
+        "v4_1_draws": 1.05,
+        "delta_draws": 0.0,
+        "v4_share": 0.001641,
+        "v4_1_share": 0.001641
+      },
+      "leaf_fruit_swtt5wy2pr": {
+        "v4_count": 44,
+        "v4_1_count": 44,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "openimages_hands": {
+        "v4_count": 130,
+        "v4_1_count": 130,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "plantdoc_other_leaves": {
+        "v4_count": 320,
+        "v4_1_count": 320,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "potato_bari_2026": {
+        "v4_count": 72,
+        "v4_1_count": 72,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "potato_stagewise_lb_2026": {
+        "v4_count": 783,
+        "v4_1_count": 783,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "roboflow_1501_v2": {
+        "v4_count": 45,
+        "v4_1_count": 45,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "roboflow_ripeness_rotten": {
+        "v4_count": 21,
+        "v4_1_count": 21,
+        "v4_draws": 22.05,
+        "v4_1_draws": 22.05,
+        "delta_draws": 0.0,
+        "v4_share": 0.034453,
+        "v4_1_share": 0.034453
+      },
+      "roboflow_tfdd9": {
+        "v4_count": 32,
+        "v4_1_count": 32,
+        "v4_draws": 33.6,
+        "v4_1_draws": 30.635,
+        "delta_draws": -2.965,
+        "v4_share": 0.0525,
+        "v4_1_share": 0.047867
+      },
+      "shabrina_potato_field_2024": {
+        "v4_count": 0,
+        "v4_1_count": 177,
+        "v4_draws": 0.0,
+        "v4_1_draws": 30.635,
+        "delta_draws": 30.635,
+        "v4_share": 0.0,
+        "v4_1_share": 0.047867
+      },
+      "slif_brinjal_2026": {
+        "v4_count": 450,
+        "v4_1_count": 450,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "soilclass": {
+        "v4_count": 335,
+        "v4_1_count": 335,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "tomato_greenhouse_burusa": {
+        "v4_count": 200,
+        "v4_1_count": 200,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "wikimedia_hard_oos_distractors": {
+        "v4_count": 75,
+        "v4_1_count": 75,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "wikimedia_hard_oos_misc": {
+        "v4_count": 100,
+        "v4_1_count": 100,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "wikimedia_hard_oos_stem_flower": {
+        "v4_count": 57,
+        "v4_1_count": 57,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      },
+      "wikimedia_tomato_p3p5": {
+        "v4_count": 2,
+        "v4_1_count": 2,
+        "v4_draws": 2.1,
+        "v4_1_draws": 2.1,
+        "delta_draws": 0.0,
+        "v4_share": 0.003281,
+        "v4_1_share": 0.003281
+      },
+      "yeesi_tanzania_2022": {
+        "v4_count": 155,
+        "v4_1_count": 155,
+        "v4_draws": 38.606667,
+        "v4_1_draws": 30.635,
+        "delta_draws": -7.971667,
+        "v4_share": 0.060323,
+        "v4_1_share": 0.047867
+      }
+    }
+  }
+}

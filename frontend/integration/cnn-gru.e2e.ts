@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { CareResponse, ErrorResponse, PredictResponse } from '../src/api/client';
+import { modelLabel } from '../src/format';
 
 interface CnnGruReleaseManifest {
   model_version: string;
@@ -49,12 +50,12 @@ test('CNN-GRU bundle serves calibrated predictions and dynamic threshold in app'
   });
 
   await app.open('/');
-  await expect(screen.getByText(`Mô hình: ${manifest.model_version}`, { exact: true })).toBeVisible();
+  await expect(screen.getByText(`Mô hình: ${modelLabel(manifest.model_version)}`, { exact: true })).toBeVisible();
 
   const upload = screen.getByLabel('Chọn ảnh lá', { exact: true });
   const recognize = screen.getByRole('button', 'Nhận diện', { exact: true });
   const result = screen.getByRole('region', 'Kết quả nhận diện', { exact: true });
-  const care = screen.getByRole('region', 'Thông tin chăm sóc', { exact: true });
+  const care = screen.getByRole('region', /^Thông tin chăm sóc: /);
 
   await upload.setInputFiles(leaf);
   const accepted = browser.waitForResponse('**/api/v1/predict');

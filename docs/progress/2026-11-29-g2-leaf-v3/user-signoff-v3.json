@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "signed_off_utc": "2026-11-29T11:03:00.363642+00:00",
+  "license_scope": "group_b_academic",
+  "cc_by_sa_weights_policy": "internal_thesis_and_team_github_with_full_attribution_and_project_license",
+  "project_license_note": "Dung noi bo/do an va dua len GitHub chi cho thanh vien nhom tai/lam tiep; liet ke day du giay phep nguon va ghi cong tac gia goc kem giay phep rieng cho du an.",
+  "tlid_v2_policy": "drop_all",
+  "sichuan_fruit_stem_neg": false,
+  "bapari_role": "val_select_and_val_calib_field",
+  "ad_dataset_uae_role": "new_unseen_holdout",
+  "scidb_manual_download_path": "C:\\Users\\admin\\Downloads\\多模态番茄病害数据集.zip",
+  "scidb_target_raw_relpath": ".scratch/g2-leaf-v3-20261129/raw/scidb_multimodal_2026",
+  "colab_gpu": "NVIDIA L4",
+  "colab_budget_planned_cu": 6.8,
+  "colab_budget_authorized_cu": 15.0,
+  "colab_budget_flexible_up_to_cu": 30.0,
+  "execution_mode": "subagent-driven",
+  "promotion_criteria_approved": true,
+  "raw_answers_summary": {
+    "Q1_license_scope": {
+      "choice": "group_b_academic",
+      "details": "Duyet Nhom B hoc thuat phi thuong mai: giu 240 plantseg_v7 sau ra SIFT & sua nhan val_select, cam mo rong 334 anh du; mo chon loc chen_tomato_disease_2025 cho SM/YLCV/LM/EB train-only sau SIFT/RANSAC + visual QA; kiem tra kha nang tach gon agmmu_v1_extension theo faq-id ma khong tai tar 515 GB."
+    },
+    "Q2_cc_by_sa_and_web_rights": {
+      "choice": "internal_thesis_and_team_github_with_full_attribution_and_project_license",
+      "details": "Dung noi bo/do an, dua len GitHub chi cho thanh vien nhom tai/lam tiep, liet ke du giay phep + ghi cong tac gia goc kem giay phep rieng cho du an."
+    },
+    "Q3_tlid_v2_and_sichuan": {
+      "tlid_v2_policy": "drop_all",
+      "tlid_v2_dropped_count": 5069,
+      "sichuan_fruit_stem_neg": false
+    },
+    "Q4_bapari_and_ad_dataset_uae": {
+      "bapari_role": "val_select_and_val_calib_field",
+      "bapari_train_count": 0,
+      "ad_dataset_uae_role": "new_unseen_holdout"
+    },
+    "Q5_scidb_manual_download": {
+      "path": "C:\\Users\\admin\\Downloads\\多模态番茄病害数据集.zip",
+      "bytes": 1922321179,
+      "raw_images_in_text_desc_dir": 578,
+      "g2_class_counts_raw": {
+        "BS": 230,
+        "LM": 50,
+        "LB": 33
+      },
+      "target_raw_relpath": ".scratch/g2-leaf-v3-20261129/raw/scidb_multimodal_2026",
+      "note": "Task 2 soi truc quan + dedup truoc khi di chuyen sang .scratch/g2-leaf-v3-20261129/raw/scidb_multimodal_2026/."
+    },
+    "Q6_colab_budget_and_promotion": {
+      "colab_gpu": "NVIDIA L4",
+      "colab_budget_planned_cu": 6.8,
+      "colab_budget_authorized_cu": 15.0,
+      "colab_budget_flexible_up_to_cu": 30.0,
+      "execution_mode": "subagent-driven",
+      "promotion_criteria_approved": true
+    }
+  }
+}

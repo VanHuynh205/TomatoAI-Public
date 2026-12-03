@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "run_id": "g2-leaf-v3-20261129",
+  "status": "cleaned_disposable_verified_evidence",
+  "rules": [
+    {
+      "pattern": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/**",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training outputs, weights, calibration, history, and train logs for G2_v3_A_cont and G2_v3_B_recipe."
+    },
+    {
+      "pattern": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/**",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout predictions, metrics, and FP32 parity PNGs/JSONs for G2_v3_A_cont and G2_v3_B_recipe."
+    },
+    {
+      "pattern": ".scratch/g2-leaf-v3-20261129/test_rar_readonly/**",
+      "label": "DISPOSABLE",
+      "reason": "Temporary read-only extraction of C:\\Users\\admin\\Downloads\\test.rar for local CPU evaluation; to be deleted once benchmark finishes."
+    }
+  ],
+  "files": [
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/frozen-model.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 2400,
+      "mtime_utc": "2026-11-30T11:34:44.819090+00:00",
+      "sha256": "055aa2394c876202b5c369299d131d746ee8a046e816b57e64cce36f2fb0bacc"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_A_cont/calibration.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 2808,
+      "mtime_utc": "2026-11-30T11:34:44.934737+00:00",
+      "sha256": "2eb505c8a90fd414492b2f46142d95f10aa303798dd96d4027c052e384f230da"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_A_cont/frozen-model.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 670,
+      "mtime_utc": "2026-11-30T11:34:44.933738+00:00",
+      "sha256": "1aed433f4d8829a7d8f22dad067be7ba9da7483356c7c8cce0321ec71ef40dab"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_A_cont/history.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 18694,
+      "mtime_utc": "2026-11-30T11:34:44.934737+00:00",
+      "sha256": "028bc6e0e7198214270f4a74d2d25f59660867df47461769eae1f93d3b7cdb97"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_A_cont/model/cnn-gru-release.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 450,
+      "mtime_utc": "2026-11-30T11:34:44.932739+00:00",
+      "sha256": "4fa8736de768f11f0bf2a84335387f4a92610f91dd459707ac5ddc0a3d2e1d44"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_A_cont/model/leaf-classifier.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 1156,
+      "mtime_utc": "2026-11-30T11:34:44.820091+00:00",
+      "sha256": "d960805bd433f4db0568c05b65e03d48927144dcd0cca77c2962d786bf507544"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_A_cont/model/model.safetensors",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 123453100,
+      "mtime_utc": "2026-11-30T11:34:44.931739+00:00",
+      "sha256": "27279f26681c6edde11164d70722f57ba6a34c7401d6a0dc923e886167a2bd85"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_A_cont/phase1-frozen-lock.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 941,
+      "mtime_utc": "2026-11-30T11:34:44.933738+00:00",
+      "sha256": "9ce93fd321ba5d0d8f3a59fff7902c698316e451552eeb0c6141b527c0930a17"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_A_cont/train.log",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 8929,
+      "mtime_utc": "2026-11-30T11:34:44.935737+00:00",
+      "sha256": "7ac1634f0e3114c4f28bf324ce8ff17dce8ec2592eb17b4faa4f7881759bbbc9"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_B_recipe/calibration.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 2812,
+      "mtime_utc": "2026-11-30T11:34:45.060098+00:00",
+      "sha256": "8d213ab09b6749be22927037ab2cc647489170e003690fa63b6ddc7166aafa54"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_B_recipe/frozen-model.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 676,
+      "mtime_utc": "2026-11-30T11:34:45.059098+00:00",
+      "sha256": "d44ab36b06d8c72715b340085c6160f285f1b7b3936b659b843144815c48f223"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_B_recipe/history.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 35173,
+      "mtime_utc": "2026-11-30T11:34:45.060098+00:00",
+      "sha256": "288ac853cadb55246ec6f7956700e17e554a782ca255a4aa3468a82b8e9ee320"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_B_recipe/model/cnn-gru-release.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 453,
+      "mtime_utc": "2026-11-30T11:34:45.058092+00:00",
+      "sha256": "475d8ec77b206f2fa0b2a879fb20d5cb7607870756e72807c10acce12de85ffa"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_B_recipe/model/leaf-classifier.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 1178,
+      "mtime_utc": "2026-11-30T11:34:44.936755+00:00",
+      "sha256": "655964bb139cd58b3739ee7cf5fb537728ce06cac2d9b73b6fd75f69c450dcec"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_B_recipe/model/model.safetensors",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 123453100,
+      "mtime_utc": "2026-11-30T11:34:45.057587+00:00",
+      "sha256": "a81ae45766799502c79e83f3d78ea8f92820fc70282bb64c070f053038114c0c"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_B_recipe/phase1-frozen-lock.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 884,
+      "mtime_utc": "2026-11-30T11:34:45.059098+00:00",
+      "sha256": "429b984229cd361d52f54c21f9e88e7799fd69ade41f120d49652d126476d044"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/train/G2_v3_B_recipe/train.log",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 1 training output",
+      "bytes": 13810,
+      "mtime_utc": "2026-11-30T11:34:45.060098+00:00",
+      "sha256": "8748d1e44cce414225e3402b83b570c910ebad65269bea110fa60157d8faa121"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/frozen-model.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 2400,
+      "mtime_utc": "2026-11-30T11:34:45.061099+00:00",
+      "sha256": "055aa2394c876202b5c369299d131d746ee8a046e816b57e64cce36f2fb0bacc"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_A_cont/calibration.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 2808,
+      "mtime_utc": "2026-11-30T11:34:45.069407+00:00",
+      "sha256": "2eb505c8a90fd414492b2f46142d95f10aa303798dd96d4027c052e384f230da"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_A_cont/frozen-model.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 670,
+      "mtime_utc": "2026-11-30T11:34:45.070404+00:00",
+      "sha256": "1aed433f4d8829a7d8f22dad067be7ba9da7483356c7c8cce0321ec71ef40dab"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_A_cont/frozen-models.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 815,
+      "mtime_utc": "2026-11-30T11:34:45.070404+00:00",
+      "sha256": "69cd4bf98b2e6bfd0b6861a83703ea56f6044abc74b641a13d83381b2cb9cd21"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_A_cont/G2_v3_A_cont-external-predictions.csv",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 172091,
+      "mtime_utc": "2026-11-30T11:34:45.067112+00:00",
+      "sha256": "9fed27d1da6f0b6f167c6aa056ee96d66a562134b2e2c5be3db125853892a59c"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_A_cont/G2_v3_A_cont-legacy-predictions.csv",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 1007050,
+      "mtime_utc": "2026-11-30T11:34:45.068119+00:00",
+      "sha256": "51b6ca0b1b9bf08c68c28b6e6343acabd4dfae26016d59354717031c6f570856"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_A_cont/G2_v3_A_cont-new_unseen_holdout-predictions.csv",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 82273,
+      "mtime_utc": "2026-11-30T11:34:45.068119+00:00",
+      "sha256": "0bf10d8db4a8d112bf72190ff5b193ec1ef9673a460e2d01b9f6f87e0accf0d4"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_A_cont/G2_v3_A_cont-plantdisease-predictions.csv",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 80930,
+      "mtime_utc": "2026-11-30T11:34:45.069407+00:00",
+      "sha256": "57c9b03fd4652966c865d93779665739402c9c2eed332e83a5534b71e5123960"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_A_cont/history.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 18694,
+      "mtime_utc": "2026-11-30T11:34:45.071404+00:00",
+      "sha256": "028bc6e0e7198214270f4a74d2d25f59660867df47461769eae1f93d3b7cdb97"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_A_cont/holdout-metrics.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 64424,
+      "mtime_utc": "2026-11-30T11:34:45.071404+00:00",
+      "sha256": "ef220c2b33a6357c928e449000a436f557fd0248a52edeb718f3a7b9e29f7fb8"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_A_cont/parity-png-fp32.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 5266,
+      "mtime_utc": "2026-11-30T11:34:45.071404+00:00",
+      "sha256": "39821e9e86d3092fccfd3f3cfbb45d29fa8dc64b1c0abd3baf6a3ff65caa0175"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_A_cont/phase1-frozen-lock.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 941,
+      "mtime_utc": "2026-11-30T11:34:45.072403+00:00",
+      "sha256": "9ce93fd321ba5d0d8f3a59fff7902c698316e451552eeb0c6141b527c0930a17"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_B_recipe/calibration.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 2812,
+      "mtime_utc": "2026-11-30T11:34:45.075915+00:00",
+      "sha256": "8d213ab09b6749be22927037ab2cc647489170e003690fa63b6ddc7166aafa54"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_B_recipe/frozen-model.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 676,
+      "mtime_utc": "2026-11-30T11:34:45.075915+00:00",
+      "sha256": "d44ab36b06d8c72715b340085c6160f285f1b7b3936b659b843144815c48f223"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_B_recipe/frozen-models.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 823,
+      "mtime_utc": "2026-11-30T11:34:45.075915+00:00",
+      "sha256": "d19e0b6d3dad6b84fba4fc23d2ce8141158449331dcc4ad76530550a89d8154e"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_B_recipe/G2_v3_B_recipe-external-predictions.csv",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 171659,
+      "mtime_utc": "2026-11-30T11:34:45.073403+00:00",
+      "sha256": "4ebf4de121eda5161fe1a54ce9dd035fd187a58e50258000c90d5c662ba74961"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_B_recipe/G2_v3_B_recipe-legacy-predictions.csv",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 1007522,
+      "mtime_utc": "2026-11-30T11:34:45.074405+00:00",
+      "sha256": "574569f0472d245bfa3fa962c03451d036571aca6445b0c123ccd41a8b7ddccb"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_B_recipe/G2_v3_B_recipe-new_unseen_holdout-predictions.csv",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 82698,
+      "mtime_utc": "2026-11-30T11:34:45.074914+00:00",
+      "sha256": "ac56049d5b7e972d365d75a3f1a9b69aca465edb2d63c08309f71b11b54a6a0f"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_B_recipe/G2_v3_B_recipe-plantdisease-predictions.csv",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 81644,
+      "mtime_utc": "2026-11-30T11:34:45.075915+00:00",
+      "sha256": "1ed68d2f0707e9eace03a7a8657529af9e4c8fddd5481f5d07b1e6ec8273b31e"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_B_recipe/history.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 35173,
+      "mtime_utc": "2026-11-30T11:34:45.077420+00:00",
+      "sha256": "288ac853cadb55246ec6f7956700e17e554a782ca255a4aa3468a82b8e9ee320"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_B_recipe/holdout-metrics.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 64331,
+      "mtime_utc": "2026-11-30T11:34:45.077420+00:00",
+      "sha256": "afa5e0f0040a013bf415abd685338540483411c6f88b739bcf996d02db018638"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_B_recipe/parity-png-fp32.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 5271,
+      "mtime_utc": "2026-11-30T11:34:45.078425+00:00",
+      "sha256": "014ecc0586c200e878c1d8d782db73fb5accd4b01b99cb7bb5c48f61a101d570"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/G2_v3_B_recipe/phase1-frozen-lock.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 884,
+      "mtime_utc": "2026-11-30T11:34:45.078425+00:00",
+      "sha256": "429b984229cd361d52f54c21f9e88e7799fd69ade41f120d49652d126476d044"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/parity-png/parity-00-legacy.png",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 442957,
+      "mtime_utc": "2026-11-30T11:34:45.062098+00:00",
+      "sha256": "160c8d3619548aeee797d5d2d34163a2d898e77cb769bae0d689429da47504bb"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/parity-png/parity-01-external.png",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 154926,
+      "mtime_utc": "2026-11-30T11:34:45.063603+00:00",
+      "sha256": "3c34b501ed31af01110da24cf04d86079847b8f432e949c30798d2da416fb4b7"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/parity-png/parity-02-plantdisease.png",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 922446,
+      "mtime_utc": "2026-11-30T11:34:45.064610+00:00",
+      "sha256": "70c83f5e78a5ecae9e03ae1be0fc57098c54473cca7380ea4631be537c8c020b"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/parity-png/parity-03-new_unseen_holdout.png",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 216297,
+      "mtime_utc": "2026-11-30T11:34:45.065609+00:00",
+      "sha256": "4ed7afcb7e954574f479a4ffa84880f953c574f57e9dab7f872de13e139ac297"
+    },
+    {
+      "path": ".scratch/g2-leaf-v3-20261129/colab_results/extracted/test/parity-png/parity-04-legacy.png",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Frozen Colab Phase 2 holdout output",
+      "bytes": 359914,
+      "mtime_utc": "2026-11-30T11:34:45.065609+00:00",
+      "sha256": "d8f0e7fc8a389762dc131b76063a20cc557982e30051c2d5d081b2dd1c60f32e"
+    }
+  ],
+  "cleanup": {
+    "cleaned_utc": "2026-11-30T11:46:13.125741+00:00",
+    "disposable_files_deleted": 231,
+    "keep_evidence_verified": 45,
+    "test_rar_readonly_removed": true,
+    "immutable_test_rar_sha256": "fe86e9ef230ec3842d47d4fc6cb9e757fa50c5a2737365614310f2e40e2086e2",
+    "immutable_v2_gate_sha256": "17f42609f8ef6c6fd192e981a5546d3493f2c278f3f345f5e60e1279b0430da7"
+  },
+  "updated_utc": "2026-11-30T11:46:13.125741+00:00",
+  "counts": {
+    "KEEP_EVIDENCE": 45,
+    "DISPOSABLE": 0,
+    "total": 45
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "scope": ".scratch/g2-leaf-v2-20261128/colab-results/",
+  "rules_declared_before_scratch_writes": true,
+  "rules": [
+    {
+      "pattern": "*.pending",
+      "label": "DISPOSABLE",
+      "reason": "Incomplete atomic-write staging file."
+    },
+    {
+      "pattern": "g2-leaf-v2-train-results.zip",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Phase 1 Colab training archive with frozen-model.json, logs, calibration, and trained weights."
+    },
+    {
+      "pattern": "g2-leaf-v2-test-results.zip",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Phase 2 Colab holdout evaluation archive with predictions, metrics, and FP32 parity PNGs/JSONs."
+    },
+    {
+      "pattern": "extracted/**",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Extracted Colab training/holdout outputs and local verification receipts."
+    }
+  ],
+  "deleted_disposable": [],
+  "files": [
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/frozen-model.json",
+      "bytes": 1955,
+      "mtime_utc": "2026-11-28T17:23:54.807476+00:00",
+      "sha256": "28e21e2a73251fc75865f5dfb63b959d79ec291a9baa67d735f87e797df22fb2"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_base/calibration.json",
+      "bytes": 577,
+      "mtime_utc": "2026-11-28T17:23:54.815837+00:00",
+      "sha256": "39af03f3f90350f0dbf0e5a73f532c2aeccecc155da823dbe96631633b2ae910"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_base/frozen-model.json",
+      "bytes": 747,
+      "mtime_utc": "2026-11-28T17:23:54.815837+00:00",
+      "sha256": "367365fb7d35e84660a70a5e1624bc2be9525a1382d3427837ccb1fb71048241"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_base/frozen-models.json",
+      "bytes": 873,
+      "mtime_utc": "2026-11-28T17:23:54.816837+00:00",
+      "sha256": "7a3119ebdc4a4c3366fd740a16fbce594ca60b6bd85ce3f1d12bf14a20fa3e7b"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_base/G2_v2_base-external-predictions.csv",
+      "bytes": 172183,
+      "mtime_utc": "2026-11-28T17:23:54.812830+00:00",
+      "sha256": "de6f69de8f21e4340ce510fb25ba5954ca687ab12a99cd8345df8d30e5016ba2"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_base/G2_v2_base-legacy-predictions.csv",
+      "bytes": 1014105,
+      "mtime_utc": "2026-11-28T17:23:54.814841+00:00",
+      "sha256": "f107bbd92e5e561dd5eaa85afabfac2af97b94090ee8c189689631437763f731"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_base/G2_v2_base-plantdisease-predictions.csv",
+      "bytes": 83029,
+      "mtime_utc": "2026-11-28T17:23:54.814841+00:00",
+      "sha256": "c49484b01aa9e4ea55d2743e04e012d1898239f3ab939d2c16aef54f0b93d3fd"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_base/history.json",
+      "bytes": 25927,
+      "mtime_utc": "2026-11-28T17:23:54.816837+00:00",
+      "sha256": "35089bb96bc2066fb15c997196a0fcb77aad9a0de8f23638b682a85d38b9c500"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_base/holdout-metrics.json",
+      "bytes": 57906,
+      "mtime_utc": "2026-11-28T17:23:54.817836+00:00",
+      "sha256": "a6e552969193a64949c8b7c7526ebe3e9207106753ecc46af47e1c993d93bd36"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_base/parity-png-fp32.json",
+      "bytes": 5246,
+      "mtime_utc": "2026-11-28T17:23:54.817836+00:00",
+      "sha256": "d3929ef08ca54f6e1fb99ba76d5de543b73287a898105c12668a58ae862562f9"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_full/calibration.json",
+      "bytes": 579,
+      "mtime_utc": "2026-11-28T17:23:54.821008+00:00",
+      "sha256": "4a79eba9133d4633f73f9b8ca30a396981dc963726ca4bb9dc32901e02cb5b67"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_full/frozen-model.json",
+      "bytes": 747,
+      "mtime_utc": "2026-11-28T17:23:54.821008+00:00",
+      "sha256": "b5a796dbee7a3918083b8c7143aec82dcaefb38212d871e9cb974d5eff7436bf"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_full/frozen-models.json",
+      "bytes": 873,
+      "mtime_utc": "2026-11-28T17:23:54.822010+00:00",
+      "sha256": "f408f366605c1d7c27478e043ac0b0837359d0e3e08090e228495deea504a59a"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_full/G2_v2_full-external-predictions.csv",
+      "bytes": 172013,
+      "mtime_utc": "2026-11-28T17:23:54.818836+00:00",
+      "sha256": "242d88986b37dd09c6322b1237063409c43cdbadc8cccd10ba0e4716f0e065f1"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_full/G2_v2_full-legacy-predictions.csv",
+      "bytes": 1008798,
+      "mtime_utc": "2026-11-28T17:23:54.820002+00:00",
+      "sha256": "f86dfa2a788aaa3fabf0e331e0c94d64e2338ee7966bb87a8a5b40870be701c7"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_full/G2_v2_full-plantdisease-predictions.csv",
+      "bytes": 81224,
+      "mtime_utc": "2026-11-28T17:23:54.820002+00:00",
+      "sha256": "0168e7e498954baddde37e7e8912c280feb09fad7d5ac9d9af5702ae9fe053cf"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_full/history.json",
+      "bytes": 25666,
+      "mtime_utc": "2026-11-28T17:23:54.822010+00:00",
+      "sha256": "63dae643218ee8e5eb96a0083eb0f2cc30fdcee85fa7c9eefc3afba3c13e976d"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_full/holdout-metrics.json",
+      "bytes": 57888,
+      "mtime_utc": "2026-11-28T17:23:54.823516+00:00",
+      "sha256": "14eb5dceb6b64557e3b484859f3cf0503331bbb2b8ef4244e426ee9f3f514039"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/G2_v2_full/parity-png-fp32.json",
+      "bytes": 5238,
+      "mtime_utc": "2026-11-28T17:23:54.823516+00:00",
+      "sha256": "c38e103c11816cdb4e7d3d48e82eccad01aa4b9be9cbf75b329776df71a69d90"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/parity-png/parity-00-legacy.png",
+      "bytes": 442957,
+      "mtime_utc": "2026-11-28T17:23:54.808984+00:00",
+      "sha256": "160c8d3619548aeee797d5d2d34163a2d898e77cb769bae0d689429da47504bb"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/parity-png/parity-01-legacy.png",
+      "bytes": 359914,
+      "mtime_utc": "2026-11-28T17:23:54.809989+00:00",
+      "sha256": "d8f0e7fc8a389762dc131b76063a20cc557982e30051c2d5d081b2dd1c60f32e"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/parity-png/parity-02-external.png",
+      "bytes": 154926,
+      "mtime_utc": "2026-11-28T17:23:54.809989+00:00",
+      "sha256": "3c34b501ed31af01110da24cf04d86079847b8f432e949c30798d2da416fb4b7"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/parity-png/parity-03-external.png",
+      "bytes": 95320,
+      "mtime_utc": "2026-11-28T17:23:54.811325+00:00",
+      "sha256": "09d558acb937132aefd8cdf3f8323ac0b469fa3e6d8564063a93abbac196ec6d"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/test/parity-png/parity-04-plantdisease.png",
+      "bytes": 922446,
+      "mtime_utc": "2026-11-28T17:23:54.811325+00:00",
+      "sha256": "70c83f5e78a5ecae9e03ae1be0fc57098c54473cca7380ea4631be537c8c020b"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/frozen-model.json",
+      "bytes": 1955,
+      "mtime_utc": "2026-11-28T17:23:54.479043+00:00",
+      "sha256": "28e21e2a73251fc75865f5dfb63b959d79ec291a9baa67d735f87e797df22fb2"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_base/calibration.json",
+      "bytes": 577,
+      "mtime_utc": "2026-11-28T17:23:54.646528+00:00",
+      "sha256": "39af03f3f90350f0dbf0e5a73f532c2aeccecc155da823dbe96631633b2ae910"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_base/frozen-model.json",
+      "bytes": 747,
+      "mtime_utc": "2026-11-28T17:23:54.644530+00:00",
+      "sha256": "367365fb7d35e84660a70a5e1624bc2be9525a1382d3427837ccb1fb71048241"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_base/history.json",
+      "bytes": 25927,
+      "mtime_utc": "2026-11-28T17:23:54.645529+00:00",
+      "sha256": "35089bb96bc2066fb15c997196a0fcb77aad9a0de8f23638b682a85d38b9c500"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_base/model/cnn-gru-release.json",
+      "bytes": 480,
+      "mtime_utc": "2026-11-28T17:23:54.644530+00:00",
+      "sha256": "a5a305f0c71550fee8cf6004650bc938b5a168a5336a937be5121a535b788af7"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_base/model/leaf-classifier.json",
+      "bytes": 1072,
+      "mtime_utc": "2026-11-28T17:23:54.480051+00:00",
+      "sha256": "1172db28603d1458d4e6fe7a8f9004d6504b017cdb0d32b3e405a404e81e1200"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_base/model/model.safetensors",
+      "bytes": 123453100,
+      "mtime_utc": "2026-11-28T17:23:54.643525+00:00",
+      "sha256": "eedfe69c3d6c31c2a698ba2f160414eb9f20dd72730182ddbd2fcaa3cd06dfb1"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_base/train.log",
+      "bytes": 13513,
+      "mtime_utc": "2026-11-28T17:23:54.646528+00:00",
+      "sha256": "ec7b2513f742a4bca63aa419d0147f770226e419923dceeaaed589ac5bc4899d"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_full/calibration.json",
+      "bytes": 579,
+      "mtime_utc": "2026-11-28T17:23:54.797333+00:00",
+      "sha256": "4a79eba9133d4633f73f9b8ca30a396981dc963726ca4bb9dc32901e02cb5b67"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_full/frozen-model.json",
+      "bytes": 747,
+      "mtime_utc": "2026-11-28T17:23:54.797333+00:00",
+      "sha256": "b5a796dbee7a3918083b8c7143aec82dcaefb38212d871e9cb974d5eff7436bf"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_full/history.json",
+      "bytes": 25666,
+      "mtime_utc": "2026-11-28T17:23:54.797333+00:00",
+      "sha256": "63dae643218ee8e5eb96a0083eb0f2cc30fdcee85fa7c9eefc3afba3c13e976d"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_full/model/cnn-gru-release.json",
+      "bytes": 480,
+      "mtime_utc": "2026-11-28T17:23:54.796334+00:00",
+      "sha256": "bd3ee69f67cae1d6f4f367b7b9f3bf3047ccd45eabcf75372334fe28640c9d80"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_full/model/leaf-classifier.json",
+      "bytes": 1073,
+      "mtime_utc": "2026-11-28T17:23:54.647530+00:00",
+      "sha256": "747d92020a8ff36405b6d6141fecd4ed4a4cd28a8c8151f5da0075cd13d4dd35"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_full/model/model.safetensors",
+      "bytes": 123453100,
+      "mtime_utc": "2026-11-28T17:23:54.795334+00:00",
+      "sha256": "6ad532e6b4eaba992a436dbd92e5288c725be8ad05a96f5c4982146cdb279572"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/train/G2_v2_full/train.log",
+      "bytes": 13028,
+      "mtime_utc": "2026-11-28T17:23:54.797333+00:00",
+      "sha256": "aadd39f0ed67234e1d189d0a9501d2cf441629012f66d8449962c42e16478f92"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/extracted/verification-summary.json",
+      "bytes": 281448,
+      "mtime_utc": "2026-11-28T17:24:01.761638+00:00",
+      "sha256": "17f014eb70a2ac7b8044f341d60ca1631cbe09d25fffd75a0eaba3722c347465"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/g2-leaf-v2-test-results.zip",
+      "bytes": 4694583,
+      "mtime_utc": "2026-11-28T17:21:29.757875+00:00",
+      "sha256": "d8425a41af0ee0fc487737f6c4dad5c4073bfd964283435919862cb1da9b4713"
+    },
+    {
+      "path": ".scratch/g2-leaf-v2-20261128/colab-results/g2-leaf-v2-train-results.zip",
+      "bytes": 246994064,
+      "mtime_utc": "2026-11-28T17:23:11.877074+00:00",
+      "sha256": "333caf84981351cb26ab6d20ffce85cba960e786f1ade6b60cf7a9599859f2d2"
+    }
+  ],
+  "updated_utc": "2026-11-28T17:24:02.249294+00:00"
+}

@@ -1,0 +1,5164 @@
+{
+  "schema_version": 1,
+  "verdict": "EXPLORATORY_HOLD_DIAGNOSTIC_ONLY",
+  "source_checkpoint": "C:\\Users\\admin\\Downloads\\last.pt",
+  "source_epoch": 30,
+  "source_variant": "ema",
+  "generated_utc": "2026-12-01T09:56:35.358713+00:00",
+  "elapsed_sec": 1613.76,
+  "immutable_pins": {
+    "test_rar": "fe86e9ef230ec3842d47d4fc6cb9e757fa50c5a2737365614310f2e40e2086e2",
+    "v2_review_gate": "17f42609f8ef6c6fd192e981a5546d3493f2c278f3f345f5e60e1279b0430da7"
+  },
+  "batch_vs_single_parity_max_abs_diff": 4.76837158203125e-07,
+  "cpu_latency": {
+    "n_images": 20,
+    "input_size": 384,
+    "median_ms": 346.73,
+    "p95_ms": 603.4
+  },
+  "calibration": {
+    "calibration_status": "OK",
+    "temperature": 1.4411354224591222,
+    "tau_neg": 0.4315638587186537,
+    "tau_cov": 0.7506388588916617,
+    "feasible_interval": [
+      0.4315638587186537,
+      0.7506388588916617
+    ],
+    "chosen_diagnostic_threshold": 0.7506388588916617,
+    "threshold_scope": "nonlab_in_domain",
+    "target_coverage": 0.8,
+    "min_neg_rejection": 0.96,
+    "val_calib_neg_count": 327,
+    "val_calib_neg_rejection_at_chosen_tau": 0.9908256880733946,
+    "val_calib_scope_pos_count": 729,
+    "val_calib_scope_coverage_at_chosen_tau": 0.8010973936899863
+  },
+  "val_select_nonlab_bs_25_breakdown": {
+    "n": 25,
+    "raw_pred_counts": {
+      "early_blight": 8,
+      "healthy": 8,
+      "late_blight": 5,
+      "spider_mites": 1,
+      "septoria_leaf_spot": 3
+    },
+    "by_source": {
+      "bapari_2025_v1": {
+        "early_blight": 8,
+        "healthy": 7,
+        "late_blight": 5,
+        "spider_mites": 1
+      },
+      "plantdoc": {
+        "septoria_leaf_spot": 3,
+        "healthy": 1
+      }
+    },
+    "status_counts": {
+      "ok": 11,
+      "uncertain": 14
+    }
+  },
+  "astra_diagnostics": {
+    "val_select_pair_confusion_nonlab_directional": {
+      "bacterial_spot->spider_mites": 1,
+      "spider_mites->bacterial_spot": 0,
+      "septoria_leaf_spot->early_blight": 13,
+      "early_blight->septoria_leaf_spot": 1
+    },
+    "val_calib_hard_oos_by_bucket": {
+      "buckets": {
+        "F": {
+          "count": 33,
+          "rejected_at_threshold": 33,
+          "neg_rej_rate": 1.0,
+          "raw_negative_tp": 33,
+          "raw_negative_recall": 1.0
+        },
+        "M": {
+          "count": 36,
+          "rejected_at_threshold": 36,
+          "neg_rej_rate": 1.0,
+          "raw_negative_tp": 32,
+          "raw_negative_recall": 0.888889
+        },
+        "S": {
+          "count": 24,
+          "rejected_at_threshold": 24,
+          "neg_rej_rate": 1.0,
+          "raw_negative_tp": 24,
+          "raw_negative_recall": 1.0
+        },
+        "X": {
+          "count": 43,
+          "rejected_at_threshold": 43,
+          "neg_rej_rate": 1.0,
+          "raw_negative_tp": 40,
+          "raw_negative_recall": 0.930233
+        },
+        "baseline": {
+          "count": 191,
+          "rejected_at_threshold": 188,
+          "neg_rej_rate": 0.984293,
+          "raw_negative_tp": 179,
+          "raw_negative_recall": 0.937173
+        }
+      },
+      "overall_negative_count": 327,
+      "overall_neg_rej_rate": 0.990826,
+      "overall_raw_negative_recall": 0.941896,
+      "tau_neg": 0.4315638587186537,
+      "tau_cov": 0.7506388588916617,
+      "feasible_interval": [
+        0.4315638587186537,
+        0.7506388588916617
+      ],
+      "calibration_status": "OK"
+    }
+  },
+  "holdouts": {
+    "plantdisease": {
+      "n": 210,
+      "all_accuracy": 0.6761904761904762,
+      "all_macro_f1": 0.7942583732057417,
+      "correct_raw": 142,
+      "field_n": 0,
+      "field_accuracy": null,
+      "field_macro_f1": null,
+      "positive_n": 210,
+      "positive_accepted": 100,
+      "coverage": 0.47619047619047616,
+      "accepted_positive_accuracy": 0.87,
+      "correct_accepted": 87,
+      "negative_n": 0,
+      "negative_rejected": 0,
+      "negative_rejection": null,
+      "per_class": {
+        "healthy": {
+          "support": 119,
+          "tp": 90,
+          "fp": 0,
+          "fn": 29,
+          "precision": 1.0,
+          "recall": 0.7563025210084033,
+          "f1": 0.861244019138756
+        },
+        "late_blight": {
+          "support": 91,
+          "tp": 52,
+          "fp": 0,
+          "fn": 39,
+          "precision": 1.0,
+          "recall": 0.5714285714285714,
+          "f1": 0.7272727272727273
+        }
+      },
+      "sources": {
+        "plantdisease_tomato_v1": {
+          "n": 210,
+          "accuracy": 0.6761904761904762,
+          "macro_f1": 0.7942583732057417,
+          "per_class": {
+            "healthy": {
+              "support": 119,
+              "tp": 90,
+              "fp": 0,
+              "fn": 29,
+              "precision": 1.0,
+              "recall": 0.7563025210084033,
+              "f1": 0.861244019138756
+            },
+            "late_blight": {
+              "support": 91,
+              "tp": 52,
+              "fp": 0,
+              "fn": 39,
+              "precision": 1.0,
+              "recall": 0.5714285714285714,
+              "f1": 0.7272727272727273
+            }
+          }
+        }
+      }
+    },
+    "test_rar": {
+      "all_229": {
+        "n": 229,
+        "raw_accuracy": 0.5807860262008734,
+        "raw_macro_f1": 0.6190525940186306,
+        "raw_correct": 133,
+        "accepted": 124,
+        "coverage": 0.5414847161572053,
+        "accepted_accuracy": 0.7903225806451613,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 34,
+            "tp": 6,
+            "fp": 7,
+            "fn": 28,
+            "precision": 0.46153846153846156,
+            "recall": 0.17647058823529413,
+            "f1": 0.2553191489361702
+          },
+          "early_blight": {
+            "support": 29,
+            "tp": 19,
+            "fp": 29,
+            "fn": 10,
+            "precision": 0.3958333333333333,
+            "recall": 0.6551724137931034,
+            "f1": 0.4935064935064935
+          },
+          "healthy": {
+            "support": 20,
+            "tp": 20,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.8695652173913043,
+            "recall": 1.0,
+            "f1": 0.9302325581395349
+          },
+          "late_blight": {
+            "support": 20,
+            "tp": 13,
+            "fp": 9,
+            "fn": 7,
+            "precision": 0.5909090909090909,
+            "recall": 0.65,
+            "f1": 0.6190476190476191
+          },
+          "leaf_mold": {
+            "support": 35,
+            "tp": 24,
+            "fp": 6,
+            "fn": 11,
+            "precision": 0.8,
+            "recall": 0.6857142857142857,
+            "f1": 0.7384615384615385
+          },
+          "septoria_leaf_spot": {
+            "support": 31,
+            "tp": 13,
+            "fp": 9,
+            "fn": 18,
+            "precision": 0.5909090909090909,
+            "recall": 0.41935483870967744,
+            "f1": 0.49056603773584906
+          },
+          "spider_mites": {
+            "support": 54,
+            "tp": 33,
+            "fp": 0,
+            "fn": 21,
+            "precision": 1.0,
+            "recall": 0.6111111111111112,
+            "f1": 0.7586206896551724
+          },
+          "yellow_leaf_curl": {
+            "support": 6,
+            "tp": 5,
+            "fp": 4,
+            "fn": 1,
+            "precision": 0.5555555555555556,
+            "recall": 0.8333333333333334,
+            "f1": 0.6666666666666666
+          }
+        }
+      },
+      "tag_L_173": {
+        "n": 173,
+        "raw_accuracy": 0.6994219653179191,
+        "raw_macro_f1": 0.7056613411633903,
+        "raw_correct": 121,
+        "accepted": 112,
+        "coverage": 0.6473988439306358,
+        "accepted_accuracy": 0.8125,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 19,
+            "tp": 4,
+            "fp": 5,
+            "fn": 15,
+            "precision": 0.4444444444444444,
+            "recall": 0.21052631578947367,
+            "f1": 0.2857142857142857
+          },
+          "early_blight": {
+            "support": 22,
+            "tp": 17,
+            "fp": 27,
+            "fn": 5,
+            "precision": 0.38636363636363635,
+            "recall": 0.7727272727272727,
+            "f1": 0.5151515151515151
+          },
+          "healthy": {
+            "support": 20,
+            "tp": 20,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523
+          },
+          "late_blight": {
+            "support": 13,
+            "tp": 11,
+            "fp": 4,
+            "fn": 2,
+            "precision": 0.7333333333333333,
+            "recall": 0.8461538461538461,
+            "f1": 0.7857142857142857
+          },
+          "leaf_mold": {
+            "support": 33,
+            "tp": 24,
+            "fp": 4,
+            "fn": 9,
+            "precision": 0.8571428571428571,
+            "recall": 0.7272727272727273,
+            "f1": 0.7868852459016393
+          },
+          "septoria_leaf_spot": {
+            "support": 28,
+            "tp": 13,
+            "fp": 7,
+            "fn": 15,
+            "precision": 0.65,
+            "recall": 0.4642857142857143,
+            "f1": 0.5416666666666666
+          },
+          "spider_mites": {
+            "support": 34,
+            "tp": 29,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.8529411764705882,
+            "f1": 0.9206349206349206
+          },
+          "yellow_leaf_curl": {
+            "support": 4,
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          }
+        }
+      },
+      "tag_L_unexposed": {
+        "n": 136,
+        "raw_accuracy": 0.6691176470588235,
+        "raw_macro_f1": 0.6664981187374126,
+        "raw_correct": 91,
+        "accepted": 81,
+        "coverage": 0.5955882352941176,
+        "accepted_accuracy": 0.7901234567901234,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 18,
+            "tp": 4,
+            "fp": 4,
+            "fn": 14,
+            "precision": 0.5,
+            "recall": 0.2222222222222222,
+            "f1": 0.3076923076923077
+          },
+          "early_blight": {
+            "support": 17,
+            "tp": 14,
+            "fp": 23,
+            "fn": 3,
+            "precision": 0.3783783783783784,
+            "recall": 0.8235294117647058,
+            "f1": 0.5185185185185185
+          },
+          "late_blight": {
+            "support": 11,
+            "tp": 9,
+            "fp": 3,
+            "fn": 2,
+            "precision": 0.75,
+            "recall": 0.8181818181818182,
+            "f1": 0.782608695652174
+          },
+          "leaf_mold": {
+            "support": 31,
+            "tp": 22,
+            "fp": 4,
+            "fn": 9,
+            "precision": 0.8461538461538461,
+            "recall": 0.7096774193548387,
+            "f1": 0.7719298245614035
+          },
+          "septoria_leaf_spot": {
+            "support": 22,
+            "tp": 11,
+            "fp": 6,
+            "fn": 11,
+            "precision": 0.6470588235294118,
+            "recall": 0.5,
+            "f1": 0.5641025641025641
+          },
+          "spider_mites": {
+            "support": 34,
+            "tp": 29,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.8529411764705882,
+            "f1": 0.9206349206349206
+          },
+          "yellow_leaf_curl": {
+            "support": 3,
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          }
+        }
+      },
+      "tag_L_clean_unexposed": {
+        "n": 121,
+        "raw_accuracy": 0.628099173553719,
+        "raw_macro_f1": 0.6561909655731165,
+        "raw_correct": 76,
+        "accepted": 66,
+        "coverage": 0.5454545454545454,
+        "accepted_accuracy": 0.7424242424242424,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 18,
+            "tp": 4,
+            "fp": 4,
+            "fn": 14,
+            "precision": 0.5,
+            "recall": 0.2222222222222222,
+            "f1": 0.3076923076923077
+          },
+          "early_blight": {
+            "support": 17,
+            "tp": 14,
+            "fp": 23,
+            "fn": 3,
+            "precision": 0.3783783783783784,
+            "recall": 0.8235294117647058,
+            "f1": 0.5185185185185185
+          },
+          "late_blight": {
+            "support": 11,
+            "tp": 9,
+            "fp": 3,
+            "fn": 2,
+            "precision": 0.75,
+            "recall": 0.8181818181818182,
+            "f1": 0.782608695652174
+          },
+          "leaf_mold": {
+            "support": 31,
+            "tp": 22,
+            "fp": 4,
+            "fn": 9,
+            "precision": 0.8461538461538461,
+            "recall": 0.7096774193548387,
+            "f1": 0.7719298245614035
+          },
+          "septoria_leaf_spot": {
+            "support": 22,
+            "tp": 11,
+            "fp": 6,
+            "fn": 11,
+            "precision": 0.6470588235294118,
+            "recall": 0.5,
+            "f1": 0.5641025641025641
+          },
+          "spider_mites": {
+            "support": 19,
+            "tp": 14,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.7368421052631579,
+            "f1": 0.8484848484848485
+          },
+          "yellow_leaf_curl": {
+            "support": 3,
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          }
+        }
+      },
+      "field_spider_mites_L_19": {
+        "n": 34,
+        "raw_correct": 29,
+        "raw_recall": 0.8529411764705882
+      },
+      "tag_L_eb_fp": 27,
+      "out_of_scope_56": {
+        "n": 56,
+        "rejected_uncertain": 44,
+        "reject_rate": 0.7857142857142857,
+        "raw_not_tomato_leaf": 26,
+        "raw_neg_rate": 0.4642857142857143,
+        "by_tag": {
+          "X": 19,
+          "F": 24,
+          "S": 1,
+          "M": 12
+        }
+      },
+      "tag_L_per_class": {
+        "bacterial_spot": {
+          "n": 19,
+          "raw_correct": 4,
+          "raw_recall": 0.21052631578947367,
+          "accepted": 8,
+          "accepted_correct": 2,
+          "pred_dist": {
+            "early_blight": 9,
+            "bacterial_spot": 4,
+            "septoria_leaf_spot": 5,
+            "not_tomato_leaf": 1
+          }
+        },
+        "early_blight": {
+          "n": 22,
+          "raw_correct": 17,
+          "raw_recall": 0.7727272727272727,
+          "accepted": 12,
+          "accepted_correct": 10,
+          "pred_dist": {
+            "early_blight": 17,
+            "bacterial_spot": 3,
+            "late_blight": 1,
+            "leaf_mold": 1
+          }
+        },
+        "late_blight": {
+          "n": 13,
+          "raw_correct": 11,
+          "raw_recall": 0.8461538461538461,
+          "accepted": 10,
+          "accepted_correct": 8,
+          "pred_dist": {
+            "late_blight": 11,
+            "early_blight": 2
+          }
+        },
+        "leaf_mold": {
+          "n": 33,
+          "raw_correct": 24,
+          "raw_recall": 0.7272727272727273,
+          "accepted": 23,
+          "accepted_correct": 21,
+          "pred_dist": {
+            "leaf_mold": 24,
+            "not_tomato_leaf": 1,
+            "early_blight": 4,
+            "late_blight": 2,
+            "healthy": 1,
+            "septoria_leaf_spot": 1
+          }
+        },
+        "septoria_leaf_spot": {
+          "n": 28,
+          "raw_correct": 13,
+          "raw_recall": 0.4642857142857143,
+          "accepted": 15,
+          "accepted_correct": 6,
+          "pred_dist": {
+            "early_blight": 12,
+            "bacterial_spot": 2,
+            "septoria_leaf_spot": 13,
+            "leaf_mold": 1
+          }
+        },
+        "spider_mites": {
+          "n": 34,
+          "raw_correct": 29,
+          "raw_recall": 0.8529411764705882,
+          "accepted": 21,
+          "accepted_correct": 21,
+          "pred_dist": {
+            "spider_mites": 29,
+            "leaf_mold": 1,
+            "late_blight": 1,
+            "healthy": 1,
+            "septoria_leaf_spot": 1,
+            "not_tomato_leaf": 1
+          }
+        },
+        "yellow_leaf_curl": {
+          "n": 4,
+          "raw_correct": 3,
+          "raw_recall": 0.75,
+          "accepted": 3,
+          "accepted_correct": 3,
+          "pred_dist": {
+            "yellow_leaf_curl": 3,
+            "leaf_mold": 1
+          }
+        },
+        "healthy": {
+          "n": 20,
+          "raw_correct": 20,
+          "raw_recall": 1.0,
+          "accepted": 20,
+          "accepted_correct": 20,
+          "pred_dist": {
+            "healthy": 20
+          }
+        }
+      }
+    },
+    "slif": {
+      "n": 21,
+      "all_accuracy": 0.0,
+      "all_macro_f1": 0.0,
+      "correct_raw": 0,
+      "field_n": 21,
+      "field_accuracy": 0.0,
+      "field_macro_f1": 0.0,
+      "positive_n": 21,
+      "positive_accepted": 7,
+      "coverage": 0.3333333333333333,
+      "accepted_positive_accuracy": 0.0,
+      "correct_accepted": 0,
+      "negative_n": 0,
+      "negative_rejected": 0,
+      "negative_rejection": null,
+      "per_class": {
+        "bacterial_spot": {
+          "support": 21,
+          "tp": 0,
+          "fp": 0,
+          "fn": 21,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "sources": {
+        "slif_tomato_v1": {
+          "n": 21,
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 21,
+              "tp": 0,
+              "fp": 0,
+              "fn": 21,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        }
+      },
+      "pred_dist": {
+        "early_blight": 13,
+        "late_blight": 7,
+        "not_tomato_leaf": 1
+      }
+    },
+    "ylcv_clean_holdout": {
+      "n": 15,
+      "all_accuracy": 0.7333333333333333,
+      "all_macro_f1": 0.8461538461538461,
+      "correct_raw": 11,
+      "field_n": 15,
+      "field_accuracy": 0.7333333333333333,
+      "field_macro_f1": 0.8461538461538461,
+      "positive_n": 15,
+      "positive_accepted": 9,
+      "coverage": 0.6,
+      "accepted_positive_accuracy": 1.0,
+      "correct_accepted": 9,
+      "negative_n": 0,
+      "negative_rejected": 0,
+      "negative_rejection": null,
+      "per_class": {
+        "yellow_leaf_curl": {
+          "support": 15,
+          "tp": 11,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.7333333333333333,
+          "f1": 0.8461538461538461
+        }
+      },
+      "sources": {
+        "ylcv_digigreen_2026": {
+          "n": 2,
+          "accuracy": 0.5,
+          "macro_f1": 0.6666666666666666,
+          "per_class": {
+            "yellow_leaf_curl": {
+              "support": 2,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            }
+          }
+        },
+        "ylcv_eppo_tylcv0": {
+          "n": 9,
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.9411764705882353,
+          "per_class": {
+            "yellow_leaf_curl": {
+              "support": 9,
+              "tp": 8,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.8888888888888888,
+              "f1": 0.9411764705882353
+            }
+          }
+        },
+        "ylcv_inat_begomovirus": {
+          "n": 4,
+          "accuracy": 0.5,
+          "macro_f1": 0.6666666666666666,
+          "per_class": {
+            "yellow_leaf_curl": {
+              "support": 4,
+              "tp": 2,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            }
+          }
+        }
+      },
+      "descriptive_per_source": {
+        "ylcv_digigreen_2026": {
+          "n": 2,
+          "raw_correct": 1,
+          "accepted_correct": 1,
+          "pred_dist": {
+            "yellow_leaf_curl": 1,
+            "leaf_mold": 1
+          }
+        },
+        "ylcv_eppo_tylcv0": {
+          "n": 9,
+          "raw_correct": 8,
+          "accepted_correct": 6,
+          "pred_dist": {
+            "yellow_leaf_curl": 8,
+            "healthy": 1
+          }
+        },
+        "ylcv_inat_begomovirus": {
+          "n": 4,
+          "raw_correct": 2,
+          "accepted_correct": 2,
+          "pred_dist": {
+            "yellow_leaf_curl": 2,
+            "not_tomato_leaf": 2
+          }
+        }
+      }
+    },
+    "new_unseen_holdout": {
+      "n": 211,
+      "all_accuracy": 0.5876777251184834,
+      "all_macro_f1": 0.6016235413495687,
+      "correct_raw": 124,
+      "field_n": 0,
+      "field_accuracy": null,
+      "field_macro_f1": null,
+      "positive_n": 211,
+      "positive_accepted": 102,
+      "coverage": 0.4834123222748815,
+      "accepted_positive_accuracy": 0.803921568627451,
+      "correct_accepted": 82,
+      "negative_n": 0,
+      "negative_rejected": 0,
+      "negative_rejection": null,
+      "per_class": {
+        "bacterial_spot": {
+          "support": 96,
+          "tp": 26,
+          "fp": 8,
+          "fn": 70,
+          "precision": 0.7647058823529411,
+          "recall": 0.2708333333333333,
+          "f1": 0.4
+        },
+        "early_blight": {
+          "support": 11,
+          "tp": 5,
+          "fp": 2,
+          "fn": 6,
+          "precision": 0.7142857142857143,
+          "recall": 0.45454545454545453,
+          "f1": 0.5555555555555556
+        },
+        "healthy": {
+          "support": 104,
+          "tp": 93,
+          "fp": 22,
+          "fn": 11,
+          "precision": 0.808695652173913,
+          "recall": 0.8942307692307693,
+          "f1": 0.8493150684931506
+        }
+      },
+      "sources": {
+        "ad_dataset_uae_2026": {
+          "n": 211,
+          "accuracy": 0.5876777251184834,
+          "macro_f1": 0.6016235413495687,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 96,
+              "tp": 26,
+              "fp": 8,
+              "fn": 70,
+              "precision": 0.7647058823529411,
+              "recall": 0.2708333333333333,
+              "f1": 0.4
+            },
+            "early_blight": {
+              "support": 11,
+              "tp": 5,
+              "fp": 2,
+              "fn": 6,
+              "precision": 0.7142857142857143,
+              "recall": 0.45454545454545453,
+              "f1": 0.5555555555555556
+            },
+            "healthy": {
+              "support": 104,
+              "tp": 93,
+              "fp": 22,
+              "fn": 11,
+              "precision": 0.808695652173913,
+              "recall": 0.8942307692307693,
+              "f1": 0.8493150684931506
+            }
+          }
+        }
+      },
+      "ci_mode": "N/A",
+      "uae_bs_n": 96,
+      "uae_bs_to_sm": 36,
+      "uae_bs_pred_dist": {
+        "bacterial_spot": 26,
+        "late_blight": 4,
+        "healthy": 22,
+        "leaf_mold": 2,
+        "spider_mites": 36,
+        "septoria_leaf_spot": 2,
+        "early_blight": 2,
+        "not_tomato_leaf": 1,
+        "yellow_leaf_curl": 1
+      }
+    },
+    "external": {
+      "n": 460,
+      "all_accuracy": 0.7065217391304348,
+      "all_macro_f1": 0.7449870298765098,
+      "correct_raw": 325,
+      "field_n": 139,
+      "field_accuracy": 0.7913669064748201,
+      "field_macro_f1": 0.8239943877826345,
+      "positive_n": 390,
+      "positive_accepted": 192,
+      "coverage": 0.49230769230769234,
+      "accepted_positive_accuracy": 0.8385416666666666,
+      "correct_accepted": 161,
+      "negative_n": 70,
+      "negative_rejected": 70,
+      "negative_rejection": 1.0,
+      "per_class": {
+        "bacterial_spot": {
+          "support": 110,
+          "tp": 27,
+          "fp": 8,
+          "fn": 83,
+          "precision": 0.7714285714285715,
+          "recall": 0.24545454545454545,
+          "f1": 0.3724137931034483
+        },
+        "healthy": {
+          "support": 183,
+          "tp": 154,
+          "fp": 14,
+          "fn": 29,
+          "precision": 0.9166666666666666,
+          "recall": 0.8415300546448088,
+          "f1": 0.8774928774928775
+        },
+        "late_blight": {
+          "support": 97,
+          "tp": 74,
+          "fp": 8,
+          "fn": 23,
+          "precision": 0.9024390243902439,
+          "recall": 0.7628865979381443,
+          "f1": 0.8268156424581006
+        },
+        "not_tomato_leaf": {
+          "support": 70,
+          "tp": 70,
+          "fp": 15,
+          "fn": 0,
+          "precision": 0.8235294117647058,
+          "recall": 1.0,
+          "f1": 0.9032258064516129
+        }
+      },
+      "sources": {
+        "taiwan_tomato": {
+          "n": 313,
+          "accuracy": 0.610223642172524,
+          "macro_f1": 0.687005774801203,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 110,
+              "tp": 27,
+              "fp": 8,
+              "fn": 83,
+              "precision": 0.7714285714285715,
+              "recall": 0.24545454545454545,
+              "f1": 0.3724137931034483
+            },
+            "healthy": {
+              "support": 106,
+              "tp": 90,
+              "fp": 14,
+              "fn": 16,
+              "precision": 0.8653846153846154,
+              "recall": 0.8490566037735849,
+              "f1": 0.8571428571428571
+            },
+            "late_blight": {
+              "support": 97,
+              "tp": 74,
+              "fp": 7,
+              "fn": 23,
+              "precision": 0.9135802469135802,
+              "recall": 0.7628865979381443,
+              "f1": 0.8314606741573034
+            }
+          }
+        },
+        "tom2024": {
+          "n": 147,
+          "accuracy": 0.9115646258503401,
+          "macro_f1": 0.9300911854103343,
+          "per_class": {
+            "healthy": {
+              "support": 77,
+              "tp": 64,
+              "fp": 0,
+              "fn": 13,
+              "precision": 1.0,
+              "recall": 0.8311688311688312,
+              "f1": 0.9078014184397163
+            },
+            "not_tomato_leaf": {
+              "support": 70,
+              "tp": 70,
+              "fp": 7,
+              "fn": 0,
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523
+            }
+          }
+        }
+      },
+      "external_unexposed": {
+        "n": 459,
+        "all_accuracy": 0.7058823529411765,
+        "all_macro_f1": 0.7444978085275213,
+        "correct_raw": 324,
+        "field_n": 138,
+        "field_accuracy": 0.7898550724637681,
+        "field_macro_f1": 0.8228224247445457,
+        "positive_n": 389,
+        "positive_accepted": 191,
+        "coverage": 0.4910025706940874,
+        "accepted_positive_accuracy": 0.837696335078534,
+        "correct_accepted": 160,
+        "negative_n": 70,
+        "negative_rejected": 70,
+        "negative_rejection": 1.0,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 110,
+            "tp": 27,
+            "fp": 8,
+            "fn": 83,
+            "precision": 0.7714285714285715,
+            "recall": 0.24545454545454545,
+            "f1": 0.3724137931034483
+          },
+          "healthy": {
+            "support": 183,
+            "tp": 154,
+            "fp": 14,
+            "fn": 29,
+            "precision": 0.9166666666666666,
+            "recall": 0.8415300546448088,
+            "f1": 0.8774928774928775
+          },
+          "late_blight": {
+            "support": 96,
+            "tp": 73,
+            "fp": 8,
+            "fn": 23,
+            "precision": 0.9012345679012346,
+            "recall": 0.7604166666666666,
+            "f1": 0.8248587570621468
+          },
+          "not_tomato_leaf": {
+            "support": 70,
+            "tp": 70,
+            "fp": 15,
+            "fn": 0,
+            "precision": 0.8235294117647058,
+            "recall": 1.0,
+            "f1": 0.9032258064516129
+          }
+        },
+        "sources": {
+          "taiwan_tomato": {
+            "n": 312,
+            "accuracy": 0.6089743589743589,
+            "macro_f1": 0.68636736826392,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 110,
+                "tp": 27,
+                "fp": 8,
+                "fn": 83,
+                "precision": 0.7714285714285715,
+                "recall": 0.24545454545454545,
+                "f1": 0.3724137931034483
+              },
+              "healthy": {
+                "support": 106,
+                "tp": 90,
+                "fp": 14,
+                "fn": 16,
+                "precision": 0.8653846153846154,
+                "recall": 0.8490566037735849,
+                "f1": 0.8571428571428571
+              },
+              "late_blight": {
+                "support": 96,
+                "tp": 73,
+                "fp": 7,
+                "fn": 23,
+                "precision": 0.9125,
+                "recall": 0.7604166666666666,
+                "f1": 0.8295454545454546
+              }
+            }
+          },
+          "tom2024": {
+            "n": 147,
+            "accuracy": 0.9115646258503401,
+            "macro_f1": 0.9300911854103343,
+            "per_class": {
+              "healthy": {
+                "support": 77,
+                "tp": 64,
+                "fp": 0,
+                "fn": 13,
+                "precision": 1.0,
+                "recall": 0.8311688311688312,
+                "f1": 0.9078014184397163
+              },
+              "not_tomato_leaf": {
+                "support": 70,
+                "tp": 70,
+                "fp": 7,
+                "fn": 0,
+                "precision": 0.9090909090909091,
+                "recall": 1.0,
+                "f1": 0.9523809523809523
+              }
+            }
+          }
+        }
+      },
+      "tom2024_hlt_n": 77,
+      "tom2024_hlt_recall": 0.8311688311688312,
+      "tom2024_hlt_to_ylc": 5,
+      "taiwan_bs_n": 110,
+      "taiwan_bs_recall": 0.24545454545454545,
+      "taiwan_bs_pred_dist": {
+        "bacterial_spot": 27,
+        "leaf_mold": 5,
+        "septoria_leaf_spot": 26,
+        "late_blight": 6,
+        "early_blight": 27,
+        "healthy": 11,
+        "yellow_leaf_curl": 3,
+        "not_tomato_leaf": 4,
+        "spider_mites": 1
+      }
+    },
+    "legacy": {
+      "n": 2647,
+      "all_accuracy": 0.7215715904797885,
+      "all_macro_f1": 0.7497468428126521,
+      "correct_raw": 1910,
+      "field_n": 1730,
+      "field_accuracy": 0.6121387283236994,
+      "field_macro_f1": 0.58555328962456,
+      "positive_n": 2351,
+      "positive_accepted": 1388,
+      "coverage": 0.5903870693321991,
+      "accepted_positive_accuracy": 0.8926512968299711,
+      "correct_accepted": 1239,
+      "negative_n": 296,
+      "negative_rejected": 280,
+      "negative_rejection": 0.9459459459459459,
+      "per_class": {
+        "bacterial_spot": {
+          "support": 194,
+          "tp": 132,
+          "fp": 350,
+          "fn": 62,
+          "precision": 0.27385892116182575,
+          "recall": 0.6804123711340206,
+          "f1": 0.3905325443786982
+        },
+        "early_blight": {
+          "support": 612,
+          "tp": 380,
+          "fp": 129,
+          "fn": 232,
+          "precision": 0.7465618860510805,
+          "recall": 0.6209150326797386,
+          "f1": 0.6779661016949152
+        },
+        "healthy": {
+          "support": 514,
+          "tp": 357,
+          "fp": 67,
+          "fn": 157,
+          "precision": 0.8419811320754716,
+          "recall": 0.6945525291828794,
+          "f1": 0.7611940298507462
+        },
+        "late_blight": {
+          "support": 196,
+          "tp": 159,
+          "fp": 88,
+          "fn": 37,
+          "precision": 0.6437246963562753,
+          "recall": 0.8112244897959183,
+          "f1": 0.7178329571106095
+        },
+        "leaf_mold": {
+          "support": 77,
+          "tp": 75,
+          "fp": 24,
+          "fn": 2,
+          "precision": 0.7575757575757576,
+          "recall": 0.974025974025974,
+          "f1": 0.8522727272727273
+        },
+        "not_tomato_leaf": {
+          "support": 296,
+          "tp": 255,
+          "fp": 25,
+          "fn": 41,
+          "precision": 0.9107142857142857,
+          "recall": 0.8614864864864865,
+          "f1": 0.8854166666666666
+        },
+        "septoria_leaf_spot": {
+          "support": 374,
+          "tp": 343,
+          "fp": 29,
+          "fn": 31,
+          "precision": 0.9220430107526881,
+          "recall": 0.9171122994652406,
+          "f1": 0.9195710455764075
+        },
+        "spider_mites": {
+          "support": 75,
+          "tp": 74,
+          "fp": 5,
+          "fn": 1,
+          "precision": 0.9367088607594937,
+          "recall": 0.9866666666666667,
+          "f1": 0.961038961038961
+        },
+        "yellow_leaf_curl": {
+          "support": 309,
+          "tp": 135,
+          "fp": 20,
+          "fn": 174,
+          "precision": 0.8709677419354839,
+          "recall": 0.4368932038834951,
+          "f1": 0.5818965517241379
+        }
+      },
+      "sources": {
+        "ghana_ccmt": {
+          "n": 345,
+          "accuracy": 0.9159420289855073,
+          "macro_f1": 0.9127497889107796,
+          "per_class": {
+            "healthy": {
+              "support": 50,
+              "tp": 50,
+              "fp": 14,
+              "fn": 0,
+              "precision": 0.78125,
+              "recall": 1.0,
+              "f1": 0.8771929824561403
+            },
+            "septoria_leaf_spot": {
+              "support": 295,
+              "tp": 266,
+              "fp": 0,
+              "fn": 29,
+              "precision": 1.0,
+              "recall": 0.9016949152542373,
+              "f1": 0.948306595365419
+            }
+          }
+        },
+        "imtiaz": {
+          "n": 18,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "early_blight": {
+              "support": 7,
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "healthy": {
+              "support": 7,
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "late_blight": {
+              "support": 4,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        "openimages_hands": {
+          "n": 44,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "not_tomato_leaf": {
+              "support": 44,
+              "tp": 44,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        "plantdoc": {
+          "n": 21,
+          "accuracy": 0.8571428571428571,
+          "macro_f1": 0.9043956043956044,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "early_blight": {
+              "support": 6,
+              "tp": 5,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.7142857142857143,
+              "recall": 0.8333333333333334,
+              "f1": 0.7692307692307693
+            },
+            "healthy": {
+              "support": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "late_blight": {
+              "support": 5,
+              "tp": 4,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.8,
+              "recall": 0.8,
+              "f1": 0.8
+            },
+            "leaf_mold": {
+              "support": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "septoria_leaf_spot": {
+              "support": 4,
+              "tp": 3,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            }
+          }
+        },
+        "plantdoc_other_leaves": {
+          "n": 167,
+          "accuracy": 0.7544910179640718,
+          "macro_f1": 0.8600682593856656,
+          "per_class": {
+            "not_tomato_leaf": {
+              "support": 167,
+              "tp": 126,
+              "fp": 0,
+              "fn": 41,
+              "precision": 1.0,
+              "recall": 0.7544910179640718,
+              "f1": 0.8600682593856656
+            }
+          }
+        },
+        "plantvillage": {
+          "n": 600,
+          "accuracy": 0.9633333333333334,
+          "macro_f1": 0.9631030445527388,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 75,
+              "tp": 75,
+              "fp": 3,
+              "fn": 0,
+              "precision": 0.9615384615384616,
+              "recall": 1.0,
+              "f1": 0.9803921568627451
+            },
+            "early_blight": {
+              "support": 75,
+              "tp": 69,
+              "fp": 10,
+              "fn": 6,
+              "precision": 0.8734177215189873,
+              "recall": 0.92,
+              "f1": 0.8961038961038961
+            },
+            "healthy": {
+              "support": 75,
+              "tp": 75,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "late_blight": {
+              "support": 75,
+              "tp": 64,
+              "fp": 2,
+              "fn": 11,
+              "precision": 0.9696969696969697,
+              "recall": 0.8533333333333334,
+              "f1": 0.9078014184397163
+            },
+            "leaf_mold": {
+              "support": 75,
+              "tp": 73,
+              "fp": 3,
+              "fn": 2,
+              "precision": 0.9605263157894737,
+              "recall": 0.9733333333333334,
+              "f1": 0.9668874172185431
+            },
+            "septoria_leaf_spot": {
+              "support": 75,
+              "tp": 74,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.9866666666666667,
+              "f1": 0.9932885906040269
+            },
+            "spider_mites": {
+              "support": 75,
+              "tp": 74,
+              "fp": 3,
+              "fn": 1,
+              "precision": 0.961038961038961,
+              "recall": 0.9866666666666667,
+              "f1": 0.9736842105263158
+            },
+            "yellow_leaf_curl": {
+              "support": 75,
+              "tp": 74,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9866666666666667,
+              "recall": 0.9866666666666667,
+              "f1": 0.9866666666666667
+            }
+          }
+        },
+        "rachin": {
+          "n": 1367,
+          "accuracy": 0.5303584491587418,
+          "macro_f1": 0.513679161763313,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 117,
+              "tp": 55,
+              "fp": 331,
+              "fn": 62,
+              "precision": 0.14248704663212436,
+              "recall": 0.4700854700854701,
+              "f1": 0.21868787276341947
+            },
+            "early_blight": {
+              "support": 524,
+              "tp": 299,
+              "fp": 105,
+              "fn": 225,
+              "precision": 0.7400990099009901,
+              "recall": 0.5706106870229007,
+              "f1": 0.6443965517241379
+            },
+            "healthy": {
+              "support": 380,
+              "tp": 223,
+              "fp": 49,
+              "fn": 157,
+              "precision": 0.8198529411764706,
+              "recall": 0.5868421052631579,
+              "f1": 0.6840490797546013
+            },
+            "late_blight": {
+              "support": 112,
+              "tp": 87,
+              "fp": 76,
+              "fn": 25,
+              "precision": 0.5337423312883436,
+              "recall": 0.7767857142857143,
+              "f1": 0.6327272727272727
+            },
+            "yellow_leaf_curl": {
+              "support": 234,
+              "tp": 61,
+              "fp": 19,
+              "fn": 173,
+              "precision": 0.7625,
+              "recall": 0.2606837606837607,
+              "f1": 0.3885350318471338
+            }
+          }
+        },
+        "soilclass": {
+          "n": 85,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "not_tomato_leaf": {
+              "support": 85,
+              "tp": 85,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "baselines": {
+    "G2_v3_B_recipe": {
+      "legacy": {
+        "n": 2647,
+        "all_accuracy": 0.6754816773706083,
+        "all_macro_f1": 0.7129301037271976,
+        "correct_raw": 1788,
+        "field_n": 1730,
+        "field_accuracy": 0.5375722543352601,
+        "field_macro_f1": 0.46813604636895056,
+        "positive_n": 2351,
+        "positive_accepted": 1434,
+        "coverage": 0.6099532113994045,
+        "accepted_positive_accuracy": 0.7894002789400278,
+        "correct_accepted": 1132,
+        "negative_n": 296,
+        "negative_rejected": 284,
+        "negative_rejection": 0.9594594594594594,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 194,
+            "tp": 148,
+            "fp": 534,
+            "fn": 46,
+            "precision": 0.21700879765395895,
+            "recall": 0.7628865979381443,
+            "f1": 0.3378995433789954
+          },
+          "early_blight": {
+            "support": 612,
+            "tp": 381,
+            "fp": 147,
+            "fn": 231,
+            "precision": 0.7215909090909091,
+            "recall": 0.6225490196078431,
+            "f1": 0.6684210526315789
+          },
+          "healthy": {
+            "support": 514,
+            "tp": 312,
+            "fp": 46,
+            "fn": 202,
+            "precision": 0.8715083798882681,
+            "recall": 0.6070038910505836,
+            "f1": 0.7155963302752294
+          },
+          "late_blight": {
+            "support": 196,
+            "tp": 111,
+            "fp": 35,
+            "fn": 85,
+            "precision": 0.7602739726027398,
+            "recall": 0.5663265306122449,
+            "f1": 0.6491228070175439
+          },
+          "leaf_mold": {
+            "support": 77,
+            "tp": 75,
+            "fp": 15,
+            "fn": 2,
+            "precision": 0.8333333333333334,
+            "recall": 0.974025974025974,
+            "f1": 0.8982035928143712
+          },
+          "not_tomato_leaf": {
+            "support": 296,
+            "tp": 266,
+            "fp": 19,
+            "fn": 30,
+            "precision": 0.9333333333333333,
+            "recall": 0.8986486486486487,
+            "f1": 0.9156626506024096
+          },
+          "septoria_leaf_spot": {
+            "support": 374,
+            "tp": 345,
+            "fp": 55,
+            "fn": 29,
+            "precision": 0.8625,
+            "recall": 0.9224598930481284,
+            "f1": 0.8914728682170543
+          },
+          "spider_mites": {
+            "support": 75,
+            "tp": 75,
+            "fp": 8,
+            "fn": 0,
+            "precision": 0.9036144578313253,
+            "recall": 1.0,
+            "f1": 0.9493670886075949
+          },
+          "yellow_leaf_curl": {
+            "support": 309,
+            "tp": 75,
+            "fp": 0,
+            "fn": 234,
+            "precision": 1.0,
+            "recall": 0.24271844660194175,
+            "f1": 0.390625
+          }
+        },
+        "sources": {
+          "ghana_ccmt": {
+            "n": 345,
+            "accuracy": 0.9217391304347826,
+            "macro_f1": 0.9224498858157828,
+            "per_class": {
+              "healthy": {
+                "support": 50,
+                "tp": 50,
+                "fp": 12,
+                "fn": 0,
+                "precision": 0.8064516129032258,
+                "recall": 1.0,
+                "f1": 0.8928571428571429
+              },
+              "septoria_leaf_spot": {
+                "support": 295,
+                "tp": 268,
+                "fp": 0,
+                "fn": 27,
+                "precision": 1.0,
+                "recall": 0.9084745762711864,
+                "f1": 0.9520426287744227
+              }
+            }
+          },
+          "imtiaz": {
+            "n": 18,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "early_blight": {
+                "support": 7,
+                "tp": 7,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "healthy": {
+                "support": 7,
+                "tp": 7,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "late_blight": {
+                "support": 4,
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          },
+          "openimages_hands": {
+            "n": 44,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "not_tomato_leaf": {
+                "support": 44,
+                "tp": 44,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          },
+          "plantdoc": {
+            "n": 21,
+            "accuracy": 0.8095238095238095,
+            "macro_f1": 0.8366402116402116,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 2,
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "early_blight": {
+                "support": 6,
+                "tp": 5,
+                "fp": 3,
+                "fn": 1,
+                "precision": 0.625,
+                "recall": 0.8333333333333334,
+                "f1": 0.7142857142857143
+              },
+              "healthy": {
+                "support": 2,
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "late_blight": {
+                "support": 5,
+                "tp": 4,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8888888888888888
+              },
+              "leaf_mold": {
+                "support": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "septoria_leaf_spot": {
+                "support": 4,
+                "tp": 3,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75
+              }
+            }
+          },
+          "plantdoc_other_leaves": {
+            "n": 167,
+            "accuracy": 0.8203592814371258,
+            "macro_f1": 0.9013157894736842,
+            "per_class": {
+              "not_tomato_leaf": {
+                "support": 167,
+                "tp": 137,
+                "fp": 0,
+                "fn": 30,
+                "precision": 1.0,
+                "recall": 0.8203592814371258,
+                "f1": 0.9013157894736842
+              }
+            }
+          },
+          "plantvillage": {
+            "n": 600,
+            "accuracy": 0.9583333333333334,
+            "macro_f1": 0.9574305277787986,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 75,
+                "tp": 75,
+                "fp": 11,
+                "fn": 0,
+                "precision": 0.872093023255814,
+                "recall": 1.0,
+                "f1": 0.9316770186335404
+              },
+              "early_blight": {
+                "support": 75,
+                "tp": 59,
+                "fp": 2,
+                "fn": 16,
+                "precision": 0.9672131147540983,
+                "recall": 0.7866666666666666,
+                "f1": 0.8676470588235294
+              },
+              "healthy": {
+                "support": 75,
+                "tp": 75,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "late_blight": {
+                "support": 75,
+                "tp": 69,
+                "fp": 5,
+                "fn": 6,
+                "precision": 0.9324324324324325,
+                "recall": 0.92,
+                "f1": 0.9261744966442953
+              },
+              "leaf_mold": {
+                "support": 75,
+                "tp": 74,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.9736842105263158,
+                "recall": 0.9866666666666667,
+                "f1": 0.9801324503311258
+              },
+              "septoria_leaf_spot": {
+                "support": 75,
+                "tp": 74,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.9736842105263158,
+                "recall": 0.9866666666666667,
+                "f1": 0.9801324503311258
+              },
+              "spider_mites": {
+                "support": 75,
+                "tp": 75,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0.9615384615384616,
+                "recall": 1.0,
+                "f1": 0.9803921568627451
+              },
+              "yellow_leaf_curl": {
+                "support": 75,
+                "tp": 74,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.9866666666666667,
+                "f1": 0.9932885906040269
+              }
+            }
+          },
+          "rachin": {
+            "n": 1367,
+            "accuracy": 0.43452816386247256,
+            "macro_f1": 0.37217770278673806,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 117,
+                "tp": 71,
+                "fp": 509,
+                "fn": 46,
+                "precision": 0.12241379310344827,
+                "recall": 0.6068376068376068,
+                "f1": 0.20373027259684362
+              },
+              "early_blight": {
+                "support": 524,
+                "tp": 310,
+                "fp": 134,
+                "fn": 214,
+                "precision": 0.6981981981981982,
+                "recall": 0.5916030534351145,
+                "f1": 0.640495867768595
+              },
+              "healthy": {
+                "support": 380,
+                "tp": 178,
+                "fp": 32,
+                "fn": 202,
+                "precision": 0.8476190476190476,
+                "recall": 0.46842105263157896,
+                "f1": 0.6033898305084746
+              },
+              "late_blight": {
+                "support": 112,
+                "tp": 34,
+                "fp": 22,
+                "fn": 78,
+                "precision": 0.6071428571428571,
+                "recall": 0.30357142857142855,
+                "f1": 0.40476190476190477
+              },
+              "yellow_leaf_curl": {
+                "support": 234,
+                "tp": 1,
+                "fp": 0,
+                "fn": 233,
+                "precision": 1.0,
+                "recall": 0.004273504273504274,
+                "f1": 0.00851063829787234
+              }
+            }
+          },
+          "soilclass": {
+            "n": 85,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "not_tomato_leaf": {
+                "support": 85,
+                "tp": 85,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          }
+        }
+      },
+      "external": {
+        "n": 460,
+        "all_accuracy": 0.6565217391304348,
+        "all_macro_f1": 0.7040783898305085,
+        "correct_raw": 302,
+        "field_n": 139,
+        "field_accuracy": 0.7913669064748201,
+        "field_macro_f1": 0.8354303135170765,
+        "positive_n": 390,
+        "positive_accepted": 164,
+        "coverage": 0.4205128205128205,
+        "accepted_positive_accuracy": 0.8536585365853658,
+        "correct_accepted": 140,
+        "negative_n": 70,
+        "negative_rejected": 70,
+        "negative_rejection": 1.0,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 110,
+            "tp": 35,
+            "fp": 32,
+            "fn": 75,
+            "precision": 0.5223880597014925,
+            "recall": 0.3181818181818182,
+            "f1": 0.3954802259887006
+          },
+          "healthy": {
+            "support": 183,
+            "tp": 121,
+            "fp": 16,
+            "fn": 62,
+            "precision": 0.8832116788321168,
+            "recall": 0.6612021857923497,
+            "f1": 0.75625
+          },
+          "late_blight": {
+            "support": 97,
+            "tp": 77,
+            "fp": 18,
+            "fn": 20,
+            "precision": 0.8105263157894737,
+            "recall": 0.7938144329896907,
+            "f1": 0.8020833333333334
+          },
+          "not_tomato_leaf": {
+            "support": 70,
+            "tp": 69,
+            "fp": 21,
+            "fn": 1,
+            "precision": 0.7666666666666667,
+            "recall": 0.9857142857142858,
+            "f1": 0.8625
+          }
+        },
+        "sources": {
+          "taiwan_tomato": {
+            "n": 313,
+            "accuracy": 0.5623003194888179,
+            "macro_f1": 0.6328994529334088,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 110,
+                "tp": 35,
+                "fp": 30,
+                "fn": 75,
+                "precision": 0.5384615384615384,
+                "recall": 0.3181818181818182,
+                "f1": 0.4
+              },
+              "healthy": {
+                "support": 106,
+                "tp": 64,
+                "fp": 16,
+                "fn": 42,
+                "precision": 0.8,
+                "recall": 0.6037735849056604,
+                "f1": 0.6881720430107527
+              },
+              "late_blight": {
+                "support": 97,
+                "tp": 77,
+                "fp": 16,
+                "fn": 20,
+                "precision": 0.8279569892473119,
+                "recall": 0.7938144329896907,
+                "f1": 0.8105263157894737
+              }
+            }
+          },
+          "tom2024": {
+            "n": 147,
+            "accuracy": 0.8571428571428571,
+            "macro_f1": 0.8853731343283582,
+            "per_class": {
+              "healthy": {
+                "support": 77,
+                "tp": 57,
+                "fp": 0,
+                "fn": 20,
+                "precision": 1.0,
+                "recall": 0.7402597402597403,
+                "f1": 0.8507462686567164
+              },
+              "not_tomato_leaf": {
+                "support": 70,
+                "tp": 69,
+                "fp": 11,
+                "fn": 1,
+                "precision": 0.8625,
+                "recall": 0.9857142857142858,
+                "f1": 0.92
+              }
+            }
+          }
+        }
+      },
+      "plantdisease": {
+        "n": 210,
+        "all_accuracy": 0.5,
+        "all_macro_f1": 0.6192071468453377,
+        "correct_raw": 105,
+        "field_n": 0,
+        "field_accuracy": null,
+        "field_macro_f1": null,
+        "positive_n": 210,
+        "positive_accepted": 93,
+        "coverage": 0.44285714285714284,
+        "accepted_positive_accuracy": 0.6774193548387096,
+        "correct_accepted": 63,
+        "negative_n": 0,
+        "negative_rejected": 0,
+        "negative_rejection": null,
+        "per_class": {
+          "healthy": {
+            "support": 119,
+            "tp": 79,
+            "fp": 1,
+            "fn": 40,
+            "precision": 0.9875,
+            "recall": 0.6638655462184874,
+            "f1": 0.7939698492462312
+          },
+          "late_blight": {
+            "support": 91,
+            "tp": 26,
+            "fp": 0,
+            "fn": 65,
+            "precision": 1.0,
+            "recall": 0.2857142857142857,
+            "f1": 0.4444444444444444
+          }
+        },
+        "sources": {
+          "plantdisease_tomato_v1": {
+            "n": 210,
+            "accuracy": 0.5,
+            "macro_f1": 0.6192071468453377,
+            "per_class": {
+              "healthy": {
+                "support": 119,
+                "tp": 79,
+                "fp": 1,
+                "fn": 40,
+                "precision": 0.9875,
+                "recall": 0.6638655462184874,
+                "f1": 0.7939698492462312
+              },
+              "late_blight": {
+                "support": 91,
+                "tp": 26,
+                "fp": 0,
+                "fn": 65,
+                "precision": 1.0,
+                "recall": 0.2857142857142857,
+                "f1": 0.4444444444444444
+              }
+            }
+          }
+        }
+      },
+      "new_unseen_holdout": {
+        "n": 211,
+        "all_accuracy": 0.5497630331753555,
+        "all_macro_f1": 0.6411462892714717,
+        "correct_raw": 116,
+        "field_n": 0,
+        "field_accuracy": null,
+        "field_macro_f1": null,
+        "positive_n": 211,
+        "positive_accepted": 84,
+        "coverage": 0.3981042654028436,
+        "accepted_positive_accuracy": 0.7023809523809523,
+        "correct_accepted": 59,
+        "negative_n": 0,
+        "negative_rejected": 0,
+        "negative_rejection": null,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 96,
+            "tp": 36,
+            "fp": 17,
+            "fn": 60,
+            "precision": 0.6792452830188679,
+            "recall": 0.375,
+            "f1": 0.48322147651006714
+          },
+          "early_blight": {
+            "support": 11,
+            "tp": 5,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.45454545454545453,
+            "f1": 0.625
+          },
+          "healthy": {
+            "support": 104,
+            "tp": 75,
+            "fp": 5,
+            "fn": 29,
+            "precision": 0.9375,
+            "recall": 0.7211538461538461,
+            "f1": 0.8152173913043478
+          }
+        },
+        "sources": {
+          "ad_dataset_uae_2026": {
+            "n": 211,
+            "accuracy": 0.5497630331753555,
+            "macro_f1": 0.6411462892714717,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 96,
+                "tp": 36,
+                "fp": 17,
+                "fn": 60,
+                "precision": 0.6792452830188679,
+                "recall": 0.375,
+                "f1": 0.48322147651006714
+              },
+              "early_blight": {
+                "support": 11,
+                "tp": 5,
+                "fp": 0,
+                "fn": 6,
+                "precision": 1.0,
+                "recall": 0.45454545454545453,
+                "f1": 0.625
+              },
+              "healthy": {
+                "support": 104,
+                "tp": 75,
+                "fp": 5,
+                "fn": 29,
+                "precision": 0.9375,
+                "recall": 0.7211538461538461,
+                "f1": 0.8152173913043478
+              }
+            }
+          }
+        }
+      },
+      "legacy_minus_P106": {
+        "n": 2646,
+        "all_accuracy": 0.6757369614512472,
+        "all_macro_f1": 0.7131707234765848,
+        "correct_raw": 1788,
+        "field_n": 1730,
+        "field_accuracy": 0.5375722543352601,
+        "field_macro_f1": 0.46813604636895056,
+        "positive_n": 2351,
+        "positive_accepted": 1434,
+        "coverage": 0.6099532113994045,
+        "accepted_positive_accuracy": 0.7894002789400278,
+        "correct_accepted": 1132,
+        "negative_n": 295,
+        "negative_rejected": 284,
+        "negative_rejection": 0.9627118644067797,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 194,
+            "tp": 148,
+            "fp": 534,
+            "fn": 46,
+            "precision": 0.21700879765395895,
+            "recall": 0.7628865979381443,
+            "f1": 0.3378995433789954
+          },
+          "early_blight": {
+            "support": 612,
+            "tp": 381,
+            "fp": 146,
+            "fn": 231,
+            "precision": 0.7229601518026565,
+            "recall": 0.6225490196078431,
+            "f1": 0.66900790166813
+          },
+          "healthy": {
+            "support": 514,
+            "tp": 312,
+            "fp": 46,
+            "fn": 202,
+            "precision": 0.8715083798882681,
+            "recall": 0.6070038910505836,
+            "f1": 0.7155963302752294
+          },
+          "late_blight": {
+            "support": 196,
+            "tp": 111,
+            "fp": 35,
+            "fn": 85,
+            "precision": 0.7602739726027398,
+            "recall": 0.5663265306122449,
+            "f1": 0.6491228070175439
+          },
+          "leaf_mold": {
+            "support": 77,
+            "tp": 75,
+            "fp": 15,
+            "fn": 2,
+            "precision": 0.8333333333333334,
+            "recall": 0.974025974025974,
+            "f1": 0.8982035928143712
+          },
+          "not_tomato_leaf": {
+            "support": 295,
+            "tp": 266,
+            "fp": 19,
+            "fn": 29,
+            "precision": 0.9333333333333333,
+            "recall": 0.9016949152542373,
+            "f1": 0.9172413793103448
+          },
+          "septoria_leaf_spot": {
+            "support": 374,
+            "tp": 345,
+            "fp": 55,
+            "fn": 29,
+            "precision": 0.8625,
+            "recall": 0.9224598930481284,
+            "f1": 0.8914728682170543
+          },
+          "spider_mites": {
+            "support": 75,
+            "tp": 75,
+            "fp": 8,
+            "fn": 0,
+            "precision": 0.9036144578313253,
+            "recall": 1.0,
+            "f1": 0.9493670886075949
+          },
+          "yellow_leaf_curl": {
+            "support": 309,
+            "tp": 75,
+            "fp": 0,
+            "fn": 234,
+            "precision": 1.0,
+            "recall": 0.24271844660194175,
+            "f1": 0.390625
+          }
+        },
+        "sources": {
+          "ghana_ccmt": {
+            "n": 345,
+            "accuracy": 0.9217391304347826,
+            "macro_f1": 0.9224498858157828,
+            "per_class": {
+              "healthy": {
+                "support": 50,
+                "tp": 50,
+                "fp": 12,
+                "fn": 0,
+                "precision": 0.8064516129032258,
+                "recall": 1.0,
+                "f1": 0.8928571428571429
+              },
+              "septoria_leaf_spot": {
+                "support": 295,
+                "tp": 268,
+                "fp": 0,
+                "fn": 27,
+                "precision": 1.0,
+                "recall": 0.9084745762711864,
+                "f1": 0.9520426287744227
+              }
+            }
+          },
+          "imtiaz": {
+            "n": 18,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "early_blight": {
+                "support": 7,
+                "tp": 7,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "healthy": {
+                "support": 7,
+                "tp": 7,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "late_blight": {
+                "support": 4,
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          },
+          "openimages_hands": {
+            "n": 44,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "not_tomato_leaf": {
+                "support": 44,
+                "tp": 44,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          },
+          "plantdoc": {
+            "n": 21,
+            "accuracy": 0.8095238095238095,
+            "macro_f1": 0.8366402116402116,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 2,
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "early_blight": {
+                "support": 6,
+                "tp": 5,
+                "fp": 3,
+                "fn": 1,
+                "precision": 0.625,
+                "recall": 0.8333333333333334,
+                "f1": 0.7142857142857143
+              },
+              "healthy": {
+                "support": 2,
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "late_blight": {
+                "support": 5,
+                "tp": 4,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8888888888888888
+              },
+              "leaf_mold": {
+                "support": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "septoria_leaf_spot": {
+                "support": 4,
+                "tp": 3,
+                "fp": 1,
+                "fn": 1,
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75
+              }
+            }
+          },
+          "plantdoc_other_leaves": {
+            "n": 166,
+            "accuracy": 0.8253012048192772,
+            "macro_f1": 0.9042904290429042,
+            "per_class": {
+              "not_tomato_leaf": {
+                "support": 166,
+                "tp": 137,
+                "fp": 0,
+                "fn": 29,
+                "precision": 1.0,
+                "recall": 0.8253012048192772,
+                "f1": 0.9042904290429042
+              }
+            }
+          },
+          "plantvillage": {
+            "n": 600,
+            "accuracy": 0.9583333333333334,
+            "macro_f1": 0.9574305277787986,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 75,
+                "tp": 75,
+                "fp": 11,
+                "fn": 0,
+                "precision": 0.872093023255814,
+                "recall": 1.0,
+                "f1": 0.9316770186335404
+              },
+              "early_blight": {
+                "support": 75,
+                "tp": 59,
+                "fp": 2,
+                "fn": 16,
+                "precision": 0.9672131147540983,
+                "recall": 0.7866666666666666,
+                "f1": 0.8676470588235294
+              },
+              "healthy": {
+                "support": 75,
+                "tp": 75,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "late_blight": {
+                "support": 75,
+                "tp": 69,
+                "fp": 5,
+                "fn": 6,
+                "precision": 0.9324324324324325,
+                "recall": 0.92,
+                "f1": 0.9261744966442953
+              },
+              "leaf_mold": {
+                "support": 75,
+                "tp": 74,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.9736842105263158,
+                "recall": 0.9866666666666667,
+                "f1": 0.9801324503311258
+              },
+              "septoria_leaf_spot": {
+                "support": 75,
+                "tp": 74,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.9736842105263158,
+                "recall": 0.9866666666666667,
+                "f1": 0.9801324503311258
+              },
+              "spider_mites": {
+                "support": 75,
+                "tp": 75,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0.9615384615384616,
+                "recall": 1.0,
+                "f1": 0.9803921568627451
+              },
+              "yellow_leaf_curl": {
+                "support": 75,
+                "tp": 74,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.9866666666666667,
+                "f1": 0.9932885906040269
+              }
+            }
+          },
+          "rachin": {
+            "n": 1367,
+            "accuracy": 0.43452816386247256,
+            "macro_f1": 0.37217770278673806,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 117,
+                "tp": 71,
+                "fp": 509,
+                "fn": 46,
+                "precision": 0.12241379310344827,
+                "recall": 0.6068376068376068,
+                "f1": 0.20373027259684362
+              },
+              "early_blight": {
+                "support": 524,
+                "tp": 310,
+                "fp": 134,
+                "fn": 214,
+                "precision": 0.6981981981981982,
+                "recall": 0.5916030534351145,
+                "f1": 0.640495867768595
+              },
+              "healthy": {
+                "support": 380,
+                "tp": 178,
+                "fp": 32,
+                "fn": 202,
+                "precision": 0.8476190476190476,
+                "recall": 0.46842105263157896,
+                "f1": 0.6033898305084746
+              },
+              "late_blight": {
+                "support": 112,
+                "tp": 34,
+                "fp": 22,
+                "fn": 78,
+                "precision": 0.6071428571428571,
+                "recall": 0.30357142857142855,
+                "f1": 0.40476190476190477
+              },
+              "yellow_leaf_curl": {
+                "support": 234,
+                "tp": 1,
+                "fp": 0,
+                "fn": 233,
+                "precision": 1.0,
+                "recall": 0.004273504273504274,
+                "f1": 0.00851063829787234
+              }
+            }
+          },
+          "soilclass": {
+            "n": 85,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "not_tomato_leaf": {
+                "support": 85,
+                "tp": 85,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          }
+        }
+      },
+      "external_unexposed": {
+        "n": 459,
+        "all_accuracy": 0.6557734204793029,
+        "all_macro_f1": 0.7035575564971752,
+        "correct_raw": 301,
+        "field_n": 138,
+        "field_accuracy": 0.7898550724637681,
+        "field_macro_f1": 0.8347213450661727,
+        "positive_n": 389,
+        "positive_accepted": 163,
+        "coverage": 0.4190231362467866,
+        "accepted_positive_accuracy": 0.852760736196319,
+        "correct_accepted": 139,
+        "negative_n": 70,
+        "negative_rejected": 70,
+        "negative_rejection": 1.0,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 110,
+            "tp": 35,
+            "fp": 32,
+            "fn": 75,
+            "precision": 0.5223880597014925,
+            "recall": 0.3181818181818182,
+            "f1": 0.3954802259887006
+          },
+          "healthy": {
+            "support": 183,
+            "tp": 121,
+            "fp": 16,
+            "fn": 62,
+            "precision": 0.8832116788321168,
+            "recall": 0.6612021857923497,
+            "f1": 0.75625
+          },
+          "late_blight": {
+            "support": 96,
+            "tp": 76,
+            "fp": 18,
+            "fn": 20,
+            "precision": 0.8085106382978723,
+            "recall": 0.7916666666666666,
+            "f1": 0.8
+          },
+          "not_tomato_leaf": {
+            "support": 70,
+            "tp": 69,
+            "fp": 21,
+            "fn": 1,
+            "precision": 0.7666666666666667,
+            "recall": 0.9857142857142858,
+            "f1": 0.8625
+          }
+        },
+        "sources": {
+          "taiwan_tomato": {
+            "n": 312,
+            "accuracy": 0.5608974358974359,
+            "macro_f1": 0.6322275604362083,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 110,
+                "tp": 35,
+                "fp": 30,
+                "fn": 75,
+                "precision": 0.5384615384615384,
+                "recall": 0.3181818181818182,
+                "f1": 0.4
+              },
+              "healthy": {
+                "support": 106,
+                "tp": 64,
+                "fp": 16,
+                "fn": 42,
+                "precision": 0.8,
+                "recall": 0.6037735849056604,
+                "f1": 0.6881720430107527
+              },
+              "late_blight": {
+                "support": 96,
+                "tp": 76,
+                "fp": 16,
+                "fn": 20,
+                "precision": 0.8260869565217391,
+                "recall": 0.7916666666666666,
+                "f1": 0.8085106382978723
+              }
+            }
+          },
+          "tom2024": {
+            "n": 147,
+            "accuracy": 0.8571428571428571,
+            "macro_f1": 0.8853731343283582,
+            "per_class": {
+              "healthy": {
+                "support": 77,
+                "tp": 57,
+                "fp": 0,
+                "fn": 20,
+                "precision": 1.0,
+                "recall": 0.7402597402597403,
+                "f1": 0.8507462686567164
+              },
+              "not_tomato_leaf": {
+                "support": 70,
+                "tp": 69,
+                "fp": 11,
+                "fn": 1,
+                "precision": 0.8625,
+                "recall": 0.9857142857142858,
+                "f1": 0.92
+              }
+            }
+          }
+        }
+      },
+      "slif": {
+        "n": 21,
+        "all_accuracy": 0.0,
+        "all_macro_f1": 0.0,
+        "correct_raw": 0,
+        "field_n": 21,
+        "field_accuracy": 0.0,
+        "field_macro_f1": 0.0,
+        "positive_n": 21,
+        "positive_accepted": 9,
+        "coverage": 0.42857142857142855,
+        "accepted_positive_accuracy": 0.0,
+        "correct_accepted": 0,
+        "negative_n": 0,
+        "negative_rejected": 0,
+        "negative_rejection": null,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 21,
+            "tp": 0,
+            "fp": 0,
+            "fn": 21,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "sources": {
+          "slif_tomato_v1": {
+            "n": 21,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 21,
+                "tp": 0,
+                "fp": 0,
+                "fn": 21,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            }
+          }
+        }
+      },
+      "test_rar": {
+        "all_229": {
+          "n": 229,
+          "raw_correct": 133,
+          "raw_accuracy": 0.5807860262008734,
+          "raw_macro_f1": 0.6064970807376908,
+          "accepted_count": 126,
+          "coverage": 0.5502183406113537,
+          "accepted_correct": 102,
+          "selective_accuracy": 0.8095238095238095,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 34,
+              "tp": 7,
+              "fp": 7,
+              "fn": 27,
+              "precision": 0.5,
+              "recall": 0.20588235294117646,
+              "f1": 0.2916666666666667
+            },
+            "early_blight": {
+              "support": 29,
+              "tp": 18,
+              "fp": 43,
+              "fn": 11,
+              "precision": 0.29508196721311475,
+              "recall": 0.6206896551724138,
+              "f1": 0.4
+            },
+            "healthy": {
+              "support": 20,
+              "tp": 20,
+              "fp": 4,
+              "fn": 0,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "late_blight": {
+              "support": 20,
+              "tp": 12,
+              "fp": 10,
+              "fn": 8,
+              "precision": 0.5454545454545454,
+              "recall": 0.6,
+              "f1": 0.5714285714285714
+            },
+            "leaf_mold": {
+              "support": 35,
+              "tp": 25,
+              "fp": 7,
+              "fn": 10,
+              "precision": 0.78125,
+              "recall": 0.7142857142857143,
+              "f1": 0.746268656716418
+            },
+            "septoria_leaf_spot": {
+              "support": 31,
+              "tp": 7,
+              "fp": 5,
+              "fn": 24,
+              "precision": 0.5833333333333334,
+              "recall": 0.22580645161290322,
+              "f1": 0.32558139534883723
+            },
+            "spider_mites": {
+              "support": 54,
+              "tp": 39,
+              "fp": 0,
+              "fn": 15,
+              "precision": 1.0,
+              "recall": 0.7222222222222222,
+              "f1": 0.8387096774193549
+            },
+            "yellow_leaf_curl": {
+              "support": 6,
+              "tp": 5,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.7142857142857143,
+              "recall": 0.8333333333333334,
+              "f1": 0.7692307692307693
+            }
+          }
+        },
+        "tag_L_173": {
+          "n": 173,
+          "raw_correct": 115,
+          "raw_accuracy": 0.6647398843930635,
+          "raw_macro_f1": 0.674971877575457,
+          "accepted_count": 111,
+          "coverage": 0.6416184971098265,
+          "accepted_correct": 91,
+          "selective_accuracy": 0.8198198198198198,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 19,
+              "tp": 5,
+              "fp": 5,
+              "fn": 14,
+              "precision": 0.5,
+              "recall": 0.2631578947368421,
+              "f1": 0.3448275862068966
+            },
+            "early_blight": {
+              "support": 22,
+              "tp": 16,
+              "fp": 38,
+              "fn": 6,
+              "precision": 0.2962962962962963,
+              "recall": 0.7272727272727273,
+              "f1": 0.42105263157894735
+            },
+            "healthy": {
+              "support": 20,
+              "tp": 20,
+              "fp": 2,
+              "fn": 0,
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523
+            },
+            "late_blight": {
+              "support": 13,
+              "tp": 8,
+              "fp": 2,
+              "fn": 5,
+              "precision": 0.8,
+              "recall": 0.6153846153846154,
+              "f1": 0.6956521739130435
+            },
+            "leaf_mold": {
+              "support": 33,
+              "tp": 25,
+              "fp": 4,
+              "fn": 8,
+              "precision": 0.8620689655172413,
+              "recall": 0.7575757575757576,
+              "f1": 0.8064516129032258
+            },
+            "septoria_leaf_spot": {
+              "support": 28,
+              "tp": 7,
+              "fp": 3,
+              "fn": 21,
+              "precision": 0.7,
+              "recall": 0.25,
+              "f1": 0.3684210526315789
+            },
+            "spider_mites": {
+              "support": 34,
+              "tp": 31,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.9117647058823529,
+              "f1": 0.9538461538461539
+            },
+            "yellow_leaf_curl": {
+              "support": 4,
+              "tp": 3,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            }
+          }
+        },
+        "tag_L_controlled_35": {
+          "n": 35,
+          "raw_correct": 35,
+          "raw_accuracy": 1.0,
+          "raw_macro_f1": 1.0,
+          "accepted_count": 35,
+          "coverage": 1.0,
+          "accepted_correct": 35,
+          "selective_accuracy": 1.0,
+          "per_class": {
+            "healthy": {
+              "support": 20,
+              "tp": 20,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "spider_mites": {
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        "tag_L_clean_138": {
+          "n": 138,
+          "raw_correct": 80,
+          "raw_accuracy": 0.5797101449275363,
+          "raw_macro_f1": 0.6296905183803234,
+          "accepted_count": 76,
+          "coverage": 0.5507246376811594,
+          "accepted_correct": 56,
+          "selective_accuracy": 0.7368421052631579,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 19,
+              "tp": 5,
+              "fp": 5,
+              "fn": 14,
+              "precision": 0.5,
+              "recall": 0.2631578947368421,
+              "f1": 0.3448275862068966
+            },
+            "early_blight": {
+              "support": 22,
+              "tp": 16,
+              "fp": 38,
+              "fn": 6,
+              "precision": 0.2962962962962963,
+              "recall": 0.7272727272727273,
+              "f1": 0.42105263157894735
+            },
+            "late_blight": {
+              "support": 13,
+              "tp": 8,
+              "fp": 2,
+              "fn": 5,
+              "precision": 0.8,
+              "recall": 0.6153846153846154,
+              "f1": 0.6956521739130435
+            },
+            "leaf_mold": {
+              "support": 33,
+              "tp": 25,
+              "fp": 4,
+              "fn": 8,
+              "precision": 0.8620689655172413,
+              "recall": 0.7575757575757576,
+              "f1": 0.8064516129032258
+            },
+            "septoria_leaf_spot": {
+              "support": 28,
+              "tp": 7,
+              "fp": 3,
+              "fn": 21,
+              "precision": 0.7,
+              "recall": 0.25,
+              "f1": 0.3684210526315789
+            },
+            "spider_mites": {
+              "support": 19,
+              "tp": 16,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.8421052631578947,
+              "f1": 0.9142857142857143
+            },
+            "yellow_leaf_curl": {
+              "support": 4,
+              "tp": 3,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            }
+          }
+        },
+        "all_unexposed": {
+          "n": 190,
+          "raw_correct": 105,
+          "raw_accuracy": 0.5526315789473685,
+          "raw_macro_f1": 0.5624492084963718,
+          "accepted_count": 94,
+          "coverage": 0.49473684210526314,
+          "accepted_correct": 75,
+          "selective_accuracy": 0.7978723404255319,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 33,
+              "tp": 7,
+              "fp": 6,
+              "fn": 26,
+              "precision": 0.5384615384615384,
+              "recall": 0.21212121212121213,
+              "f1": 0.30434782608695654
+            },
+            "early_blight": {
+              "support": 23,
+              "tp": 15,
+              "fp": 35,
+              "fn": 8,
+              "precision": 0.3,
+              "recall": 0.6521739130434783,
+              "f1": 0.410958904109589
+            },
+            "late_blight": {
+              "support": 18,
+              "tp": 12,
+              "fp": 8,
+              "fn": 6,
+              "precision": 0.6,
+              "recall": 0.6666666666666666,
+              "f1": 0.631578947368421
+            },
+            "leaf_mold": {
+              "support": 33,
+              "tp": 23,
+              "fp": 7,
+              "fn": 10,
+              "precision": 0.7666666666666667,
+              "recall": 0.696969696969697,
+              "f1": 0.7301587301587301
+            },
+            "septoria_leaf_spot": {
+              "support": 24,
+              "tp": 5,
+              "fp": 5,
+              "fn": 19,
+              "precision": 0.5,
+              "recall": 0.20833333333333334,
+              "f1": 0.29411764705882354
+            },
+            "spider_mites": {
+              "support": 54,
+              "tp": 39,
+              "fp": 0,
+              "fn": 15,
+              "precision": 1.0,
+              "recall": 0.7222222222222222,
+              "f1": 0.8387096774193549
+            },
+            "yellow_leaf_curl": {
+              "support": 5,
+              "tp": 4,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.6666666666666666,
+              "recall": 0.8,
+              "f1": 0.7272727272727273
+            }
+          }
+        },
+        "tag_L_unexposed": {
+          "n": 136,
+          "raw_correct": 87,
+          "raw_accuracy": 0.6397058823529411,
+          "raw_macro_f1": 0.6395546877174916,
+          "accepted_count": 80,
+          "coverage": 0.5882352941176471,
+          "accepted_correct": 64,
+          "selective_accuracy": 0.8,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 18,
+              "tp": 5,
+              "fp": 4,
+              "fn": 13,
+              "precision": 0.5555555555555556,
+              "recall": 0.2777777777777778,
+              "f1": 0.37037037037037035
+            },
+            "early_blight": {
+              "support": 17,
+              "tp": 13,
+              "fp": 31,
+              "fn": 4,
+              "precision": 0.29545454545454547,
+              "recall": 0.7647058823529411,
+              "f1": 0.4262295081967213
+            },
+            "late_blight": {
+              "support": 11,
+              "tp": 8,
+              "fp": 1,
+              "fn": 3,
+              "precision": 0.8888888888888888,
+              "recall": 0.7272727272727273,
+              "f1": 0.8
+            },
+            "leaf_mold": {
+              "support": 31,
+              "tp": 23,
+              "fp": 4,
+              "fn": 8,
+              "precision": 0.8518518518518519,
+              "recall": 0.7419354838709677,
+              "f1": 0.7931034482758621
+            },
+            "septoria_leaf_spot": {
+              "support": 22,
+              "tp": 5,
+              "fp": 3,
+              "fn": 17,
+              "precision": 0.625,
+              "recall": 0.22727272727272727,
+              "f1": 0.3333333333333333
+            },
+            "spider_mites": {
+              "support": 34,
+              "tp": 31,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.9117647058823529,
+              "f1": 0.9538461538461539
+            },
+            "yellow_leaf_curl": {
+              "support": 3,
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            }
+          }
+        },
+        "tag_L_clean_unexposed": {
+          "n": 121,
+          "raw_correct": 72,
+          "raw_accuracy": 0.5950413223140496,
+          "raw_macro_f1": 0.6339031963517144,
+          "accepted_count": 65,
+          "coverage": 0.5371900826446281,
+          "accepted_correct": 49,
+          "selective_accuracy": 0.7538461538461538,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 18,
+              "tp": 5,
+              "fp": 4,
+              "fn": 13,
+              "precision": 0.5555555555555556,
+              "recall": 0.2777777777777778,
+              "f1": 0.37037037037037035
+            },
+            "early_blight": {
+              "support": 17,
+              "tp": 13,
+              "fp": 31,
+              "fn": 4,
+              "precision": 0.29545454545454547,
+              "recall": 0.7647058823529411,
+              "f1": 0.4262295081967213
+            },
+            "late_blight": {
+              "support": 11,
+              "tp": 8,
+              "fp": 1,
+              "fn": 3,
+              "precision": 0.8888888888888888,
+              "recall": 0.7272727272727273,
+              "f1": 0.8
+            },
+            "leaf_mold": {
+              "support": 31,
+              "tp": 23,
+              "fp": 4,
+              "fn": 8,
+              "precision": 0.8518518518518519,
+              "recall": 0.7419354838709677,
+              "f1": 0.7931034482758621
+            },
+            "septoria_leaf_spot": {
+              "support": 22,
+              "tp": 5,
+              "fp": 3,
+              "fn": 17,
+              "precision": 0.625,
+              "recall": 0.22727272727272727,
+              "f1": 0.3333333333333333
+            },
+            "spider_mites": {
+              "support": 19,
+              "tp": 16,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.8421052631578947,
+              "f1": 0.9142857142857143
+            },
+            "yellow_leaf_curl": {
+              "support": 3,
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            }
+          }
+        },
+        "exposed_count_all": 39,
+        "exposed_count_tag_L": 37,
+        "field_spider_mites_L_19": {
+          "n": 19,
+          "raw_correct": 16,
+          "raw_recall": 0.8421052631578947
+        },
+        "out_of_scope_56": {
+          "n": 56,
+          "rejected_uncertain": 41,
+          "reject_rate": 0.7321428571428571,
+          "raw_not_tomato_leaf": 14,
+          "by_tag": {
+            "X": 19,
+            "F": 24,
+            "S": 1,
+            "M": 12
+          }
+        },
+        "tag_L_per_class": {
+          "bacterial_spot": {
+            "n": 19,
+            "raw_correct": 5,
+            "raw_recall": 0.2631578947368421,
+            "accepted": 4,
+            "accepted_correct": 1
+          },
+          "early_blight": {
+            "n": 22,
+            "raw_correct": 16,
+            "raw_recall": 0.7272727272727273,
+            "accepted": 15,
+            "accepted_correct": 13
+          },
+          "healthy": {
+            "n": 20,
+            "raw_correct": 20,
+            "raw_recall": 1.0,
+            "accepted": 20,
+            "accepted_correct": 20
+          },
+          "late_blight": {
+            "n": 13,
+            "raw_correct": 8,
+            "raw_recall": 0.6153846153846154,
+            "accepted": 9,
+            "accepted_correct": 7
+          },
+          "leaf_mold": {
+            "n": 33,
+            "raw_correct": 25,
+            "raw_recall": 0.7575757575757576,
+            "accepted": 22,
+            "accepted_correct": 18
+          },
+          "septoria_leaf_spot": {
+            "n": 28,
+            "raw_correct": 7,
+            "raw_recall": 0.25,
+            "accepted": 12,
+            "accepted_correct": 4
+          },
+          "spider_mites": {
+            "n": 34,
+            "raw_correct": 31,
+            "raw_recall": 0.9117647058823529,
+            "accepted": 26,
+            "accepted_correct": 25
+          },
+          "yellow_leaf_curl": {
+            "n": 4,
+            "raw_correct": 3,
+            "raw_recall": 0.75,
+            "accepted": 3,
+            "accepted_correct": 3
+          }
+        }
+      }
+    },
+    "G2_v2_full": {
+      "legacy": {
+        "n": 2647,
+        "all_accuracy": 0.691348696637703,
+        "all_macro_f1": 0.720628356944168,
+        "correct_raw": 1830,
+        "field_n": 1730,
+        "field_accuracy": 0.5526011560693641,
+        "field_macro_f1": 0.4739945321357894,
+        "positive_n": 2351,
+        "positive_accepted": 1292,
+        "coverage": 0.5495533815397703,
+        "accepted_positive_accuracy": 0.8622291021671826,
+        "correct_accepted": 1114,
+        "negative_n": 296,
+        "negative_rejected": 288,
+        "negative_rejection": 0.972972972972973,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 194,
+            "tp": 132,
+            "fp": 460,
+            "fn": 62,
+            "precision": 0.22297297297297297,
+            "recall": 0.6804123711340206,
+            "f1": 0.33587786259541985
+          },
+          "early_blight": {
+            "support": 612,
+            "tp": 336,
+            "fp": 131,
+            "fn": 276,
+            "precision": 0.7194860813704497,
+            "recall": 0.5490196078431373,
+            "f1": 0.6227988878591288
+          },
+          "healthy": {
+            "support": 514,
+            "tp": 394,
+            "fp": 65,
+            "fn": 120,
+            "precision": 0.8583877995642701,
+            "recall": 0.7665369649805448,
+            "f1": 0.8098663926002055
+          },
+          "late_blight": {
+            "support": 196,
+            "tp": 117,
+            "fp": 30,
+            "fn": 79,
+            "precision": 0.7959183673469388,
+            "recall": 0.5969387755102041,
+            "f1": 0.6822157434402333
+          },
+          "leaf_mold": {
+            "support": 77,
+            "tp": 77,
+            "fp": 27,
+            "fn": 0,
+            "precision": 0.7403846153846154,
+            "recall": 1.0,
+            "f1": 0.850828729281768
+          },
+          "not_tomato_leaf": {
+            "support": 296,
+            "tp": 270,
+            "fp": 5,
+            "fn": 26,
+            "precision": 0.9818181818181818,
+            "recall": 0.9121621621621622,
+            "f1": 0.9457092819614711
+          },
+          "septoria_leaf_spot": {
+            "support": 374,
+            "tp": 355,
+            "fp": 97,
+            "fn": 19,
+            "precision": 0.7853982300884956,
+            "recall": 0.9491978609625669,
+            "f1": 0.8595641646489104
+          },
+          "spider_mites": {
+            "support": 75,
+            "tp": 75,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9868421052631579,
+            "recall": 1.0,
+            "f1": 0.9933774834437086
+          },
+          "yellow_leaf_curl": {
+            "support": 309,
+            "tp": 74,
+            "fp": 1,
+            "fn": 235,
+            "precision": 0.9866666666666667,
+            "recall": 0.23948220064724918,
+            "f1": 0.3854166666666667
+          }
+        },
+        "sources": {
+          "ghana_ccmt": {
+            "n": 345,
+            "accuracy": 0.9507246376811594,
+            "macro_f1": 0.931594365494889,
+            "per_class": {
+              "healthy": {
+                "support": 50,
+                "tp": 50,
+                "fp": 12,
+                "fn": 0,
+                "precision": 0.8064516129032258,
+                "recall": 1.0,
+                "f1": 0.8928571428571429
+              },
+              "septoria_leaf_spot": {
+                "support": 295,
+                "tp": 278,
+                "fp": 0,
+                "fn": 17,
+                "precision": 1.0,
+                "recall": 0.9423728813559322,
+                "f1": 0.9703315881326352
+              }
+            }
+          },
+          "imtiaz": {
+            "n": 18,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "early_blight": {
+                "support": 7,
+                "tp": 7,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "healthy": {
+                "support": 7,
+                "tp": 7,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "late_blight": {
+                "support": 4,
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          },
+          "openimages_hands": {
+            "n": 44,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "not_tomato_leaf": {
+                "support": 44,
+                "tp": 44,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          },
+          "plantdoc": {
+            "n": 21,
+            "accuracy": 0.7619047619047619,
+            "macro_f1": 0.7915824915824916,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 2,
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "early_blight": {
+                "support": 6,
+                "tp": 4,
+                "fp": 1,
+                "fn": 2,
+                "precision": 0.8,
+                "recall": 0.6666666666666666,
+                "f1": 0.7272727272727273
+              },
+              "healthy": {
+                "support": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "late_blight": {
+                "support": 5,
+                "tp": 4,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8888888888888888
+              },
+              "leaf_mold": {
+                "support": 2,
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "septoria_leaf_spot": {
+                "support": 4,
+                "tp": 3,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.6,
+                "recall": 0.75,
+                "f1": 0.6666666666666666
+              }
+            }
+          },
+          "plantdoc_other_leaves": {
+            "n": 167,
+            "accuracy": 0.844311377245509,
+            "macro_f1": 0.9155844155844156,
+            "per_class": {
+              "not_tomato_leaf": {
+                "support": 167,
+                "tp": 141,
+                "fp": 0,
+                "fn": 26,
+                "precision": 1.0,
+                "recall": 0.844311377245509,
+                "f1": 0.9155844155844156
+              }
+            }
+          },
+          "plantvillage": {
+            "n": 600,
+            "accuracy": 0.98,
+            "macro_f1": 0.980040489749118,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 75,
+                "tp": 73,
+                "fp": 1,
+                "fn": 2,
+                "precision": 0.9864864864864865,
+                "recall": 0.9733333333333334,
+                "f1": 0.9798657718120806
+              },
+              "early_blight": {
+                "support": 75,
+                "tp": 73,
+                "fp": 7,
+                "fn": 2,
+                "precision": 0.9125,
+                "recall": 0.9733333333333334,
+                "f1": 0.9419354838709677
+              },
+              "healthy": {
+                "support": 75,
+                "tp": 75,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "late_blight": {
+                "support": 75,
+                "tp": 69,
+                "fp": 1,
+                "fn": 6,
+                "precision": 0.9857142857142858,
+                "recall": 0.92,
+                "f1": 0.9517241379310345
+              },
+              "leaf_mold": {
+                "support": 75,
+                "tp": 75,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "septoria_leaf_spot": {
+                "support": 75,
+                "tp": 74,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.9736842105263158,
+                "recall": 0.9866666666666667,
+                "f1": 0.9801324503311258
+              },
+              "spider_mites": {
+                "support": 75,
+                "tp": 75,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.9868421052631579,
+                "recall": 1.0,
+                "f1": 0.9933774834437086
+              },
+              "yellow_leaf_curl": {
+                "support": 75,
+                "tp": 74,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.9866666666666667,
+                "f1": 0.9932885906040269
+              }
+            }
+          },
+          "rachin": {
+            "n": 1367,
+            "accuracy": 0.44623262618873444,
+            "macro_f1": 0.39180876344689153,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 117,
+                "tp": 57,
+                "fp": 446,
+                "fn": 60,
+                "precision": 0.11332007952286283,
+                "recall": 0.48717948717948717,
+                "f1": 0.18387096774193548
+              },
+              "early_blight": {
+                "support": 524,
+                "tp": 252,
+                "fp": 114,
+                "fn": 272,
+                "precision": 0.6885245901639344,
+                "recall": 0.48091603053435117,
+                "f1": 0.5662921348314607
+              },
+              "healthy": {
+                "support": 380,
+                "tp": 261,
+                "fp": 51,
+                "fn": 119,
+                "precision": 0.8365384615384616,
+                "recall": 0.6868421052631579,
+                "f1": 0.7543352601156069
+              },
+              "late_blight": {
+                "support": 112,
+                "tp": 40,
+                "fp": 24,
+                "fn": 72,
+                "precision": 0.625,
+                "recall": 0.35714285714285715,
+                "f1": 0.45454545454545453
+              },
+              "yellow_leaf_curl": {
+                "support": 234,
+                "tp": 0,
+                "fp": 0,
+                "fn": 234,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            }
+          },
+          "soilclass": {
+            "n": 85,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "not_tomato_leaf": {
+                "support": 85,
+                "tp": 85,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          }
+        }
+      },
+      "external": {
+        "n": 460,
+        "all_accuracy": 0.6456521739130435,
+        "all_macro_f1": 0.7115615694538545,
+        "correct_raw": 297,
+        "field_n": 139,
+        "field_accuracy": 0.6690647482014388,
+        "field_macro_f1": 0.6703111010227115,
+        "positive_n": 390,
+        "positive_accepted": 140,
+        "coverage": 0.358974358974359,
+        "accepted_positive_accuracy": 0.8142857142857143,
+        "correct_accepted": 114,
+        "negative_n": 70,
+        "negative_rejected": 70,
+        "negative_rejection": 1.0,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 110,
+            "tp": 28,
+            "fp": 12,
+            "fn": 82,
+            "precision": 0.7,
+            "recall": 0.2545454545454545,
+            "f1": 0.37333333333333335
+          },
+          "healthy": {
+            "support": 183,
+            "tp": 137,
+            "fp": 11,
+            "fn": 46,
+            "precision": 0.9256756756756757,
+            "recall": 0.7486338797814208,
+            "f1": 0.8277945619335347
+          },
+          "late_blight": {
+            "support": 97,
+            "tp": 62,
+            "fp": 20,
+            "fn": 35,
+            "precision": 0.7560975609756098,
+            "recall": 0.6391752577319587,
+            "f1": 0.6927374301675978
+          },
+          "not_tomato_leaf": {
+            "support": 70,
+            "tp": 70,
+            "fp": 7,
+            "fn": 0,
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523
+          }
+        },
+        "sources": {
+          "taiwan_tomato": {
+            "n": 313,
+            "accuracy": 0.549520766773163,
+            "macro_f1": 0.6420010721751986,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 110,
+                "tp": 28,
+                "fp": 9,
+                "fn": 82,
+                "precision": 0.7567567567567568,
+                "recall": 0.2545454545454545,
+                "f1": 0.38095238095238093
+              },
+              "healthy": {
+                "support": 106,
+                "tp": 82,
+                "fp": 11,
+                "fn": 24,
+                "precision": 0.8817204301075269,
+                "recall": 0.7735849056603774,
+                "f1": 0.8241206030150754
+              },
+              "late_blight": {
+                "support": 97,
+                "tp": 62,
+                "fp": 13,
+                "fn": 35,
+                "precision": 0.8266666666666667,
+                "recall": 0.6391752577319587,
+                "f1": 0.7209302325581395
+              }
+            }
+          },
+          "tom2024": {
+            "n": 147,
+            "accuracy": 0.8503401360544217,
+            "macro_f1": 0.9166666666666667,
+            "per_class": {
+              "healthy": {
+                "support": 77,
+                "tp": 55,
+                "fp": 0,
+                "fn": 22,
+                "precision": 1.0,
+                "recall": 0.7142857142857143,
+                "f1": 0.8333333333333334
+              },
+              "not_tomato_leaf": {
+                "support": 70,
+                "tp": 70,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          }
+        }
+      },
+      "plantdisease": {
+        "n": 210,
+        "all_accuracy": 0.6428571428571429,
+        "all_macro_f1": 0.702543025944002,
+        "correct_raw": 135,
+        "field_n": 0,
+        "field_accuracy": null,
+        "field_macro_f1": null,
+        "positive_n": 210,
+        "positive_accepted": 113,
+        "coverage": 0.5380952380952381,
+        "accepted_positive_accuracy": 0.8053097345132744,
+        "correct_accepted": 91,
+        "negative_n": 0,
+        "negative_rejected": 0,
+        "negative_rejection": null,
+        "per_class": {
+          "healthy": {
+            "support": 119,
+            "tp": 107,
+            "fp": 3,
+            "fn": 12,
+            "precision": 0.9727272727272728,
+            "recall": 0.8991596638655462,
+            "f1": 0.9344978165938864
+          },
+          "late_blight": {
+            "support": 91,
+            "tp": 28,
+            "fp": 0,
+            "fn": 63,
+            "precision": 1.0,
+            "recall": 0.3076923076923077,
+            "f1": 0.47058823529411764
+          }
+        },
+        "sources": {
+          "plantdisease_tomato_v1": {
+            "n": 210,
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.702543025944002,
+            "per_class": {
+              "healthy": {
+                "support": 119,
+                "tp": 107,
+                "fp": 3,
+                "fn": 12,
+                "precision": 0.9727272727272728,
+                "recall": 0.8991596638655462,
+                "f1": 0.9344978165938864
+              },
+              "late_blight": {
+                "support": 91,
+                "tp": 28,
+                "fp": 0,
+                "fn": 63,
+                "precision": 1.0,
+                "recall": 0.3076923076923077,
+                "f1": 0.47058823529411764
+              }
+            }
+          }
+        }
+      },
+      "slif": {
+        "n": 21,
+        "all_accuracy": 0.09523809523809523,
+        "all_macro_f1": 0.17391304347826086,
+        "correct_raw": 2,
+        "field_n": 21,
+        "field_accuracy": 0.09523809523809523,
+        "field_macro_f1": 0.17391304347826086,
+        "positive_n": 21,
+        "positive_accepted": 4,
+        "coverage": 0.19047619047619047,
+        "accepted_positive_accuracy": 0.0,
+        "correct_accepted": 0,
+        "negative_n": 0,
+        "negative_rejected": 0,
+        "negative_rejection": null,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 21,
+            "tp": 2,
+            "fp": 0,
+            "fn": 19,
+            "precision": 1.0,
+            "recall": 0.09523809523809523,
+            "f1": 0.17391304347826086
+          }
+        },
+        "sources": {
+          "slif_tomato_v1": {
+            "n": 21,
+            "accuracy": 0.09523809523809523,
+            "macro_f1": 0.17391304347826086,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 21,
+                "tp": 2,
+                "fp": 0,
+                "fn": 19,
+                "precision": 1.0,
+                "recall": 0.09523809523809523,
+                "f1": 0.17391304347826086
+              }
+            }
+          }
+        }
+      },
+      "test_rar": {
+        "all_229": {
+          "n": 229,
+          "raw_correct": 110,
+          "raw_accuracy": 0.48034934497816595,
+          "raw_macro_f1": 0.5287132786420642,
+          "accepted_count": 112,
+          "coverage": 0.4890829694323144,
+          "accepted_correct": 92,
+          "selective_accuracy": 0.8214285714285714,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 34,
+              "tp": 5,
+              "fp": 6,
+              "fn": 29,
+              "precision": 0.45454545454545453,
+              "recall": 0.14705882352941177,
+              "f1": 0.2222222222222222
+            },
+            "early_blight": {
+              "support": 29,
+              "tp": 16,
+              "fp": 18,
+              "fn": 13,
+              "precision": 0.47058823529411764,
+              "recall": 0.5517241379310345,
+              "f1": 0.5079365079365079
+            },
+            "healthy": {
+              "support": 20,
+              "tp": 20,
+              "fp": 8,
+              "fn": 0,
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1": 0.8333333333333334
+            },
+            "late_blight": {
+              "support": 20,
+              "tp": 15,
+              "fp": 20,
+              "fn": 5,
+              "precision": 0.42857142857142855,
+              "recall": 0.75,
+              "f1": 0.5454545454545454
+            },
+            "leaf_mold": {
+              "support": 35,
+              "tp": 24,
+              "fp": 16,
+              "fn": 11,
+              "precision": 0.6,
+              "recall": 0.6857142857142857,
+              "f1": 0.64
+            },
+            "septoria_leaf_spot": {
+              "support": 31,
+              "tp": 11,
+              "fp": 16,
+              "fn": 20,
+              "precision": 0.4074074074074074,
+              "recall": 0.3548387096774194,
+              "f1": 0.3793103448275862
+            },
+            "spider_mites": {
+              "support": 54,
+              "tp": 15,
+              "fp": 0,
+              "fn": 39,
+              "precision": 1.0,
+              "recall": 0.2777777777777778,
+              "f1": 0.43478260869565216
+            },
+            "yellow_leaf_curl": {
+              "support": 6,
+              "tp": 4,
+              "fp": 2,
+              "fn": 2,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666
+            }
+          }
+        },
+        "tag_L_173": {
+          "n": 173,
+          "raw_correct": 100,
+          "raw_accuracy": 0.5780346820809249,
+          "raw_macro_f1": 0.5988544200835926,
+          "accepted_count": 104,
+          "coverage": 0.6011560693641619,
+          "accepted_correct": 87,
+          "selective_accuracy": 0.8365384615384616,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 19,
+              "tp": 4,
+              "fp": 5,
+              "fn": 15,
+              "precision": 0.4444444444444444,
+              "recall": 0.21052631578947367,
+              "f1": 0.2857142857142857
+            },
+            "early_blight": {
+              "support": 22,
+              "tp": 13,
+              "fp": 16,
+              "fn": 9,
+              "precision": 0.4482758620689655,
+              "recall": 0.5909090909090909,
+              "f1": 0.5098039215686274
+            },
+            "healthy": {
+              "support": 20,
+              "tp": 20,
+              "fp": 6,
+              "fn": 0,
+              "precision": 0.7692307692307693,
+              "recall": 1.0,
+              "f1": 0.8695652173913043
+            },
+            "late_blight": {
+              "support": 13,
+              "tp": 10,
+              "fp": 13,
+              "fn": 3,
+              "precision": 0.43478260869565216,
+              "recall": 0.7692307692307693,
+              "f1": 0.5555555555555556
+            },
+            "leaf_mold": {
+              "support": 33,
+              "tp": 24,
+              "fp": 13,
+              "fn": 9,
+              "precision": 0.6486486486486487,
+              "recall": 0.7272727272727273,
+              "f1": 0.6857142857142857
+            },
+            "septoria_leaf_spot": {
+              "support": 28,
+              "tp": 11,
+              "fp": 14,
+              "fn": 17,
+              "precision": 0.44,
+              "recall": 0.39285714285714285,
+              "f1": 0.41509433962264153
+            },
+            "spider_mites": {
+              "support": 34,
+              "tp": 15,
+              "fp": 0,
+              "fn": 19,
+              "precision": 1.0,
+              "recall": 0.4411764705882353,
+              "f1": 0.6122448979591837
+            },
+            "yellow_leaf_curl": {
+              "support": 4,
+              "tp": 3,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            }
+          }
+        },
+        "tag_L_controlled_35": {
+          "n": 35,
+          "raw_correct": 35,
+          "raw_accuracy": 1.0,
+          "raw_macro_f1": 1.0,
+          "accepted_count": 35,
+          "coverage": 1.0,
+          "accepted_correct": 35,
+          "selective_accuracy": 1.0,
+          "per_class": {
+            "healthy": {
+              "support": 20,
+              "tp": 20,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "spider_mites": {
+              "support": 15,
+              "tp": 15,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        "tag_L_clean_138": {
+          "n": 138,
+          "raw_correct": 65,
+          "raw_accuracy": 0.47101449275362317,
+          "raw_macro_f1": 0.47271789218832183,
+          "accepted_count": 69,
+          "coverage": 0.5,
+          "accepted_correct": 52,
+          "selective_accuracy": 0.7536231884057971,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 19,
+              "tp": 4,
+              "fp": 5,
+              "fn": 15,
+              "precision": 0.4444444444444444,
+              "recall": 0.21052631578947367,
+              "f1": 0.2857142857142857
+            },
+            "early_blight": {
+              "support": 22,
+              "tp": 13,
+              "fp": 16,
+              "fn": 9,
+              "precision": 0.4482758620689655,
+              "recall": 0.5909090909090909,
+              "f1": 0.5098039215686274
+            },
+            "late_blight": {
+              "support": 13,
+              "tp": 10,
+              "fp": 13,
+              "fn": 3,
+              "precision": 0.43478260869565216,
+              "recall": 0.7692307692307693,
+              "f1": 0.5555555555555556
+            },
+            "leaf_mold": {
+              "support": 33,
+              "tp": 24,
+              "fp": 13,
+              "fn": 9,
+              "precision": 0.6486486486486487,
+              "recall": 0.7272727272727273,
+              "f1": 0.6857142857142857
+            },
+            "septoria_leaf_spot": {
+              "support": 28,
+              "tp": 11,
+              "fp": 14,
+              "fn": 17,
+              "precision": 0.44,
+              "recall": 0.39285714285714285,
+              "f1": 0.41509433962264153
+            },
+            "spider_mites": {
+              "support": 19,
+              "tp": 0,
+              "fp": 0,
+              "fn": 19,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "yellow_leaf_curl": {
+              "support": 4,
+              "tp": 3,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            }
+          }
+        },
+        "all_unexposed": {
+          "n": 190,
+          "raw_correct": 76,
+          "raw_accuracy": 0.4,
+          "raw_macro_f1": 0.4506997304293871,
+          "accepted_count": 77,
+          "coverage": 0.4052631578947368,
+          "accepted_correct": 60,
+          "selective_accuracy": 0.7792207792207793,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 33,
+              "tp": 5,
+              "fp": 6,
+              "fn": 28,
+              "precision": 0.45454545454545453,
+              "recall": 0.15151515151515152,
+              "f1": 0.22727272727272727
+            },
+            "early_blight": {
+              "support": 23,
+              "tp": 12,
+              "fp": 16,
+              "fn": 11,
+              "precision": 0.42857142857142855,
+              "recall": 0.5217391304347826,
+              "f1": 0.47058823529411764
+            },
+            "late_blight": {
+              "support": 18,
+              "tp": 13,
+              "fp": 17,
+              "fn": 5,
+              "precision": 0.43333333333333335,
+              "recall": 0.7222222222222222,
+              "f1": 0.5416666666666666
+            },
+            "leaf_mold": {
+              "support": 33,
+              "tp": 22,
+              "fp": 16,
+              "fn": 11,
+              "precision": 0.5789473684210527,
+              "recall": 0.6666666666666666,
+              "f1": 0.6197183098591549
+            },
+            "septoria_leaf_spot": {
+              "support": 24,
+              "tp": 6,
+              "fp": 16,
+              "fn": 18,
+              "precision": 0.2727272727272727,
+              "recall": 0.25,
+              "f1": 0.2608695652173913
+            },
+            "spider_mites": {
+              "support": 54,
+              "tp": 15,
+              "fp": 0,
+              "fn": 39,
+              "precision": 1.0,
+              "recall": 0.2777777777777778,
+              "f1": 0.43478260869565216
+            },
+            "yellow_leaf_curl": {
+              "support": 5,
+              "tp": 3,
+              "fp": 2,
+              "fn": 2,
+              "precision": 0.6,
+              "recall": 0.6,
+              "f1": 0.6
+            }
+          }
+        },
+        "tag_L_unexposed": {
+          "n": 136,
+          "raw_correct": 66,
+          "raw_accuracy": 0.4852941176470588,
+          "raw_macro_f1": 0.5190399814590955,
+          "accepted_count": 70,
+          "coverage": 0.5147058823529411,
+          "accepted_correct": 55,
+          "selective_accuracy": 0.7857142857142857,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 18,
+              "tp": 4,
+              "fp": 5,
+              "fn": 14,
+              "precision": 0.4444444444444444,
+              "recall": 0.2222222222222222,
+              "f1": 0.2962962962962963
+            },
+            "early_blight": {
+              "support": 17,
+              "tp": 9,
+              "fp": 15,
+              "fn": 8,
+              "precision": 0.375,
+              "recall": 0.5294117647058824,
+              "f1": 0.43902439024390244
+            },
+            "late_blight": {
+              "support": 11,
+              "tp": 8,
+              "fp": 11,
+              "fn": 3,
+              "precision": 0.42105263157894735,
+              "recall": 0.7272727272727273,
+              "f1": 0.5333333333333333
+            },
+            "leaf_mold": {
+              "support": 31,
+              "tp": 22,
+              "fp": 13,
+              "fn": 9,
+              "precision": 0.6285714285714286,
+              "recall": 0.7096774193548387,
+              "f1": 0.6666666666666666
+            },
+            "septoria_leaf_spot": {
+              "support": 22,
+              "tp": 6,
+              "fp": 14,
+              "fn": 16,
+              "precision": 0.3,
+              "recall": 0.2727272727272727,
+              "f1": 0.2857142857142857
+            },
+            "spider_mites": {
+              "support": 34,
+              "tp": 15,
+              "fp": 0,
+              "fn": 19,
+              "precision": 1.0,
+              "recall": 0.4411764705882353,
+              "f1": 0.6122448979591837
+            },
+            "yellow_leaf_curl": {
+              "support": 3,
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            }
+          }
+        },
+        "tag_L_clean_unexposed": {
+          "n": 121,
+          "raw_correct": 51,
+          "raw_accuracy": 0.4214876033057851,
+          "raw_macro_f1": 0.43157642460778345,
+          "accepted_count": 55,
+          "coverage": 0.45454545454545453,
+          "accepted_correct": 40,
+          "selective_accuracy": 0.7272727272727273,
+          "per_class": {
+            "bacterial_spot": {
+              "support": 18,
+              "tp": 4,
+              "fp": 5,
+              "fn": 14,
+              "precision": 0.4444444444444444,
+              "recall": 0.2222222222222222,
+              "f1": 0.2962962962962963
+            },
+            "early_blight": {
+              "support": 17,
+              "tp": 9,
+              "fp": 15,
+              "fn": 8,
+              "precision": 0.375,
+              "recall": 0.5294117647058824,
+              "f1": 0.43902439024390244
+            },
+            "late_blight": {
+              "support": 11,
+              "tp": 8,
+              "fp": 11,
+              "fn": 3,
+              "precision": 0.42105263157894735,
+              "recall": 0.7272727272727273,
+              "f1": 0.5333333333333333
+            },
+            "leaf_mold": {
+              "support": 31,
+              "tp": 22,
+              "fp": 13,
+              "fn": 9,
+              "precision": 0.6285714285714286,
+              "recall": 0.7096774193548387,
+              "f1": 0.6666666666666666
+            },
+            "septoria_leaf_spot": {
+              "support": 22,
+              "tp": 6,
+              "fp": 14,
+              "fn": 16,
+              "precision": 0.3,
+              "recall": 0.2727272727272727,
+              "f1": 0.2857142857142857
+            },
+            "spider_mites": {
+              "support": 19,
+              "tp": 0,
+              "fp": 0,
+              "fn": 19,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "yellow_leaf_curl": {
+              "support": 3,
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            }
+          }
+        },
+        "exposed_count_all": 39,
+        "exposed_count_tag_L": 37,
+        "field_spider_mites_L_19": {
+          "n": 19,
+          "raw_correct": 0,
+          "raw_recall": 0.0
+        },
+        "out_of_scope_56": {
+          "n": 56,
+          "rejected_uncertain": 48,
+          "reject_rate": 0.8571428571428571,
+          "raw_not_tomato_leaf": 27,
+          "by_tag": {
+            "X": 19,
+            "F": 24,
+            "S": 1,
+            "M": 12
+          }
+        },
+        "tag_L_per_class": {
+          "bacterial_spot": {
+            "n": 19,
+            "raw_correct": 4,
+            "raw_recall": 0.21052631578947367,
+            "accepted": 8,
+            "accepted_correct": 3
+          },
+          "early_blight": {
+            "n": 22,
+            "raw_correct": 13,
+            "raw_recall": 0.5909090909090909,
+            "accepted": 11,
+            "accepted_correct": 9
+          },
+          "healthy": {
+            "n": 20,
+            "raw_correct": 20,
+            "raw_recall": 1.0,
+            "accepted": 20,
+            "accepted_correct": 20
+          },
+          "late_blight": {
+            "n": 13,
+            "raw_correct": 10,
+            "raw_recall": 0.7692307692307693,
+            "accepted": 10,
+            "accepted_correct": 9
+          },
+          "leaf_mold": {
+            "n": 33,
+            "raw_correct": 24,
+            "raw_recall": 0.7272727272727273,
+            "accepted": 21,
+            "accepted_correct": 20
+          },
+          "septoria_leaf_spot": {
+            "n": 28,
+            "raw_correct": 11,
+            "raw_recall": 0.39285714285714285,
+            "accepted": 11,
+            "accepted_correct": 8
+          },
+          "spider_mites": {
+            "n": 34,
+            "raw_correct": 15,
+            "raw_recall": 0.4411764705882353,
+            "accepted": 20,
+            "accepted_correct": 15
+          },
+          "yellow_leaf_curl": {
+            "n": 4,
+            "raw_correct": 3,
+            "raw_recall": 0.75,
+            "accepted": 3,
+            "accepted_correct": 3
+          }
+        }
+      },
+      "legacy_minus_P106": {
+        "n": 2646,
+        "all_accuracy": 0.691609977324263,
+        "all_macro_f1": 0.7208768985673519,
+        "correct_raw": 1830,
+        "field_n": 1730,
+        "field_accuracy": 0.5526011560693641,
+        "field_macro_f1": 0.4739945321357894,
+        "positive_n": 2351,
+        "positive_accepted": 1292,
+        "coverage": 0.5495533815397703,
+        "accepted_positive_accuracy": 0.8622291021671826,
+        "correct_accepted": 1114,
+        "negative_n": 295,
+        "negative_rejected": 288,
+        "negative_rejection": 0.976271186440678,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 194,
+            "tp": 132,
+            "fp": 460,
+            "fn": 62,
+            "precision": 0.22297297297297297,
+            "recall": 0.6804123711340206,
+            "f1": 0.33587786259541985
+          },
+          "early_blight": {
+            "support": 612,
+            "tp": 336,
+            "fp": 130,
+            "fn": 276,
+            "precision": 0.721030042918455,
+            "recall": 0.5490196078431373,
+            "f1": 0.6233766233766234
+          },
+          "healthy": {
+            "support": 514,
+            "tp": 394,
+            "fp": 65,
+            "fn": 120,
+            "precision": 0.8583877995642701,
+            "recall": 0.7665369649805448,
+            "f1": 0.8098663926002055
+          },
+          "late_blight": {
+            "support": 196,
+            "tp": 117,
+            "fp": 30,
+            "fn": 79,
+            "precision": 0.7959183673469388,
+            "recall": 0.5969387755102041,
+            "f1": 0.6822157434402333
+          },
+          "leaf_mold": {
+            "support": 77,
+            "tp": 77,
+            "fp": 27,
+            "fn": 0,
+            "precision": 0.7403846153846154,
+            "recall": 1.0,
+            "f1": 0.850828729281768
+          },
+          "not_tomato_leaf": {
+            "support": 295,
+            "tp": 270,
+            "fp": 5,
+            "fn": 25,
+            "precision": 0.9818181818181818,
+            "recall": 0.9152542372881356,
+            "f1": 0.9473684210526315
+          },
+          "septoria_leaf_spot": {
+            "support": 374,
+            "tp": 355,
+            "fp": 97,
+            "fn": 19,
+            "precision": 0.7853982300884956,
+            "recall": 0.9491978609625669,
+            "f1": 0.8595641646489104
+          },
+          "spider_mites": {
+            "support": 75,
+            "tp": 75,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9868421052631579,
+            "recall": 1.0,
+            "f1": 0.9933774834437086
+          },
+          "yellow_leaf_curl": {
+            "support": 309,
+            "tp": 74,
+            "fp": 1,
+            "fn": 235,
+            "precision": 0.9866666666666667,
+            "recall": 0.23948220064724918,
+            "f1": 0.3854166666666667
+          }
+        },
+        "sources": {
+          "ghana_ccmt": {
+            "n": 345,
+            "accuracy": 0.9507246376811594,
+            "macro_f1": 0.931594365494889,
+            "per_class": {
+              "healthy": {
+                "support": 50,
+                "tp": 50,
+                "fp": 12,
+                "fn": 0,
+                "precision": 0.8064516129032258,
+                "recall": 1.0,
+                "f1": 0.8928571428571429
+              },
+              "septoria_leaf_spot": {
+                "support": 295,
+                "tp": 278,
+                "fp": 0,
+                "fn": 17,
+                "precision": 1.0,
+                "recall": 0.9423728813559322,
+                "f1": 0.9703315881326352
+              }
+            }
+          },
+          "imtiaz": {
+            "n": 18,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "early_blight": {
+                "support": 7,
+                "tp": 7,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "healthy": {
+                "support": 7,
+                "tp": 7,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "late_blight": {
+                "support": 4,
+                "tp": 4,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          },
+          "openimages_hands": {
+            "n": 44,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "not_tomato_leaf": {
+                "support": 44,
+                "tp": 44,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          },
+          "plantdoc": {
+            "n": 21,
+            "accuracy": 0.7619047619047619,
+            "macro_f1": 0.7915824915824916,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 2,
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "early_blight": {
+                "support": 6,
+                "tp": 4,
+                "fp": 1,
+                "fn": 2,
+                "precision": 0.8,
+                "recall": 0.6666666666666666,
+                "f1": 0.7272727272727273
+              },
+              "healthy": {
+                "support": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "late_blight": {
+                "support": 5,
+                "tp": 4,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8888888888888888
+              },
+              "leaf_mold": {
+                "support": 2,
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              },
+              "septoria_leaf_spot": {
+                "support": 4,
+                "tp": 3,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.6,
+                "recall": 0.75,
+                "f1": 0.6666666666666666
+              }
+            }
+          },
+          "plantdoc_other_leaves": {
+            "n": 166,
+            "accuracy": 0.8493975903614458,
+            "macro_f1": 0.9185667752442996,
+            "per_class": {
+              "not_tomato_leaf": {
+                "support": 166,
+                "tp": 141,
+                "fp": 0,
+                "fn": 25,
+                "precision": 1.0,
+                "recall": 0.8493975903614458,
+                "f1": 0.9185667752442996
+              }
+            }
+          },
+          "plantvillage": {
+            "n": 600,
+            "accuracy": 0.98,
+            "macro_f1": 0.980040489749118,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 75,
+                "tp": 73,
+                "fp": 1,
+                "fn": 2,
+                "precision": 0.9864864864864865,
+                "recall": 0.9733333333333334,
+                "f1": 0.9798657718120806
+              },
+              "early_blight": {
+                "support": 75,
+                "tp": 73,
+                "fp": 7,
+                "fn": 2,
+                "precision": 0.9125,
+                "recall": 0.9733333333333334,
+                "f1": 0.9419354838709677
+              },
+              "healthy": {
+                "support": 75,
+                "tp": 75,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "late_blight": {
+                "support": 75,
+                "tp": 69,
+                "fp": 1,
+                "fn": 6,
+                "precision": 0.9857142857142858,
+                "recall": 0.92,
+                "f1": 0.9517241379310345
+              },
+              "leaf_mold": {
+                "support": 75,
+                "tp": 75,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "septoria_leaf_spot": {
+                "support": 75,
+                "tp": 74,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.9736842105263158,
+                "recall": 0.9866666666666667,
+                "f1": 0.9801324503311258
+              },
+              "spider_mites": {
+                "support": 75,
+                "tp": 75,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.9868421052631579,
+                "recall": 1.0,
+                "f1": 0.9933774834437086
+              },
+              "yellow_leaf_curl": {
+                "support": 75,
+                "tp": 74,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.9866666666666667,
+                "f1": 0.9932885906040269
+              }
+            }
+          },
+          "rachin": {
+            "n": 1367,
+            "accuracy": 0.44623262618873444,
+            "macro_f1": 0.39180876344689153,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 117,
+                "tp": 57,
+                "fp": 446,
+                "fn": 60,
+                "precision": 0.11332007952286283,
+                "recall": 0.48717948717948717,
+                "f1": 0.18387096774193548
+              },
+              "early_blight": {
+                "support": 524,
+                "tp": 252,
+                "fp": 114,
+                "fn": 272,
+                "precision": 0.6885245901639344,
+                "recall": 0.48091603053435117,
+                "f1": 0.5662921348314607
+              },
+              "healthy": {
+                "support": 380,
+                "tp": 261,
+                "fp": 51,
+                "fn": 119,
+                "precision": 0.8365384615384616,
+                "recall": 0.6868421052631579,
+                "f1": 0.7543352601156069
+              },
+              "late_blight": {
+                "support": 112,
+                "tp": 40,
+                "fp": 24,
+                "fn": 72,
+                "precision": 0.625,
+                "recall": 0.35714285714285715,
+                "f1": 0.45454545454545453
+              },
+              "yellow_leaf_curl": {
+                "support": 234,
+                "tp": 0,
+                "fp": 0,
+                "fn": 234,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            }
+          },
+          "soilclass": {
+            "n": 85,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "not_tomato_leaf": {
+                "support": 85,
+                "tp": 85,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          }
+        }
+      },
+      "external_unexposed": {
+        "n": 459,
+        "all_accuracy": 0.644880174291939,
+        "all_macro_f1": 0.7106935960927461,
+        "correct_raw": 296,
+        "field_n": 138,
+        "field_accuracy": 0.6666666666666666,
+        "field_macro_f1": 0.6683308177561051,
+        "positive_n": 389,
+        "positive_accepted": 139,
+        "coverage": 0.35732647814910024,
+        "accepted_positive_accuracy": 0.8129496402877698,
+        "correct_accepted": 113,
+        "negative_n": 70,
+        "negative_rejected": 70,
+        "negative_rejection": 1.0,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 110,
+            "tp": 28,
+            "fp": 12,
+            "fn": 82,
+            "precision": 0.7,
+            "recall": 0.2545454545454545,
+            "f1": 0.37333333333333335
+          },
+          "healthy": {
+            "support": 183,
+            "tp": 137,
+            "fp": 11,
+            "fn": 46,
+            "precision": 0.9256756756756757,
+            "recall": 0.7486338797814208,
+            "f1": 0.8277945619335347
+          },
+          "late_blight": {
+            "support": 96,
+            "tp": 61,
+            "fp": 20,
+            "fn": 35,
+            "precision": 0.7530864197530864,
+            "recall": 0.6354166666666666,
+            "f1": 0.6892655367231638
+          },
+          "not_tomato_leaf": {
+            "support": 70,
+            "tp": 70,
+            "fp": 7,
+            "fn": 0,
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523
+          }
+        },
+        "sources": {
+          "taiwan_tomato": {
+            "n": 312,
+            "accuracy": 0.5480769230769231,
+            "macro_f1": 0.6409066809303287,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 110,
+                "tp": 28,
+                "fp": 9,
+                "fn": 82,
+                "precision": 0.7567567567567568,
+                "recall": 0.2545454545454545,
+                "f1": 0.38095238095238093
+              },
+              "healthy": {
+                "support": 106,
+                "tp": 82,
+                "fp": 11,
+                "fn": 24,
+                "precision": 0.8817204301075269,
+                "recall": 0.7735849056603774,
+                "f1": 0.8241206030150754
+              },
+              "late_blight": {
+                "support": 96,
+                "tp": 61,
+                "fp": 13,
+                "fn": 35,
+                "precision": 0.8243243243243243,
+                "recall": 0.6354166666666666,
+                "f1": 0.7176470588235294
+              }
+            }
+          },
+          "tom2024": {
+            "n": 147,
+            "accuracy": 0.8503401360544217,
+            "macro_f1": 0.9166666666666667,
+            "per_class": {
+              "healthy": {
+                "support": 77,
+                "tp": 55,
+                "fp": 0,
+                "fn": 22,
+                "precision": 1.0,
+                "recall": 0.7142857142857143,
+                "f1": 0.8333333333333334
+              },
+              "not_tomato_leaf": {
+                "support": 70,
+                "tp": 70,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            }
+          }
+        }
+      },
+      "new_unseen_holdout": {
+        "n": 211,
+        "all_accuracy": 0.5545023696682464,
+        "all_macro_f1": 0.5181364995921327,
+        "correct_raw": 117,
+        "field_n": 0,
+        "field_accuracy": null,
+        "field_macro_f1": null,
+        "positive_n": 211,
+        "positive_accepted": 87,
+        "coverage": 0.41232227488151657,
+        "accepted_positive_accuracy": 0.8850574712643678,
+        "correct_accepted": 77,
+        "negative_n": 0,
+        "negative_rejected": 0,
+        "negative_rejection": null,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 96,
+            "tp": 13,
+            "fp": 1,
+            "fn": 83,
+            "precision": 0.9285714285714286,
+            "recall": 0.13541666666666666,
+            "f1": 0.23636363636363636
+          },
+          "early_blight": {
+            "support": 11,
+            "tp": 4,
+            "fp": 2,
+            "fn": 7,
+            "precision": 0.6666666666666666,
+            "recall": 0.36363636363636365,
+            "f1": 0.47058823529411764
+          },
+          "healthy": {
+            "support": 104,
+            "tp": 100,
+            "fp": 32,
+            "fn": 4,
+            "precision": 0.7575757575757576,
+            "recall": 0.9615384615384616,
+            "f1": 0.847457627118644
+          }
+        },
+        "sources": {
+          "ad_dataset_uae_2026": {
+            "n": 211,
+            "accuracy": 0.5545023696682464,
+            "macro_f1": 0.5181364995921327,
+            "per_class": {
+              "bacterial_spot": {
+                "support": 96,
+                "tp": 13,
+                "fp": 1,
+                "fn": 83,
+                "precision": 0.9285714285714286,
+                "recall": 0.13541666666666666,
+                "f1": 0.23636363636363636
+              },
+              "early_blight": {
+                "support": 11,
+                "tp": 4,
+                "fp": 2,
+                "fn": 7,
+                "precision": 0.6666666666666666,
+                "recall": 0.36363636363636365,
+                "f1": 0.47058823529411764
+              },
+              "healthy": {
+                "support": 104,
+                "tp": 100,
+                "fp": 32,
+                "fn": 4,
+                "precision": 0.7575757575757576,
+                "recall": 0.9615384615384616,
+                "f1": 0.847457627118644
+              }
+            }
+          }
+        }
+      }
+    },
+    "ylcv_clean_holdout": {
+      "G2_v3_B_recipe": {
+        "n": 15,
+        "raw_correct": 11,
+        "raw_accuracy": 0.7333333333333333,
+        "pred_dist": {
+          "yellow_leaf_curl": 11,
+          "leaf_mold": 1,
+          "early_blight": 1,
+          "not_tomato_leaf": 2
+        }
+      },
+      "G2_v2_full": {
+        "n": 15,
+        "raw_correct": 11,
+        "raw_accuracy": 0.7333333333333333,
+        "pred_dist": {
+          "yellow_leaf_curl": 11,
+          "not_tomato_leaf": 1,
+          "healthy": 1,
+          "late_blight": 2
+        }
+      }
+    }
+  }
+}

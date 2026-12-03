@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import Lenis from 'lenis';
 import { ApiError, type CareResponse, type PredictResponse, type createApiClient } from '../api/client';
 import { CareCard } from './CareCard';
+import { className, fileSize, percent } from '../format';
 
 function errorMessage(error: unknown): string {
   if (!(error instanceof ApiError)) return 'Không thể kết nối dịch vụ nhận diện trên máy. Hãy khởi động lại ứng dụng.';
@@ -13,7 +14,7 @@ function errorMessage(error: unknown): string {
     case 'unsupported_image': return 'Tệp không phải ảnh JPEG hoặc PNG hợp lệ. Hãy chọn ảnh khác.';
     case 'invalid_input': return 'Không đọc được tệp ảnh. Hãy chọn một ảnh JPEG hoặc PNG khác.';
     case 'care_not_found': return 'Không tìm thấy thẻ chăm sóc phù hợp. Hãy kiểm tra gói dữ liệu của ứng dụng.';
-    case 'model_unavailable': return 'Mô hình chưa sẵn sàng. Hãy khởi động lại ứng dụng.';
+    case 'model_unavailable': return 'Mô hình chưa xử lý được ảnh này. Hãy bấm Nhận diện để thử lại hoặc chọn ảnh khác.';
     case 'unauthorized':
     case 'forbidden_host':
     case 'forbidden_origin': return 'Phiên làm việc không hợp lệ. Hãy mở lại ứng dụng desktop.';
@@ -66,6 +67,13 @@ export function Diagnosis({ api }: { api: ReturnType<typeof createApiClient> }) 
     return () => motion.revert();
   }, [result]);
 
+  useEffect(() => {
+    // Small windows stack the result below the fold; bring it into view without moving focus.
+    if (!result) return;
+    const smooth = window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches;
+    resultRegion.current?.scrollIntoView?.({ behavior: smooth ? 'smooth' : 'instant', block: 'nearest' });
+  }, [result]);
+
   function followReference(event: MouseEvent<HTMLDivElement>) {
     if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
@@ -95,16 +103,15 @@ export function Diagnosis({ api }: { api: ReturnType<typeof createApiClient> }) 
   }
 
   function select(next: File | undefined) {
+    // Cancelling the picker or choosing an invalid file keeps the current image and result.
+    if (!next) return;
+    const invalid = !['image/jpeg', 'image/png'].includes(next.type) ? `Tệp “${next.name}” không phải ảnh JPEG hoặc PNG. Hãy chọn ảnh khác.`
+      : next.size > 10_000_000 ? `Ảnh “${next.name}” vượt giới hạn 10 MB. Hãy chọn ảnh nhỏ hơn.`
+      : next.size === 0 ? `Tệp “${next.name}” rỗng. Hãy chọn ảnh khác.` : '';
+    if (invalid) { setError(invalid); return; }
     sequence.current++;
     request.current?.abort();
-    setResult(null); setCard(null); setError(''); setPhase('idle'); setFile(null);
-    if (!next) return;
-    if (!['image/jpeg', 'image/png'].includes(next.type)) {
-      setError('Chỉ hỗ trợ ảnh JPEG hoặc PNG. Hãy chọn ảnh khác.'); return;
-    }
-    if (next.size > 10_000_000) { setError('Ảnh vượt giới hạn 10 MB. Hãy chọn ảnh nhỏ hơn.'); return; }
-    if (next.size === 0) { setError('Tệp ảnh rỗng. Hãy chọn ảnh khác.'); return; }
-    setFile(next);
+    setResult(null); setCard(null); setError(''); setPhase('idle'); setFile(next);
   }
 
   async function recognize() {
@@ -130,7 +137,11 @@ export function Diagnosis({ api }: { api: ReturnType<typeof createApiClient> }) 
   }
 
   const score = result?.top_k.find((item) => item.class_id === result.class_id)?.score;
-  const status = phase === 'predict' ? 'Đang nhận diện ảnh…' : phase === 'care' ? 'Đang tải thông tin chăm sóc…' : result ? 'Đã có kết quả nhận diện.' : file ? 'Ảnh đã sẵn sàng để nhận diện.' : 'Chưa chọn ảnh.';
+  const status = phase === 'predict' ? 'Đang nhận diện ảnh…' : phase === 'care' ? 'Đang tải thông tin chăm sóc…'
+    : error ? 'Chưa thể tiếp tục. Xem thông báo lỗi.'
+    : result?.status === 'uncertain' ? 'Đã có kết quả: chưa đủ cơ sở xác định.'
+    : result ? (card ? `Đã có kết quả: ${card.name_vi}.` : 'Đã có kết quả nhận diện.')
+    : file ? 'Ảnh đã sẵn sàng để nhận diện.' : 'Chưa chọn ảnh.';
   return (
     <div className="diagnosis-layout">
       <section className="image-panel" aria-labelledby="image-heading">
@@ -143,7 +154,7 @@ export function Diagnosis({ api }: { api: ReturnType<typeof createApiClient> }) 
           <input id="leaf-image" type="file" accept="image/jpeg,image/png" aria-describedby="image-limits" onChange={(event) => select(event.target.files?.[0])} />
         </label>
         <p id="image-limits" className="secondary">JPEG hoặc PNG · Tối đa 10 MB, 20 triệu điểm ảnh</p>
-        {file && <p className="filename"><strong>{file.name}</strong><span>{new Intl.NumberFormat('vi-VN').format(file.size)} byte</span></p>}
+        {file && <p className="filename"><strong>{file.name}</strong><span>{fileSize(file.size)}</span></p>}
         <button className="primary" disabled={!file || busy} onClick={() => void recognize()}>Nhận diện<span className="action-arrow" aria-hidden="true" /></button>
         <p role="status" aria-live="polite" className="status" data-phase={phase}>
           <span className="status-mark" data-ready={Boolean(file)} aria-hidden="true" />{status}
@@ -153,7 +164,7 @@ export function Diagnosis({ api }: { api: ReturnType<typeof createApiClient> }) 
 
       <div className="reading-panel" onClick={followReference}>
         {error && <p role="alert" className="error">{error}</p>}
-        <section ref={resultRegion} className={`result ${result?.status === 'uncertain' ? 'uncertain' : ''}`} aria-labelledby="result-heading" aria-busy={busy}>
+        <section ref={resultRegion} className={`result ${result?.status === 'uncertain' ? 'uncertain' : card?.category ?? ''}`} aria-labelledby="result-heading" aria-busy={busy}>
           <h2 id="result-heading">Kết quả nhận diện</h2>
           {!result && !error && <div className="result-placeholder">
             <div className="result-page" aria-hidden="true"><span /><span /><span /></div>
@@ -166,12 +177,14 @@ export function Diagnosis({ api }: { api: ReturnType<typeof createApiClient> }) 
           </>}
           {result?.status === 'ok' && <>
             <h3 className="result-title" data-result-reveal>{card?.name_vi ?? (phase === 'care' ? 'Đang tải tên lớp nhận diện…' : 'Đã nhận diện ảnh')}</h3>
-            {score !== undefined && <p className="score" data-result-reveal><span>Điểm mô hình</span><strong>{new Intl.NumberFormat('vi-VN', { style: 'percent', maximumFractionDigits: 1 }).format(score)}</strong></p>}
-            <p className="secondary">Điểm dùng để xếp hạng nhãn, không phải xác nhận bệnh học.</p>
+            <p className="score" data-result-reveal>
+              {score !== undefined && <>Điểm mô hình cho nhãn này: <span className="score-value">{percent(score)}</span>. </>}
+              Điểm dùng để xếp hạng nhãn, không phải xác nhận bệnh học.
+            </p>
           </>}
           {result && <>
             {result.warnings.map((warning, index) => <p key={index} className="warning">{warning}</p>)}
-            <details className="prediction-details"><summary>Xem điểm các nhãn</summary><dl>{result.top_k.map((item) => <div key={item.class_id}><dt>{item.class_id}</dt><dd>{new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 4 }).format(item.score)}</dd></div>)}</dl><p className="secondary">Mô hình: {result.model_version}<br />Tri thức: {result.knowledge_version}</p></details>
+            <details className="prediction-details"><summary>Xem điểm các nhãn</summary><dl>{result.top_k.map((item) => <div key={item.class_id}><dt>{className(item.class_id)}</dt><dd>{percent(item.score)}</dd></div>)}</dl><p className="secondary">Mô hình: {result.model_version}<br />Tri thức: {result.knowledge_version}</p></details>
           </>}
         </section>
         {card && result?.status === 'ok' && <CareCard card={card} />}

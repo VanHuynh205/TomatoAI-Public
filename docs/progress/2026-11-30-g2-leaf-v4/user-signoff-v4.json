@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "signed_off_utc": "2026-11-30T15:53:30+00:00",
+  "plan_relpath": "docs/superpowers/plans/2026-11-30-g2-leaf-v4-colab-training.md",
+  "target_mode": "v4-full",
+  "promotion_eligibility_rule": {
+    "v4_full_requirements": {
+      "bs_nonlab_val_select_min": 45,
+      "bs_nonlab_val_select_min_sources": 3,
+      "bs_nonlab_val_select_max_source_share": 0.5
+    },
+    "fail_closed_fallback_mode": "v4-core",
+    "fail_closed_promotion_eligible": false
+  },
+  "license_scope": "group_b_academic",
+  "cc_by_sa_weights_policy": "internal_thesis_and_team_github_with_full_attribution_and_project_license",
+  "project_license_note": "Dùng nội bộ/đồ án và đưa lên GitHub chỉ cho thành viên nhóm tải/làm tiếp; liệt kê đầy đủ giấy phép nguồn và ghi công tác giả gốc kèm giấy phép riêng cho dự án.",
+  "hard_oos_approved": true,
+  "hard_oos_policy": {
+    "target_count_min": 400,
+    "target_count_max": 600,
+    "categories": ["F", "S", "M", "X"],
+    "fruit_source_constraint": "train_split_of_g2_fruit_v3_only",
+    "val_calib_source_constraint": "independent_source_group_locked",
+    "tomato_leaf_blades_allowed": 0
+  },
+  "single_track": "G2_v4_B_fresh384",
+  "colab_gpu": "NVIDIA L4",
+  "colab_budget_planned_cu": 5.33,
+  "colab_budget_cap_cu": 6.5,
+  "manual_archives": [
+    {
+      "source_id": "scidb_tomato_5_15cm_2025",
+      "filename": "data.zip",
+      "path": "C:\\Users\\admin\\Downloads\\data.zip",
+      "bytes": 759904936,
+      "sha256": "b7d02fb56a6e93d6ad5e97445fe5ad121bea5c0d32295fb1a329f6e2eb7add5a",
+      "doi": "10.57760/sciencedb.agriculture.00286",
+      "license": "CC BY 4.0"
+    },
+    {
+      "source_id": "scidb_tomato_yolo_2025",
+      "filename": "data_merged.zip",
+      "path": "C:\\Users\\admin\\Downloads\\data_merged.zip",
+      "bytes": 1479093899,
+      "sha256": "87d51c64b1e7ea5129a34d8b3b4bc66f98c42483a92f606038373576bab31f02",
+      "doi": "10.57760/sciencedb.agriculture.00246",
+      "license": "CC0-1.0"
+    },
+    {
+      "source_id": "hossain_v1",
+      "filename": "Tomato leaf diseases.zip",
+      "path": "C:\\Users\\admin\\Downloads\\Tomato leaf diseases.zip",
+      "bytes": 372798614,
+      "sha256": "9d45c4063f796ce85afe312028c40ea9f2f5efc5f14fd33c52d5bbaee430c2cf",
+      "doi": "10.17632/93h9p62kg4.1",
+      "license": "CC BY 4.0"
+    },
+    {
+      "source_id": "bapari_2025_v1",
+      "filename": "A High-Resolution Image Dataset of Tomato (Solanum.zip",
+      "path": "C:\\Users\\admin\\Downloads\\A High-Resolution Image Dataset of Tomato (Solanum.zip",
+      "bytes": 777255074,
+      "sha256": "f1ce0869ca64772e23e4ec9316f52f8b7ab397aaf17510305942533d7b322e97",
+      "doi": "10.17632/74zvtzx9pr.1",
+      "license": "CC BY 4.0"
+    },
+    {
+      "source_id": "potatomato_2026",
+      "filename": "Pota-Toma-To  leaf disease images dataset.zip",
+      "path": "C:\\Users\\admin\\Downloads\\Pota-Toma-To  leaf disease images dataset.zip",
+      "bytes": 68109444,
+      "sha256": "b55e54568b54f0d9e45e40d101a858adfb0b49d0b2985d9dfa18b5a80b7a02da",
+      "doi": "10.17632/354fsxwccb.1",
+      "license": "CC BY 4.0"
+    },
+    {
+      "source_id": "tomatopataqa_wild",
+      "filename": "TomatoPataQA A Bangla Visual Question Answering Da.zip",
+      "path": "C:\\Users\\admin\\Downloads\\TomatoPataQA A Bangla Visual Question Answering Da.zip",
+      "bytes": 965976008,
+      "sha256": "9b5b859036a736376e6226549147fdc3b6bf7a83af456a3dcd9c0976cfa8081b",
+      "doi": "10.17632/9tnkrcpy59.2",
+      "license": "Group B (Mendeley Data; verify terms before inclusion)"
+    }
+  ],
+  "immutable_baselines": {
+    "test_rar": {
+      "path": "C:\\Users\\admin\\Downloads\\test.rar",
+      "bytes": 69836010,
+      "sha256": "fe86e9ef230ec3842d47d4fc6cb9e757fa50c5a2737365614310f2e40e2086e2",
+      "verified": true
+    },
+    "review_gate_2026_11_28": {
+      "path": "docs/verification/2026-11-28-g2-review-gate.json",
+      "bytes": 4811,
+      "sha256": "17f42609f8ef6c6fd192e981a5546d3493f2c278f3f345f5e60e1279b0430da7",
+      "verified": true
+    },
+    "hash_screen_v3": {
+      "dir_relpath": ".scratch/g2-leaf-audit-20261128/hash_screen_v3/",
+      "files": {
+        "images.csv": {
+          "bytes": 17846488,
+          "sha256": "032ae6ba882084ead3d3a9e1a07304bc61d3e37deb1146e59e258e771304f678"
+        },
+        "pairs.csv": {
+          "bytes": 865579,
+          "sha256": "d9349591bf04c1c0a09189dc853cd4a82809895b0022e3b1bdb951df155b6d6e"
+        },
+        "summary.json": {
+          "bytes": 6376,
+          "sha256": "4bf7e46c6ca44a4206a28852928234e71ddc6a968f1b0b4ad3c97b0eddb1877a"
+        }
+      },
+      "verified": true
+    }
+  },
+  "raw_answers_summary": {
+    "Q1_mode_and_manual_downloads": {
+      "choice": "v4-full",
+      "archive_count": 6,
+      "details": "Người dùng đã tải tay đủ 6 gói ScienceDB/Mendeley vào C:\\Users\\admin\\Downloads\\ -> mục tiêu v4-full (đủ điều kiện promote nếu BS non-lab val_select >= 45, >= 3 nguồn, < 50%/nguồn; ngược lại fail-closed về v4-core exploratory với promotion_eligible=false)."
+    },
+    "Q2_license_scope": {
+      "choice": "group_b_academic",
+      "details": "Duy trì chính sách Nhóm B học thuật phi thương mại và chính sách ghi công GitHub nhóm/đồ án giống v3."
+    },
+    "Q3_hard_oos": {
+      "hard_oos_approved": true,
+      "details": "Duyệt bổ sung 400-600 ảnh Hard OOS (F/S/M/X); ảnh quả chỉ lấy từ tập train của g2-fruit-v3; dành nguồn độc lập có group-lock cho val_calib; 0 ảnh dính phiến lá cà chua."
+    },
+    "Q4_colab_budget": {
+      "single_track": "G2_v4_B_fresh384",
+      "colab_gpu": "NVIDIA L4",
+      "colab_budget_planned_cu": 5.33,
+      "colab_budget_cap_cu": 6.5,
+      "details": "Chạy một nhánh duy nhất G2_v4_B_fresh384 trên Colab Pro NVIDIA L4 (Pilot 3 epoch + Train 30 epoch + Eval/Parity) với dự toán 5.33 CU và trần 6.5 CU."
+    }
+  }
+}

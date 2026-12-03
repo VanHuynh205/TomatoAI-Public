@@ -295,7 +295,7 @@ def test_stream_limit_ignores_content_length(
         "not_selected",
     ],
 )
-def test_invalid_model_output_degrades_health(
+def test_invalid_model_output_fails_only_that_request(
     predictor: FakePredictor,
     care_catalog: CareCatalog,
     auth: dict[str, str],
@@ -332,31 +332,48 @@ def test_invalid_model_output_degrades_health(
         health = client.get("/api/v1/health", headers=auth)
     assert response.status_code == 503, response.text
     assert response.json()["error"]["code"] == "model_unavailable"
-    assert health.status_code == 503 and health.json()["ready"] is False
+    assert health.status_code == 200 and health.json()["ready"] is True
+    assert health.json()["reason"] is None
 
 
-def test_model_failure_is_sanitized(
+def test_model_failure_is_sanitized_and_recovers(
     predictor: FakePredictor,
     care_catalog: CareCatalog,
     auth: dict[str, str],
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    def fail(image: Image.Image) -> Prediction:
-        raise RuntimeError("C:/private/model-path secret-token")
+    working = predictor.predict
+    attempts = 0
 
-    monkeypatch.setattr(predictor, "predict", fail)
+    def fail_once(image: Image.Image) -> Prediction:
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            raise RuntimeError("C:/private/model-path secret-token")
+        return working(image)
+
+    monkeypatch.setattr(predictor, "predict", fail_once)
     with TestClient(
         app_for(predictor, care_catalog), base_url="http://127.0.0.1:8765"
     ) as client:
-        response = client.post(
+        failed = client.post(
             "/api/v1/predict",
             headers=auth,
             files={"image": ("leaf.png", encoded(), "image/png")},
         )
         health = client.get("/api/v1/health", headers=auth)
-    assert response.status_code == health.status_code == 503
-    assert "private" not in response.text + health.text
-    assert "secret-token" not in response.text + health.text
+        retried = client.post(
+            "/api/v1/predict",
+            headers=auth,
+            files={"image": ("leaf.png", encoded(), "image/png")},
+        )
+    assert failed.status_code == 503
+    assert failed.json()["error"]["code"] == "model_unavailable"
+    assert "private" not in failed.text + health.text
+    assert "secret-token" not in failed.text + health.text
+    assert health.status_code == 200 and health.json()["ready"] is True
+    assert retried.status_code == 200, retried.text
+    assert not client.app.state.runtime.slot.locked()
 
 
 def test_multipart_header_limit_is_preserved(

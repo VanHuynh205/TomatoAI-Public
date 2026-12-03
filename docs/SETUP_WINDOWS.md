@@ -1,29 +1,27 @@
 # Cài Tomato Desktop trên Windows x64
 
-Ứng dụng dùng G2 ConvNeXt-Tiny + BiGRU trên CPU. Cài Microsoft Edge WebView2 Evergreen Runtime và .NET Framework 4.6.2 trở lên trước khi mở ứng dụng. [WebView2 Evergreen](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
+Ứng dụng dùng **G2-Leaf v4 (`G2_v4_B_fresh384`, ConvNeXt-Tiny + Axial-BiGRU, `384 px`)** trên CPU. Cài Microsoft Edge WebView2 Evergreen Runtime và .NET Framework 4.6.2 trở lên trước khi mở ứng dụng. [WebView2 Evergreen](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
 
-## Chạy app có sẵn
+## Thay đổi setup so với bản `v0.1.0`
 
-1. Tải `TomatoDesktop-Windows-x64-g2.zip` và `SHA256SUMS.txt` từ bản G2. [GitHub Releases](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.1.0-g2-convnext-tiny-bigru)
-2. Chạy `Get-FileHash .\TomatoDesktop-Windows-x64-g2.zip -Algorithm SHA256`. Chuỗi băm phải trùng dòng mang cùng tên ZIP trong `SHA256SUMS.txt`.
-3. Giải nén toàn bộ ZIP. Mở `desktop/dist/field-guide-20261118/TomatoDesktop/TomatoDesktop.exe` trong thư mục giải nén. Giữ `_internal/` và `release-manifest.json` cùng thư mục với EXE.
-4. Chọn ảnh PNG hoặc JPEG rồi bấm **Nhận diện**. Ứng dụng hiển thị phiên bản `cnn-bigru-20261118-g2-convnext_tiny_axial_bigru` và tri thức `care-v1`.
-
-Windows có thể hiện cảnh báo nếu EXE chưa ký Authenticode. Đối chiếu nguồn tải và checksum trước khi quyết định chạy. Máy đã có prerequisites có thể suy luận khi mất Internet. Các liên kết nguồn chăm sóc mở qua trình duyệt.
+- **Đường dẫn bundle mặc định mới:** `ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/` (thay cho `ai/artifacts/cnn-bigru-20261118-g2-convnext_tiny_axial_bigru/`).
+- **Tệp tải trọng số mới:** `TomatoDesktop-G2-v4-model.zip` tại [Release `v0.2.0-g2-leaf-v4-fresh384`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.2.0-g2-leaf-v4-fresh384).
+- **Nhãn hiển thị trên giao diện:** `G2 · 30/11/2026` (ảnh đầu vào `384 px`, ngưỡng `0.7506`, nhiệt độ `1.4411`).
+- Các yêu cầu nền tảng (`uv`, CPython `3.12.14` x64, Node.js `26+`, WebView2 Evergreen, `desktop/requirements-runtime-cpu.lock`) **giữ nguyên như trước**.
 
 ## Chạy từ mã nguồn
 
-Cài uv để lấy CPython 3.12.14 x64 và dependency CPU theo lockfile. [Hướng dẫn cài uv](https://docs.astral.sh/uv/getting-started/installation/)
+Cài `uv` để lấy CPython 3.12.14 x64 và dependency CPU theo lockfile. [Hướng dẫn cài uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ```powershell
 git clone https://github.com/VanHuynh205/TomatoAI-Public.git
 Set-Location TomatoAI-Public
 ```
 
-Tải `TomatoDesktop-G2-model.zip` cùng `SHA256SUMS.txt` từ bản G2. Kiểm checksum bằng `Get-FileHash`, sau đó giải nén ZIP vào **gốc repo** để đặt đủ ba tệp trong thư mục sau.
+Tải `TomatoDesktop-G2-v4-model.zip` cùng `SHA256SUMS.txt` từ [Release `v0.2.0-g2-leaf-v4-fresh384`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.2.0-g2-leaf-v4-fresh384). Kiểm tra checksum bằng `Get-FileHash .\TomatoDesktop-G2-v4-model.zip -Algorithm SHA256`, sau đó giải nén ZIP vào **gốc repo** để đặt đủ ba tệp trong thư mục sau:
 
 ```text
-ai/artifacts/cnn-bigru-20261118-g2-convnext_tiny_axial_bigru/
+ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/
   cnn-gru-release.json
   leaf-classifier.json
   model.safetensors
@@ -43,11 +41,19 @@ uv pip sync --python .venv-runtime/Scripts/python.exe --torch-backend cpu deskto
 & ./.venv-runtime/Scripts/python.exe -m desktop
 ```
 
-Nếu báo thiếu bundle, kiểm tra đường dẫn trên và số tệp. Nếu lỗi xác thực checksum, lấy lại ZIP đúng phiên bản. Nếu báo thiếu WebView2, cài Evergreen Runtime rồi chạy lại.
+Nếu báo thiếu bundle, kiểm tra đường dẫn `ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/` và đủ 3 tệp. Nếu lỗi xác thực checksum, tải lại ZIP đúng phiên bản. Nếu báo thiếu WebView2, cài Evergreen Runtime rồi chạy lại.
+
+## Chạy app có sẵn
+
+Bản `v0.2.0` phát hành trọng số chạy từ mã nguồn (vì `desktop/release.py` yêu cầu `guardrail_passed: true` khi đóng gói EXE chính thức). Nếu cần mở nhanh tệp `TomatoDesktop.exe` không cần cài Python:
+
+1. Tải `TomatoDesktop-Windows-x64-g2.zip` và `SHA256SUMS.txt` từ mốc [v0.1.0-g2-convnext-tiny-bigru](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.1.0-g2-convnext-tiny-bigru).
+2. Kiểm tra `Get-FileHash .\TomatoDesktop-Windows-x64-g2.zip -Algorithm SHA256` khớp `SHA256SUMS.txt`.
+3. Giải nén toàn bộ ZIP và mở `desktop/dist/field-guide-20261118/TomatoDesktop/TomatoDesktop.exe`. Giữ `_internal/` và `release-manifest.json` cùng thư mục với EXE.
 
 ## Phát triển và kiểm thử
 
-Dùng Node.js 26 trở lên cho frontend. Duy trì môi trường phát triển riêng với runtime.
+Dùng Node.js 26 trở lên cho frontend. Duy trì môi trường phát triển riêng với runtime:
 
 ```powershell
 uv venv .venv-dev --python 3.12.14
@@ -61,7 +67,7 @@ npm --prefix frontend run build
 & ./.venv-dev/Scripts/python.exe -m pytest tests/test_public_release.py backend/tests desktop/tests
 ```
 
-E2E Chromium dùng fixture cục bộ và khởi động máy chủ ở `127.0.0.1:8765`.
+E2E Chromium dùng fixture cục bộ và khởi động máy chủ ở `127.0.0.1:8765`:
 
 ```powershell
 $env:TOMATO_E2E_SESSION_TOKEN = [guid]::NewGuid().ToString('N')
@@ -71,9 +77,41 @@ npx --no-install e2e run
 Pop-Location
 ```
 
-Các thử nghiệm dữ liệu và huấn luyện lịch sử cần đúng dataset, manifest hoặc checkpoint theo thí nghiệm. Đọc [kế hoạch dự án](../LO_TRINH_8_TUAN.md) và [kế hoạch CNN/BiGRU](superpowers/plans/2026-11-18-cnn-bigru-colab-training.md) trước khi lấy lại đầu vào huấn luyện.
+Chạy E2E với model thật `G2_v4_B_fresh384` (sau khi đã giải nén `TomatoDesktop-G2-v4-model.zip`):
 
-Dùng bundle G2 và frontend đã build khi đóng gói Windows onedir.
+```powershell
+$env:TOMATO_E2E_SESSION_TOKEN = [guid]::NewGuid().ToString('N')
+$env:TOMATO_E2E_PYTHON = (Resolve-Path .venv-dev/Scripts/python.exe).Path
+$env:TOMATO_E2E_MODEL_DIR = (Resolve-Path ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384).Path
+$env:TOMATO_E2E_REQUIRE_TRAINED = "1"
+Push-Location frontend
+npx --no-install e2e run --config e2e.cnn-gru.config.ts
+Pop-Location
+```
+
+## Huấn luyện thêm và chạy benchmark trên máy mới
+
+Kho mã nguồn chứa đầy đủ công cụ huấn luyện, hiệu chuẩn, đóng gói Colab và đánh giá độ chính xác cho G2-Leaf (`v1`–`v4.2`) và G2-Fruit. Dữ liệu ảnh gốc từ các bộ bên thứ ba không lưu trực tiếp trong Git (xem [DATASET_ATTRIBUTIONS.md](../DATASET_ATTRIBUTIONS.md) và `docs/progress/2026-12-01-g2-leaf-v4-1/wave2-accepted-datasets.md` để tải đúng nguồn).
+
+1. **Cài thêm công cụ kiểm thử AI cục bộ** (trên `.venv-dev` đã cài ở trên):
+   ```powershell
+   & ./.venv-dev/Scripts/python.exe -m pytest tests/ai/test_cnn_gru_inference.py tests/ai/test_cnn_gru_model.py tests/ai/test_calibration.py
+   ```
+2. **Huấn luyện mới hoặc tinh chỉnh tiếp (Colab L4/A100 hoặc GPU cục bộ):**
+   - Trainer chính: `ai/cnn_gru_train.py`, kiến trúc `ai/cnn_gru_model.py`, hiệu chuẩn `ai/calibration.py`.
+   - Notebook & cấu hình tái lập theo từng thế hệ:
+     - G2-Leaf v4 (`G2_v4_B_fresh384`): `docs/progress/2026-11-30-g2-leaf-v4/g2-leaf-v4-colab.ipynb`, `registration-v4.json`, `colab_cells_v4.py`.
+     - G2-Leaf v4.1: `docs/progress/2026-12-01-g2-leaf-v4-1/g2-leaf-v4-1-colab.ipynb`, `registration-v4-1.json`, `wave1-retro-lessons.md`.
+     - G2-Leaf v4.2 pilot: `docs/progress/2026-12-03-g2-leaf-v4-2/g2-leaf-v4-2-pilot-colab.ipynb`, `registration-v4-2.json`.
+3. **Đo độ chính xác và benchmark model sau khi train:**
+   - Tổng hợp chỉ số đối chiếu: [docs/experiments/g2-leaf-v4-benchmark-2026-12-03.md](experiments/g2-leaf-v4-benchmark-2026-12-03.md).
+   - Bộ script đánh giá chuẩn:
+     - `ai/benchmark.py` và `ai/evaluate.py` (giao thức đánh giá chung).
+     - `docs/progress/2026-11-30-g2-leaf-v4/eval_v4_diag_ep30.py` (đánh giá 7 tập holdout + đo độ trễ CPU).
+     - `docs/progress/2026-12-01-g2-leaf-v4-1/eval_v4_1_benchmark.py` và `eval_v4_1_hold_diag.py` (chấm điểm guardrail và sàn tụt lùi cứng).
+     - `docs/progress/2026-12-03-g2-leaf-v4-2/eval_v4_2_pilot_gate.py` và `eval_v4_2_fresh_baselines.py` (đánh giá 2-view FP32 trên `val_select`, `eval-fresh` và hiệu chuẩn kép).
+
+## Đóng gói Windows onedir (khi có model đạt `guardrail_passed: true`)
 
 ```powershell
 & ./.venv-runtime/Scripts/python.exe -m PyInstaller desktop/app.spec

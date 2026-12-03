@@ -14,7 +14,7 @@ from backend.app import PredictorContract, create_app
 from backend.care import CareCatalog
 from backend.security import ApiError
 
-DEFAULT_MODEL_BUNDLE = "ai/artifacts/cnn-bigru-20261118-g2-convnext_tiny_axial_bigru"
+DEFAULT_MODEL_BUNDLE = "ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384"
 
 
 class _FrontendFiles(StaticFiles):

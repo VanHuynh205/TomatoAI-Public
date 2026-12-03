@@ -1,0 +1,798 @@
+{
+  "promotion_eligible": false,
+  "hard_regression_floors": {
+    "total": 13,
+    "passed_count": 8,
+    "violation_count": 5,
+    "all_passed": false,
+    "results": [
+      {
+        "slice_id": "test_rar.tag_L_per_class.spider_mites",
+        "expected_n": 34,
+        "actual_n": 34,
+        "observed": {
+          "n": 34,
+          "correct": 29,
+          "fp": 0
+        },
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "slice_id": "test_rar.tag_L_clean_unexposed.per_class.spider_mites",
+        "expected_n": 19,
+        "actual_n": 19,
+        "observed": {
+          "n": 19,
+          "correct": 14,
+          "fp": 0
+        },
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "slice_id": "legacy.pv_per_class.spider_mites",
+        "expected_n": 75,
+        "actual_n": 75,
+        "observed": {
+          "n": 75,
+          "correct": 75,
+          "fp": 4
+        },
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "slice_id": "test_rar.tag_L_per_class.leaf_mold",
+        "expected_n": 33,
+        "actual_n": 33,
+        "observed": {
+          "n": 33,
+          "correct": 22,
+          "fp": 2
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:22<24"
+        ]
+      },
+      {
+        "slice_id": "legacy.per_class.leaf_mold",
+        "expected_n": 77,
+        "actual_n": 77,
+        "observed": {
+          "n": 77,
+          "correct": 74,
+          "fp": 22
+        },
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "slice_id": "test_rar.tag_L_per_class.healthy",
+        "expected_n": 20,
+        "actual_n": 20,
+        "observed": {
+          "n": 20,
+          "correct": 20,
+          "fp": 1
+        },
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "slice_id": "external.tom2024_healthy",
+        "expected_n": 77,
+        "actual_n": 77,
+        "observed": {
+          "n": 77,
+          "correct": 57,
+          "to_ylc": 10
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:57<64",
+          "above_max_to_ylc:10>5"
+        ]
+      },
+      {
+        "slice_id": "plantdisease.per_class.healthy",
+        "expected_n": 119,
+        "actual_n": 119,
+        "observed": {
+          "n": 119,
+          "correct": 103,
+          "fp": 1
+        },
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "slice_id": "uae_unseen.per_class.healthy",
+        "expected_n": 104,
+        "actual_n": 104,
+        "observed": {
+          "n": 104,
+          "correct": 83,
+          "fp": 17
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:83<92"
+        ]
+      },
+      {
+        "slice_id": "test_rar.tag_L_per_class.late_blight",
+        "expected_n": 13,
+        "actual_n": 13,
+        "observed": {
+          "n": 13,
+          "correct": 11,
+          "fp": 2
+        },
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "slice_id": "legacy.per_class.late_blight",
+        "expected_n": 196,
+        "actual_n": 196,
+        "observed": {
+          "n": 196,
+          "correct": 150,
+          "fp": 70
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:150<153"
+        ]
+      },
+      {
+        "slice_id": "external.per_class.late_blight",
+        "expected_n": 97,
+        "actual_n": 97,
+        "observed": {
+          "n": 97,
+          "correct": 72,
+          "fp": 11
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:72<74"
+        ]
+      },
+      {
+        "slice_id": "plantdisease.per_class.late_blight",
+        "expected_n": 91,
+        "actual_n": 91,
+        "observed": {
+          "n": 91,
+          "correct": 54,
+          "fp": 0
+        },
+        "passed": true,
+        "reasons": []
+      }
+    ],
+    "violations": [
+      {
+        "slice_id": "test_rar.tag_L_per_class.leaf_mold",
+        "expected_n": 33,
+        "actual_n": 33,
+        "observed": {
+          "n": 33,
+          "correct": 22,
+          "fp": 2
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:22<24"
+        ]
+      },
+      {
+        "slice_id": "external.tom2024_healthy",
+        "expected_n": 77,
+        "actual_n": 77,
+        "observed": {
+          "n": 77,
+          "correct": 57,
+          "to_ylc": 10
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:57<64",
+          "above_max_to_ylc:10>5"
+        ]
+      },
+      {
+        "slice_id": "uae_unseen.per_class.healthy",
+        "expected_n": 104,
+        "actual_n": 104,
+        "observed": {
+          "n": 104,
+          "correct": 83,
+          "fp": 17
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:83<92"
+        ]
+      },
+      {
+        "slice_id": "legacy.per_class.late_blight",
+        "expected_n": 196,
+        "actual_n": 196,
+        "observed": {
+          "n": 196,
+          "correct": 150,
+          "fp": 70
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:150<153"
+        ]
+      },
+      {
+        "slice_id": "external.per_class.late_blight",
+        "expected_n": 97,
+        "actual_n": 97,
+        "observed": {
+          "n": 97,
+          "correct": 72,
+          "fp": 11
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:72<74"
+        ]
+      }
+    ]
+  },
+  "promotion_gates": {
+    "total": 23,
+    "passed_count": 6,
+    "failed_count": 17,
+    "all_passed": false,
+    "results": [
+      {
+        "slice_id": "legacy.all",
+        "expected_n": 2647,
+        "actual_n": 2647,
+        "observed": {
+          "n": 2647,
+          "correct": 1950,
+          "macro_f1": 0.7581545708814366
+        },
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "slice_id": "legacy.field",
+        "expected_n": 1730,
+        "actual_n": 1730,
+        "observed": {
+          "n": 1730,
+          "correct": 1097
+        },
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "slice_id": "legacy.neg",
+        "expected_n": 296,
+        "actual_n": 296,
+        "observed": {
+          "n": 296,
+          "correct": 279
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:279<281"
+        ]
+      },
+      {
+        "slice_id": "legacy.per_class.yellow_leaf_curl",
+        "expected_n": 309,
+        "actual_n": 309,
+        "observed": {
+          "n": 309,
+          "correct": 134,
+          "fp": 26
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:134<161"
+        ]
+      },
+      {
+        "slice_id": "external.all",
+        "expected_n": 460,
+        "actual_n": 460,
+        "observed": {
+          "n": 460,
+          "correct": 327,
+          "macro_f1": 0.7669823382268698
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:327<336"
+        ]
+      },
+      {
+        "slice_id": "external.field",
+        "expected_n": 139,
+        "actual_n": 139,
+        "observed": {
+          "n": 139,
+          "correct": 106
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:106<110"
+        ]
+      },
+      {
+        "slice_id": "external.taiwan_bs",
+        "expected_n": 110,
+        "actual_n": 110,
+        "observed": {
+          "n": 110,
+          "correct": 39
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:39<50"
+        ]
+      },
+      {
+        "slice_id": "plantdisease.all",
+        "expected_n": 210,
+        "actual_n": 210,
+        "observed": {
+          "n": 210,
+          "correct": 157,
+          "macro_f1": 0.8342972011751972
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:157<158"
+        ]
+      },
+      {
+        "slice_id": "plantdisease.per_class.healthy",
+        "expected_n": 119,
+        "actual_n": 119,
+        "observed": {
+          "n": 119,
+          "correct": 103,
+          "fp": 1
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:103<105"
+        ]
+      },
+      {
+        "slice_id": "plantdisease.per_class.late_blight",
+        "expected_n": 91,
+        "actual_n": 91,
+        "observed": {
+          "n": 91,
+          "correct": 54,
+          "fp": 0
+        },
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "slice_id": "test_rar.tag_L",
+        "expected_n": 173,
+        "actual_n": 173,
+        "observed": {
+          "n": 173,
+          "correct": 118,
+          "macro_f1": 0.6816135493564135
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:118<127",
+          "below_min_macro_f1:0.681614<0.740000"
+        ]
+      },
+      {
+        "slice_id": "test_rar.tag_L_clean_unexposed",
+        "expected_n": 121,
+        "actual_n": 121,
+        "observed": {
+          "n": 121,
+          "correct": 72,
+          "macro_f1": 0.6149770938761734
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:72<82"
+        ]
+      },
+      {
+        "slice_id": "test_rar.tag_L_per_class.bacterial_spot",
+        "expected_n": 19,
+        "actual_n": 19,
+        "observed": {
+          "n": 19,
+          "correct": 2,
+          "fp": 5
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:2<9"
+        ]
+      },
+      {
+        "slice_id": "test_rar.tag_L_per_class.septoria_leaf_spot",
+        "expected_n": 28,
+        "actual_n": 28,
+        "observed": {
+          "n": 28,
+          "correct": 14,
+          "fp": 9
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:14<18"
+        ]
+      },
+      {
+        "slice_id": "test_rar.tag_L_per_class.early_blight",
+        "expected_n": 22,
+        "actual_n": 22,
+        "observed": {
+          "n": 22,
+          "correct": 17,
+          "fp": 31
+        },
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "slice_id": "test_rar.tag_L_eb_fp",
+        "expected_n": null,
+        "actual_n": null,
+        "observed": {
+          "n": null,
+          "fp": 31
+        },
+        "passed": false,
+        "reasons": [
+          "above_max_fp:31>18"
+        ]
+      },
+      {
+        "slice_id": "test_rar.out_of_scope_56.rejected",
+        "expected_n": 56,
+        "actual_n": 56,
+        "observed": {
+          "n": 56,
+          "correct": 43
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:43<48"
+        ]
+      },
+      {
+        "slice_id": "test_rar.out_of_scope_56.raw_neg",
+        "expected_n": 56,
+        "actual_n": 56,
+        "observed": {
+          "n": 56,
+          "correct": 28
+        },
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "slice_id": "uae_unseen.all",
+        "expected_n": 211,
+        "actual_n": 211,
+        "observed": {
+          "n": 211,
+          "correct": 130,
+          "macro_f1": 0.6293131088913553
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:130<139"
+        ]
+      },
+      {
+        "slice_id": "uae_unseen.per_class.bacterial_spot",
+        "expected_n": 96,
+        "actual_n": 96,
+        "observed": {
+          "n": 96,
+          "correct": 43,
+          "fp": 20
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:43<44"
+        ]
+      },
+      {
+        "slice_id": "uae_unseen.bs_to_sm",
+        "expected_n": 96,
+        "actual_n": 96,
+        "observed": {
+          "n": 96,
+          "fp": 30
+        },
+        "passed": false,
+        "reasons": [
+          "above_max_fp:30>15"
+        ]
+      },
+      {
+        "slice_id": "slif.bacterial_spot",
+        "expected_n": 21,
+        "actual_n": 21,
+        "observed": {
+          "n": 21,
+          "correct": 0
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:0<8"
+        ]
+      },
+      {
+        "slice_id": "ylcv_clean_holdout.all",
+        "expected_n": 15,
+        "actual_n": 15,
+        "observed": {
+          "n": 15,
+          "correct": 13
+        },
+        "passed": true,
+        "reasons": []
+      }
+    ],
+    "failed": [
+      {
+        "slice_id": "legacy.neg",
+        "expected_n": 296,
+        "actual_n": 296,
+        "observed": {
+          "n": 296,
+          "correct": 279
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:279<281"
+        ]
+      },
+      {
+        "slice_id": "legacy.per_class.yellow_leaf_curl",
+        "expected_n": 309,
+        "actual_n": 309,
+        "observed": {
+          "n": 309,
+          "correct": 134,
+          "fp": 26
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:134<161"
+        ]
+      },
+      {
+        "slice_id": "external.all",
+        "expected_n": 460,
+        "actual_n": 460,
+        "observed": {
+          "n": 460,
+          "correct": 327,
+          "macro_f1": 0.7669823382268698
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:327<336"
+        ]
+      },
+      {
+        "slice_id": "external.field",
+        "expected_n": 139,
+        "actual_n": 139,
+        "observed": {
+          "n": 139,
+          "correct": 106
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:106<110"
+        ]
+      },
+      {
+        "slice_id": "external.taiwan_bs",
+        "expected_n": 110,
+        "actual_n": 110,
+        "observed": {
+          "n": 110,
+          "correct": 39
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:39<50"
+        ]
+      },
+      {
+        "slice_id": "plantdisease.all",
+        "expected_n": 210,
+        "actual_n": 210,
+        "observed": {
+          "n": 210,
+          "correct": 157,
+          "macro_f1": 0.8342972011751972
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:157<158"
+        ]
+      },
+      {
+        "slice_id": "plantdisease.per_class.healthy",
+        "expected_n": 119,
+        "actual_n": 119,
+        "observed": {
+          "n": 119,
+          "correct": 103,
+          "fp": 1
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:103<105"
+        ]
+      },
+      {
+        "slice_id": "test_rar.tag_L",
+        "expected_n": 173,
+        "actual_n": 173,
+        "observed": {
+          "n": 173,
+          "correct": 118,
+          "macro_f1": 0.6816135493564135
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:118<127",
+          "below_min_macro_f1:0.681614<0.740000"
+        ]
+      },
+      {
+        "slice_id": "test_rar.tag_L_clean_unexposed",
+        "expected_n": 121,
+        "actual_n": 121,
+        "observed": {
+          "n": 121,
+          "correct": 72,
+          "macro_f1": 0.6149770938761734
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:72<82"
+        ]
+      },
+      {
+        "slice_id": "test_rar.tag_L_per_class.bacterial_spot",
+        "expected_n": 19,
+        "actual_n": 19,
+        "observed": {
+          "n": 19,
+          "correct": 2,
+          "fp": 5
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:2<9"
+        ]
+      },
+      {
+        "slice_id": "test_rar.tag_L_per_class.septoria_leaf_spot",
+        "expected_n": 28,
+        "actual_n": 28,
+        "observed": {
+          "n": 28,
+          "correct": 14,
+          "fp": 9
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:14<18"
+        ]
+      },
+      {
+        "slice_id": "test_rar.tag_L_eb_fp",
+        "expected_n": null,
+        "actual_n": null,
+        "observed": {
+          "n": null,
+          "fp": 31
+        },
+        "passed": false,
+        "reasons": [
+          "above_max_fp:31>18"
+        ]
+      },
+      {
+        "slice_id": "test_rar.out_of_scope_56.rejected",
+        "expected_n": 56,
+        "actual_n": 56,
+        "observed": {
+          "n": 56,
+          "correct": 43
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:43<48"
+        ]
+      },
+      {
+        "slice_id": "uae_unseen.all",
+        "expected_n": 211,
+        "actual_n": 211,
+        "observed": {
+          "n": 211,
+          "correct": 130,
+          "macro_f1": 0.6293131088913553
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:130<139"
+        ]
+      },
+      {
+        "slice_id": "uae_unseen.per_class.bacterial_spot",
+        "expected_n": 96,
+        "actual_n": 96,
+        "observed": {
+          "n": 96,
+          "correct": 43,
+          "fp": 20
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:43<44"
+        ]
+      },
+      {
+        "slice_id": "uae_unseen.bs_to_sm",
+        "expected_n": 96,
+        "actual_n": 96,
+        "observed": {
+          "n": 96,
+          "fp": 30
+        },
+        "passed": false,
+        "reasons": [
+          "above_max_fp:30>15"
+        ]
+      },
+      {
+        "slice_id": "slif.bacterial_spot",
+        "expected_n": 21,
+        "actual_n": 21,
+        "observed": {
+          "n": 21,
+          "correct": 0
+        },
+        "passed": false,
+        "reasons": [
+          "below_min_correct:0<8"
+        ]
+      }
+    ]
+  },
+  "guardrail_passed": false,
+  "calibration_status": "OK",
+  "eligible_for_production": false,
+  "verdict": "HOLD"
+}

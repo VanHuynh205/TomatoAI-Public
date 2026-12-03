@@ -1,0 +1,86 @@
+{
+  ".scratch/m7-oracle-regression.py": {
+    "mtime_ns": 1793967970740983600,
+    "size": 10184
+  },
+  ".scratch/plantdoc-clean-v1/inventory.csv": {
+    "mtime_ns": 1793988704912399900,
+    "size": 222989
+  },
+  ".scratch/plantdoc-clean-v1/reviewed-inventory.sha256": {
+    "mtime_ns": 1793988791100628600,
+    "size": 66
+  },
+  ".scratch/plantdoc-clean-v1/sheets/01.jpg": {
+    "mtime_ns": 1793988704929692900,
+    "size": 301739
+  },
+  ".scratch/plantdoc-clean-v1/sheets/02.jpg": {
+    "mtime_ns": 1793988704945435200,
+    "size": 304741
+  },
+  ".scratch/plantdoc-clean-v1/sheets/03.jpg": {
+    "mtime_ns": 1793988704962013200,
+    "size": 302310
+  },
+  ".scratch/plantdoc-clean-v1/sheets/04.jpg": {
+    "mtime_ns": 1793988704977727800,
+    "size": 306517
+  },
+  ".scratch/plantdoc-clean-v1/sheets/05.jpg": {
+    "mtime_ns": 1793988704995511500,
+    "size": 289363
+  },
+  ".scratch/plantdoc-clean-v1/sheets/06.jpg": {
+    "mtime_ns": 1793988705015671300,
+    "size": 273523
+  },
+  ".scratch/plantdoc-clean-v1/sheets/07.jpg": {
+    "mtime_ns": 1793988705043312100,
+    "size": 294229
+  },
+  ".scratch/plantdoc-clean-v1/sheets/08.jpg": {
+    "mtime_ns": 1793988705069933900,
+    "size": 291998
+  },
+  ".scratch/plantdoc-clean-v1/sheets/09.jpg": {
+    "mtime_ns": 1793988705097653900,
+    "size": 295557
+  },
+  ".scratch/plantdoc-clean-v1/sheets/10.jpg": {
+    "mtime_ns": 1793988705125727400,
+    "size": 289557
+  },
+  ".scratch/plantdoc-clean-v1/sheets/11.jpg": {
+    "mtime_ns": 1793988705137255500,
+    "size": 115166
+  },
+  ".scratch/plantdoc-diagnosis/b0-v1.csv": {
+    "mtime_ns": 1793985972567356200,
+    "size": 128620
+  },
+  ".scratch/plantdoc-diagnosis/inventory.csv": {
+    "mtime_ns": 1793985937556697300,
+    "size": 191497
+  },
+  ".scratch/plantdoc-diagnosis/padding.csv": {
+    "mtime_ns": 1793986109225746100,
+    "size": 79729
+  },
+  ".scratch/plantdoc-diagnosis/padding_probe.py": {
+    "mtime_ns": 1793986073979232200,
+    "size": 1930
+  },
+  ".scratch/plantdoc-diagnosis/probe.py": {
+    "mtime_ns": 1793985671421133400,
+    "size": 5445
+  },
+  ".scratch/plantdoc-diagnosis/report.md": {
+    "mtime_ns": 1793986770523477100,
+    "size": 11271
+  },
+  ".scratch/plantdoc-diagnosis/resnet50-v1.csv": {
+    "mtime_ns": 1793986029553433800,
+    "size": 134590
+  }
+}

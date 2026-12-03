@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "executed_utc": "2026-12-03T08:07:07.757526+00:00",
+  "inventory_ref": "docs/progress/2026-12-03-g2-leaf-v4-2/workspace-cleanup-inventory-20261203.json",
+  "workspace_root": "C:\\Users\\admin\\code\\DoAnCN_CaChua",
+  "inventory_disposable_count": 13620,
+  "deleted_count": 13620,
+  "freed_bytes": 19474486805,
+  "freed_mb": 18572.32,
+  "freed_gib": 18.14,
+  "pruned_dirs_count": 3201,
+  "pruned_dirs_sample": [
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel/docs",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/tensorpipe/third_party/googletest/googlemock/scripts/generator",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/protobuf/third_party/googletest/googlemock/scripts/generator",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/fbgemm_gpu/src/quantize_ops/mx",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/external/cpuinfo/deps/clog",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/fbgemm_gpu/docs/src/general",
+    "desktop/dist/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/tensorpipe/third_party/googletest/googlemock/scripts/generator",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/tensorpipe/third_party/googletest/googlemock/scripts",
+    "desktop/dist/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/protobuf/third_party/googletest/googlemock/scripts/generator",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/fbgemm_gpu/test/quantize/mx",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/protobuf/third_party/googletest/googlemock/scripts",
+    "desktop/dist/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel/docs",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/tensorpipe/third_party/pybind11/tools/clang",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/ideep/mkl-dnn/third_party/opencl",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/tensorpipe/third_party/googletest/googlemock",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/numpy/numpy-2.5.4.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat",
+    "desktop/dist/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/protobuf/third_party/googletest/googlemock/scripts",
+    "desktop/dist/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/tensorpipe/third_party/googletest/googlemock/scripts",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/mslk/external/composable_kernel/docs",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/aiter/3rdparty/composable_kernel/docs",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/external/cpuinfo/deps",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/kineto/libkineto/third_party/fmt",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/kineto/libkineto/third_party/dynolog_headers",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/external/cutlass/python",
+    "desktop/dist/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/flash-attention/csrc/cutlass/python",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/mslk/mslk/attention/flash_attn",
+    "desktop/dist/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/external/cpuinfo/deps/clog",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/numpy/numpy-2.5.4.dist-info/licenses/numpy/_core/src/umath/svml",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/protobuf/third_party/googletest/googlemock",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/fbgemm_gpu/test/quantize",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/flash-attention/third_party/aiter/3rdparty",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/external/composable_kernel/docs",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/numpy/numpy-2.5.4.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/tensorpipe/third_party/googletest/googletest",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/tensorpipe/third_party/pybind11/tools",
+    "desktop/dist/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/fbgemm_gpu/test/quantize/mx",
+    "desktop/dist/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/tensorpipe/third_party/pybind11/tools/clang",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/kineto/libkineto/third_party/googletest",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/flash-attention/csrc/composable_kernel/docs",
+    "desktop/dist/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/fbgemm_gpu/src/quantize_ops/mx",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/fbgemm_gpu/docs/src",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/numpy/numpy-2.5.4.dist-info/licenses/numpy/_core/include/numpy/libdivide",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/fbgemm_gpu/experimental/hstu",
+    "desktop/dist/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/fbgemm_gpu/docs/src/general",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/mslk/external/cutlass/python",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/NVTX/tools/docs/github-markdown-css",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/fbgemm/fbgemm_gpu/src/quantize_ops",
+    "desktop/dist/field-guide-20261118/TomatoDesktop/_internal/notices/python/torch/torch-2.14.1+cpu.dist-info/licenses/third_party/ideep/mkl-dnn/third_party/gtest"
+  ],
+  "skipped_count": 0,
+  "skipped": [],
+  "errors_count": 0,
+  "errors": [],
+  "post_deletion_verification": {
+    "keep_file_anchors_total": 14,
+    "keep_file_anchors_passed": 14,
+    "keep_file_anchors_all_ok": true,
+    "keep_file_anchors": [
+      {
+        "rel_path": "ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/model.safetensors",
+        "ok": true,
+        "size_bytes": 123453100,
+        "sha256_prefix": "507b80c758f119bd"
+      },
+      {
+        "rel_path": "ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/leaf-classifier.json",
+        "ok": true,
+        "size_bytes": 1254,
+        "sha256_prefix": "fe18e54584e0c65b"
+      },
+      {
+        "rel_path": "ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/cnn-gru-release.json",
+        "ok": true,
+        "size_bytes": 482,
+        "sha256_prefix": "31b6c9bf9ddba978"
+      },
+      {
+        "rel_path": ".scratch/g2-leaf-v4-20261130/preserved_v4_ep30_ema/model/model.safetensors",
+        "ok": true,
+        "size_bytes": 123453100,
+        "sha256_prefix": "507b80c758f119bd"
+      },
+      {
+        "rel_path": ".scratch/g2-leaf-v4-20261130/preserved_v4_ep30_ema/model/leaf-classifier.json",
+        "ok": true,
+        "size_bytes": 1254,
+        "sha256_prefix": "fe18e54584e0c65b"
+      },
+      {
+        "rel_path": ".scratch/g2-leaf-v4-20261130/preserved_v4_ep30_ema/model/cnn-gru-release.json",
+        "ok": true,
+        "size_bytes": 482,
+        "sha256_prefix": "31b6c9bf9ddba978"
+      },
+      {
+        "rel_path": ".scratch/g2-leaf-v4-20261130/preserved_v4_ep30_ema/last.pt",
+        "ok": true,
+        "size_bytes": 492030271,
+        "sha256_prefix": "462e013cff633527"
+      },
+      {
+        "rel_path": "docs/verification/2026-11-28-g2-review-gate.json",
+        "ok": true,
+        "size_bytes": 4811,
+        "sha256_prefix": "17f42609f8ef6c6f"
+      },
+      {
+        "rel_path": "docs/progress/2026-12-01-g2-leaf-v4-1/holdout-reference-lock-v4-1.json",
+        "ok": true,
+        "size_bytes": 2439264,
+        "sha256_prefix": "828d0b70783580ad"
+      },
+      {
+        "rel_path": ".scratch/g2-leaf-v4-2-20261203/bundle/g2-leaf-v4-2-overlay.zip",
+        "ok": true,
+        "size_bytes": 2301279,
+        "sha256_prefix": "b240e3ea62bfdc78"
+      },
+      {
+        "rel_path": ".scratch/g2-leaf-v4-2-20261203/drive-staging/g2-leaf-v4-2-20261203/g2-leaf-v4-2-overlay.zip",
+        "ok": true,
+        "size_bytes": 2301279,
+        "sha256_prefix": "b240e3ea62bfdc78"
+      },
+      {
+        "rel_path": ".scratch/g2-leaf-v4-20261130/smoke/G2_v4_B_fresh384/model/model.safetensors",
+        "ok": true,
+        "size_bytes": 111473220,
+        "sha256_prefix": "c71dcae9c9fe0795"
+      },
+      {
+        "rel_path": ".scratch/g2-leaf-v4-20261130/smoke/G2_v4_B_fresh384/model/leaf-classifier.json",
+        "ok": true,
+        "size_bytes": 1141,
+        "sha256_prefix": "4f038e13d22ac606"
+      },
+      {
+        "rel_path": ".scratch/g2-leaf-v4-20261130/smoke/G2_v4_B_fresh384/model/cnn-gru-release.json",
+        "ok": true,
+        "size_bytes": 443,
+        "sha256_prefix": "b5401ab99282f6f9"
+      }
+    ],
+    "g2_fruit_dirs": {
+      ".scratch/g2-fruit": {
+        "exists": true,
+        "top_entries": 6
+      },
+      ".scratch/g2-fruit-v2": {
+        "exists": true,
+        "top_entries": 8
+      },
+      ".scratch/g2-fruit-v3": {
+        "exists": true,
+        "top_entries": 9
+      }
+    },
+    "g2_fruit_all_intact": true,
+    "windows_junctions_count": 5,
+    "windows_junctions": [
+      ".scratch/retrain-20261107/full-unsandboxed-temp/test_junction_escape_is_exclud0/source/linked",
+      ".scratch/yolo-image/pytest-full-v2/test_junction_escape_is_exclud0/source/linked",
+      ".scratch/yolo-task2/pytest-full-final/test_junction_escape_is_exclud0/source/linked",
+      ".scratch/yolo-task2/pytest-full/test_junction_escape_is_exclud0/source/linked",
+      ".scratch/yolo-task3/pytest-full-v2/test_junction_escape_is_exclud0/source/linked"
+    ],
+    "windows_junctions_all_intact": true,
+    "validate_cnn_gru_export": {
+      "ok": true,
+      "model_version": "g2-leaf-v4-20261130-g2_v4_b_fresh384-diag-ep30-ema",
+      "architecture": "convnext_tiny",
+      "size": 384,
+      "artifact_kind": "trained",
+      "guardrail_passed": false
+    },
+    "live_predictor_smoke": {
+      "ok": true,
+      "sample_image": ".scratch/g2-leaf-v3-20261129/sources/bapari_2025_v1/healthy/DF007.jpg",
+      "expected_label": "healthy",
+      "status": "ok",
+      "class_id": "healthy",
+      "top_score": 0.839334
+    },
+    "verified_utc": "2026-12-03T08:10:54.931606+00:00",
+    "pytest_suite": {
+      "command": "pytest tests/ai/test_cnn_gru_inference.py tests/ai/test_cnn_gru_model.py tests/ai/test_v4_phase3_packaging.py tests/ai/test_v4_1_phase3_packaging.py tests/ai/test_v4_2_phase_c2_packaging.py tests/ai/test_v4_2_pilot_gate.py desktop/tests/ -q",
+      "passed": 233,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "duration_seconds": 104.54,
+      "ok": true
+    },
+    "scratch_inventory_v4_2_synced": {
+      "path": "docs/progress/2026-12-03-g2-leaf-v4-2/scratch-inventory-v4-2.json",
+      "removed_pilot_ep8_count": 18,
+      "remaining_entry_count": 408,
+      "missing_on_disk": 0
+    },
+    "all_post_deletion_checks_passed": true
+  }
+}

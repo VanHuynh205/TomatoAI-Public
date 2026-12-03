@@ -7,6 +7,7 @@ import math
 import os
 import re
 import stat
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -20,7 +21,7 @@ from ai.cnn_gru_model import (
     build_cnn_gru_model,
     cnn_gru_eval_transform,
 )
-from ai.contracts import Prediction
+from ai.contracts import CLASS_ID_PATTERN, Prediction
 from ai.dinov3_field import CLASSES
 from ai.dinov3_inference import prediction_from_logits
 
@@ -50,11 +51,32 @@ def _validate_norm_vector(values: Any, *, positive_only: bool) -> list[float]:
 
 
 def validate_cnn_gru_export(
-    model_dir: Path, *, require_trained: bool = False
+    model_dir: Path,
+    *,
+    require_trained: bool = False,
+    class_ids: Sequence[str] | None = CLASSES,
 ) -> dict[str, Any]:
     """Verify exact 3-file CNN-GRU bundle digests, bounds and metadata."""
     if type(require_trained) is not bool:
         raise ValueError("require_trained must be bool")
+    expected_class_ids: list[str] | None = None
+    if class_ids is not None:
+        if isinstance(class_ids, (str, bytes, bytearray, memoryview)) or not isinstance(
+            class_ids, Sequence
+        ):
+            raise TypeError("class_ids must be a sequence of class IDs or None")
+        expected_class_ids = list(class_ids)
+        if (
+            len(expected_class_ids) < 2
+            or any(
+                not isinstance(item, str) or not item or item != item.strip()
+                for item in expected_class_ids
+            )
+            or len(set(expected_class_ids)) != len(expected_class_ids)
+        ):
+            raise ValueError(
+                "incompatible CNN-GRU leaf export metadata: class_ids must contain at least two unique nonempty strings"
+            )
     directory = _local(model_dir)
     if not directory.is_dir():
         raise ValueError("CNN-GRU model directory missing")
@@ -134,7 +156,6 @@ def validate_cnn_gru_export(
     if (
         type(metadata.get("schema_version")) is not int
         or metadata.get("schema_version") != 1
-        or metadata.get("class_ids") != list(CLASSES)
         or metadata.get("architecture") != architecture
         or metadata.get("model_version") != version
         or metadata.get("size") != eval_size
@@ -152,6 +173,27 @@ def validate_cnn_gru_export(
     ):
         raise ValueError("incompatible CNN-GRU leaf export metadata")
 
+    raw_class_ids = metadata.get("class_ids")
+    resolved_class_ids: tuple[str, ...]
+    if expected_class_ids is not None:
+        if raw_class_ids != expected_class_ids:
+            raise ValueError("incompatible CNN-GRU leaf export metadata")
+        resolved_class_ids = tuple(expected_class_ids)
+    else:
+        if (
+            not isinstance(raw_class_ids, list)
+            or not 3 <= len(raw_class_ids) <= 64
+            or any(
+                not isinstance(item, str)
+                or re.fullmatch(CLASS_ID_PATTERN, item) is None
+                for item in raw_class_ids
+            )
+            or len(set(raw_class_ids)) != len(raw_class_ids)
+            or not raw_class_ids[-1].startswith("not_tomato_")
+        ):
+            raise ValueError("incompatible CNN-GRU export class_ids metadata")
+        resolved_class_ids = tuple(raw_class_ids)
+
     mean = _validate_norm_vector(metadata.get("mean"), positive_only=False)
     std = _validate_norm_vector(metadata.get("std"), positive_only=True)
     # Verify normalization stays finite in float32 before predictor construction.
@@ -162,6 +204,7 @@ def validate_cnn_gru_export(
         "use_gru_head": use_gru_head,
         "hidden_dim": hidden_dim,
         "proj_dim": proj_dim,
+        "class_ids": resolved_class_ids,
         "size": eval_size,
         "mean": mean,
         "std": std,
@@ -175,12 +218,21 @@ def validate_cnn_gru_export(
 class CnnGruPredictor:
     """Offline CPU predictor for verified CNN-GRU exports."""
 
-    def __init__(self, model_dir: Path, *, require_trained: bool = False) -> None:
+    def __init__(
+        self,
+        model_dir: Path,
+        *,
+        require_trained: bool = False,
+        class_ids: Sequence[str] | None = CLASSES,
+    ) -> None:
+        meta = validate_cnn_gru_export(
+            model_dir, require_trained=require_trained, class_ids=class_ids
+        )
         directory = _local(model_dir)
-        meta = validate_cnn_gru_export(directory, require_trained=require_trained)
+        self._all_class_ids: tuple[str, ...] = meta["class_ids"]
         model = build_cnn_gru_model(
             meta["architecture"],
-            len(CLASSES),
+            len(self._all_class_ids),
             use_gru_head=meta["use_gru_head"],
             hidden_dim=meta["hidden_dim"],
             proj_dim=meta["proj_dim"],
@@ -212,7 +264,7 @@ class CnnGruPredictor:
 
     @property
     def class_ids(self) -> tuple[str, ...]:
-        return CLASSES[:-1]
+        return self._all_class_ids[:-1]
 
     @property
     def model_version(self) -> str:
@@ -227,6 +279,18 @@ class CnnGruPredictor:
         return self._threshold
 
     @torch.inference_mode()
+    def embed(self, image: Image.Image) -> torch.Tensor:
+        """L2-normalised 1-D float32 embedding: mean of the image and its mirror."""
+        if not isinstance(image, Image.Image) or image.width <= 0 or image.height <= 0:
+            raise ValueError("image must be a nonempty PIL image")
+        pixels = self._transform(image).unsqueeze(0)
+        emb = (
+            self._model.encode_image(pixels).float()
+            + self._model.encode_image(pixels.flip(-1)).float()
+        ) / 2.0
+        return torch.nn.functional.normalize(emb[0], dim=0)
+
+    @torch.inference_mode()
     def predict(self, image: Image.Image) -> Prediction:
         if not isinstance(image, Image.Image) or image.width <= 0 or image.height <= 0:
             raise ValueError("image must be a nonempty PIL image")
@@ -239,4 +303,5 @@ class CnnGruPredictor:
             self._model_version,
             temperature=self._temperature,
             threshold=self._threshold,
+            classes=self._all_class_ids,
         )

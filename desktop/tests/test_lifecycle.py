@@ -204,7 +204,7 @@ def test_source_host_selects_trained_g2_by_default(
 
     assert launcher.main() == 0
     assert compose.call_args.args[1] == (
-        launcher.resource_root() / "ai/artifacts/cnn-bigru-20261118-g2-convnext_tiny_axial_bigru"
+        launcher.resource_root() / "ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384"
     )
 
 

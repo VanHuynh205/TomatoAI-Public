@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "scratch_root": ".scratch",
+  "run_scratch_dir": ".scratch/cnn-bigru-20261118",
+  "inventory_dir": "docs/progress/2026-11-18-cnn-bigru",
+  "reparse_point_policy": {
+    "action": "preserve_and_skip_target",
+    "classification": "REVIEW_REQUIRED",
+    "note": "Never traverse into or unlink symlinks, junctions, or Windows reparse points (st_file_attributes & 0x400).",
+    "preexisting_reparse_points": [
+      ".scratch/retrain-20261107/full-unsandboxed-temp/test_junction_escape_is_exclud0/source/linked",
+      ".scratch/yolo-image/pytest-full-v2/test_junction_escape_is_exclud0/source/linked",
+      ".scratch/yolo-task2/pytest-full/test_junction_escape_is_exclud0/source/linked",
+      ".scratch/yolo-task2/pytest-full-final/test_junction_escape_is_exclud0/source/linked",
+      ".scratch/yolo-task3/pytest-full-v2/test_junction_escape_is_exclud0/source/linked"
+    ]
+  },
+  "rules": [
+    {
+      "pattern": "**/__pycache__/**",
+      "label": "DISPOSABLE",
+      "reason": "Python bytecode cache; regenerable."
+    },
+    {
+      "pattern": "**/.pytest_cache/**",
+      "label": "DISPOSABLE",
+      "reason": "Pytest cache; regenerable."
+    },
+    {
+      "pattern": "**/*.pyc",
+      "label": "DISPOSABLE",
+      "reason": "Compiled Python bytecode; regenerable."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/**/*.pending",
+      "label": "DISPOSABLE",
+      "reason": "Incomplete atomic-write staging file."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/tmp-extract/**",
+      "label": "DISPOSABLE",
+      "reason": "Temporary extraction staging directory."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/**/*-temp/**",
+      "label": "DISPOSABLE",
+      "reason": "Temporary scratch working directory."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/**/trial-checkpoints/**",
+      "label": "DISPOSABLE",
+      "reason": "Trial or smoke checkpoints not promoted as experiment artifacts."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/**/smoke*/**",
+      "label": "DISPOSABLE",
+      "reason": "Local smoke test temporary outputs."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/colab-bundle/parts/manifest-parts.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Chunk verification manifest with byte sizes and SHA-256 digests of source archives and parts."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/colab-bundle/parts/**",
+      "label": "DISPOSABLE",
+      "reason": "Split <=50 MiB upload chunks; safe to remove after upload/reassembly verification."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/colab-bundle/bundle-hashes.json",
+      "label": "KEEP_EVIDENCE",
+      "reason": "SHA-256 verification receipt for Colab code and data bundles."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/colab-bundle/*.zip",
+      "label": "KEEP_REUSE",
+      "reason": "Primary compressed Colab bundle for reproducible runs."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/manifests/**",
+      "label": "KEEP_REUSE",
+      "reason": "Deterministic leak-free 3-way Track A split manifest."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/results/*.part*",
+      "label": "DISPOSABLE",
+      "reason": "Temporary <=45 MiB download chunk; safe to remove after archive reassembly and SHA-256 verification."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/results/**",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Colab training history, calibration, holdout predictions, run logs, and CPU/GPU parity evidence."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/**/*.log",
+      "label": "KEEP_EVIDENCE",
+      "reason": "Run execution log preserved for auditability."
+    },
+    {
+      "pattern": ".scratch/cnn-bigru-20261118/**/parity*",
+      "label": "KEEP_EVIDENCE",
+      "reason": "CPU/GPU parity table and lossless PNG evidence."
+    }
+  ],
+  "fallback_label": "REVIEW_REQUIRED",
+  "preexisting_outside_run_policy": "Preserve untouched; classify via docs/progress/2026-11-07-retrain/assess_scratch.py rules without modifying or deleting preexisting files."
+}

@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-28T14:22:54.098381+00:00",
+  "seed": "g2-leaf-v2-20261128",
+  "ratios": [
+    0.74,
+    0.13,
+    0.13
+  ],
+  "dhash_max_distance": 4,
+  "materialized_branch_a_images": {
+    "extracted": 9210,
+    "reused": 0,
+    "total_verified": 9210
+  },
+  "branch_a": {
+    "input_rows": 9711,
+    "kept_rows": 9210,
+    "dropped_rows": 501,
+    "drop_reasons": {
+      "historical_match_to_legacy_or_external": 14,
+      "label_conflict_in_historical_component": 51,
+      "quarantine_bapari_2025_v1": 436
+    },
+    "atomic_components": 3638,
+    "kept_hash_geom_pair_edges": 5498,
+    "split_counts": {
+      "train": 6929,
+      "val_calib": 1080,
+      "val_select": 1201
+    },
+    "split_class_counts": {
+      "train": {
+        "bacterial_spot": 1135,
+        "early_blight": 681,
+        "healthy": 1024,
+        "late_blight": 713,
+        "leaf_mold": 562,
+        "not_tomato_leaf": 785,
+        "septoria_leaf_spot": 1355,
+        "spider_mites": 314,
+        "yellow_leaf_curl": 360
+      },
+      "val_select": {
+        "bacterial_spot": 62,
+        "early_blight": 215,
+        "healthy": 174,
+        "late_blight": 80,
+        "leaf_mold": 220,
+        "not_tomato_leaf": 136,
+        "septoria_leaf_spot": 193,
+        "spider_mites": 55,
+        "yellow_leaf_curl": 66
+      },
+      "val_calib": {
+        "bacterial_spot": 63,
+        "early_blight": 146,
+        "healthy": 167,
+        "late_blight": 78,
+        "leaf_mold": 150,
+        "not_tomato_leaf": 152,
+        "septoria_leaf_spot": 204,
+        "spider_mites": 56,
+        "yellow_leaf_curl": 64
+      }
+    },
+    "source_counts": {
+      "chen_tomato_disease_2025": 41,
+      "ghana_ccmt": 1262,
+      "hossain_v1": 381,
+      "imtiaz": 287,
+      "openimages_hands": 176,
+      "plantcity": 2197,
+      "plantdoc": 329,
+      "plantdoc_other_leaves": 434,
+      "plantseg_v7": 240,
+      "plantvillage": 3400,
+      "soilclass": 463
+    }
+  },
+  "new_dedup": {
+    "total_new_screened": 8430,
+    "dropped_total": 28,
+    "dropped_by_dataset_and_reason": {
+      "sheikh:new_exact_byte_or_pixel_duplicate": 9,
+      "tlid:new_dhash_le4_label_conflict": 2,
+      "tlid:new_exact_byte_or_pixel_duplicate": 12,
+      "wur:new_exact_byte_or_pixel_duplicate": 3,
+      "wur:new_exact_pixel_label_conflict": 2
+    },
+    "surviving_additions": 8192,
+    "surviving_additions_by_dataset": {
+      "fieldplant": 523,
+      "sheikh": 1491,
+      "tlid": 5069,
+      "wur": 1109
+    },
+    "surviving_holdout": 210,
+    "addition_atomic_components": 485,
+    "addition_dhash_edges": 12,
+    "addition_dhash_cross_group_edges": 10,
+    "dhash_label_conflict_drops": 2,
+    "total_pair_records": 40
+  },
+  "additions_only": {
+    "total": 8192,
+    "by_split": {
+      "train": 6277,
+      "val_calib": 924,
+      "val_select": 991
+    },
+    "by_class": {
+      "bacterial_spot": 2384,
+      "early_blight": 499,
+      "healthy": 3947,
+      "late_blight": 545,
+      "not_tomato_leaf": 300,
+      "spider_mites": 517
+    },
+    "by_domain": {
+      "controlled": 6560,
+      "field": 1632
+    },
+    "by_source": {
+      "fieldplant_v11": 523,
+      "sheikh_v1": 1491,
+      "tlid_v2": 5069,
+      "wur_spidermite_v1": 1109
+    },
+    "by_split_class": {
+      "train": {
+        "bacterial_spot": 1742,
+        "early_blight": 499,
+        "healthy": 2951,
+        "late_blight": 531,
+        "not_tomato_leaf": 222,
+        "spider_mites": 332
+      },
+      "val_calib": {
+        "bacterial_spot": 342,
+        "healthy": 508,
+        "late_blight": 7,
+        "not_tomato_leaf": 39,
+        "spider_mites": 28
+      },
+      "val_select": {
+        "bacterial_spot": 300,
+        "healthy": 488,
+        "late_blight": 7,
+        "not_tomato_leaf": 39,
+        "spider_mites": 157
+      }
+    },
+    "by_source_split": {
+      "fieldplant_v11": {
+        "train": 371,
+        "val_calib": 76,
+        "val_select": 76
+      },
+      "sheikh_v1": {
+        "train": 1491
+      },
+      "tlid_v2": {
+        "train": 3688,
+        "val_calib": 692,
+        "val_select": 689
+      },
+      "wur_spidermite_v1": {
+        "train": 727,
+        "val_calib": 156,
+        "val_select": 226
+      }
+    },
+    "by_domain_split": {
+      "controlled": {
+        "train": 5179,
+        "val_calib": 692,
+        "val_select": 689
+      },
+      "field": {
+        "train": 1098,
+        "val_calib": 232,
+        "val_select": 302
+      }
+    }
+  },
+  "branch_b": {
+    "total": 17402,
+    "by_split": {
+      "train": 13206,
+      "val_calib": 2004,
+      "val_select": 2192
+    },
+    "by_class": {
+      "bacterial_spot": 3644,
+      "early_blight": 1541,
+      "healthy": 5312,
+      "late_blight": 1416,
+      "leaf_mold": 932,
+      "not_tomato_leaf": 1373,
+      "septoria_leaf_spot": 1752,
+      "spider_mites": 942,
+      "yellow_leaf_curl": 490
+    },
+    "by_domain": {
+      "controlled": 10344,
+      "field": 5378,
+      "mixed": 278,
+      "soil_capture": 463,
+      "web": 939
+    },
+    "by_source": {
+      "chen_tomato_disease_2025": 41,
+      "fieldplant_v11": 523,
+      "ghana_ccmt": 1262,
+      "hossain_v1": 381,
+      "imtiaz": 287,
+      "openimages_hands": 176,
+      "plantcity": 2197,
+      "plantdoc": 329,
+      "plantdoc_other_leaves": 434,
+      "plantseg_v7": 240,
+      "plantvillage": 3400,
+      "sheikh_v1": 1491,
+      "soilclass": 463,
+      "tlid_v2": 5069,
+      "wur_spidermite_v1": 1109
+    },
+    "by_split_class": {
+      "train": {
+        "bacterial_spot": 2877,
+        "early_blight": 1180,
+        "healthy": 3975,
+        "late_blight": 1244,
+        "leaf_mold": 562,
+        "not_tomato_leaf": 1007,
+        "septoria_leaf_spot": 1355,
+        "spider_mites": 646,
+        "yellow_leaf_curl": 360
+      },
+      "val_calib": {
+        "bacterial_spot": 405,
+        "early_blight": 146,
+        "healthy": 675,
+        "late_blight": 85,
+        "leaf_mold": 150,
+        "not_tomato_leaf": 191,
+        "septoria_leaf_spot": 204,
+        "spider_mites": 84,
+        "yellow_leaf_curl": 64
+      },
+      "val_select": {
+        "bacterial_spot": 362,
+        "early_blight": 215,
+        "healthy": 662,
+        "late_blight": 87,
+        "leaf_mold": 220,
+        "not_tomato_leaf": 175,
+        "septoria_leaf_spot": 193,
+        "spider_mites": 212,
+        "yellow_leaf_curl": 66
+      }
+    },
+    "by_source_split": {
+      "chen_tomato_disease_2025": {
+        "train": 30,
+        "val_calib": 5,
+        "val_select": 6
+      },
+      "fieldplant_v11": {
+        "train": 371,
+        "val_calib": 76,
+        "val_select": 76
+      },
+      "ghana_ccmt": {
+        "train": 822,
+        "val_calib": 223,
+        "val_select": 217
+      },
+      "hossain_v1": {
+        "train": 381
+      },
+      "imtiaz": {
+        "train": 209,
+        "val_calib": 38,
+        "val_select": 40
+      },
+      "openimages_hands": {
+        "train": 130,
+        "val_calib": 23,
+        "val_select": 23
+      },
+      "plantcity": {
+        "train": 1777,
+        "val_calib": 140,
+        "val_select": 280
+      },
+      "plantdoc": {
+        "train": 240,
+        "val_calib": 44,
+        "val_select": 45
+      },
+      "plantdoc_other_leaves": {
+        "train": 320,
+        "val_calib": 57,
+        "val_select": 57
+      },
+      "plantseg_v7": {
+        "train": 176,
+        "val_calib": 32,
+        "val_select": 32
+      },
+      "plantvillage": {
+        "train": 2509,
+        "val_calib": 446,
+        "val_select": 445
+      },
+      "sheikh_v1": {
+        "train": 1491
+      },
+      "soilclass": {
+        "train": 335,
+        "val_calib": 72,
+        "val_select": 56
+      },
+      "tlid_v2": {
+        "train": 3688,
+        "val_calib": 692,
+        "val_select": 689
+      },
+      "wur_spidermite_v1": {
+        "train": 727,
+        "val_calib": 156,
+        "val_select": 226
+      }
+    },
+    "by_domain_split": {
+      "controlled": {
+        "train": 8072,
+        "val_calib": 1138,
+        "val_select": 1134
+      },
+      "field": {
+        "train": 3906,
+        "val_calib": 633,
+        "val_select": 839
+      },
+      "mixed": {
+        "train": 203,
+        "val_calib": 37,
+        "val_select": 38
+      },
+      "soil_capture": {
+        "train": 335,
+        "val_calib": 72,
+        "val_select": 56
+      },
+      "web": {
+        "train": 690,
+        "val_calib": 124,
+        "val_select": 125
+      }
+    }
+  },
+  "plantdisease_holdout": {
+    "total": 210,
+    "by_split": {
+      "test": 210
+    },
+    "by_class": {
+      "healthy": 119,
+      "late_blight": 91
+    },
+    "by_domain": {
+      "controlled": 210
+    },
+    "by_source": {
+      "plantdisease_tomato_v1": 210
+    },
+    "by_split_class": {
+      "test": {
+        "healthy": 119,
+        "late_blight": 91
+      }
+    },
+    "by_source_split": {
+      "plantdisease_tomato_v1": {
+        "test": 210
+      }
+    },
+    "by_domain_split": {
+      "controlled": {
+        "test": 210
+      }
+    }
+  }
+}

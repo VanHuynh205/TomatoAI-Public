@@ -1,0 +1,6 @@
+{
+  "status": "HOLD",
+  "reason": "NO_COOLDOWN_GUARDRAIL_CHECKPOINT",
+  "epochs": 30,
+  "cooldown_epochs": 6
+}

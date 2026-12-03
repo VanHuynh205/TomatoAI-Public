@@ -1,0 +1,306 @@
+{
+  "schema_version": 5,
+  "run_id": "g2-leaf-v4-2-20261203",
+  "run_mode": "v4-2-option-c-pilot",
+  "promotion_eligible": false,
+  "license_scope": "group_b_academic",
+  "classes": [
+    "bacterial_spot",
+    "early_blight",
+    "late_blight",
+    "leaf_mold",
+    "septoria_leaf_spot",
+    "spider_mites",
+    "yellow_leaf_curl",
+    "healthy",
+    "not_tomato_leaf"
+  ],
+  "total_rows": 17743,
+  "counts": {
+    "train": 14658,
+    "val_select": 1493,
+    "val_calib": 1592
+  },
+  "supplemental_eval_counts": {
+    "eval_fresh_v4_2_supp": 342,
+    "oos_stress_inat_spots": 55
+  },
+  "bg_pool_count": 557,
+  "target_coverage": 0.8,
+  "min_neg_rejection": 0.96,
+  "protected_holdout_total": 3793,
+  "holdout_datasets": [
+    "legacy",
+    "external",
+    "plantdisease",
+    "new_unseen_holdout",
+    "ylcv_clean_holdout",
+    "slif",
+    "test_rar"
+  ],
+  "holdout_counts": {
+    "legacy": 2647,
+    "external": 460,
+    "plantdisease": 210,
+    "new_unseen_holdout": 211,
+    "ylcv_clean_holdout": 15,
+    "slif": 21,
+    "test_rar": 229
+  },
+  "experiments": {
+    "G2_v4_2_ctrl_v4base": {
+      "name": "convnext_tiny_axial_bigru_v4_2_ctrl_v4base",
+      "model_version": "g2-leaf-v4-2-20261203-ctrl-v4base",
+      "architecture": "convnext_tiny",
+      "use_gru_head": true,
+      "license": "MIT",
+      "proj_dim": 512,
+      "hidden_dim": 256,
+      "pretrained_source": "convnext_tiny_22k_1k_384",
+      "pretrained_url": "https://dl.fbaipublicfiles.com/convnext/convnext_tiny_22k_1k_384.pth",
+      "pretrained_sha256": "f22f8850dcded245f4ae3bc402bbde9c6f5e4e23e76dfaea3aadb75aa9d3705a",
+      "input_size": 384,
+      "epochs": 30,
+      "stage1_epochs": 2,
+      "cooldown_epochs": 6,
+      "pilot_epochs": 8,
+      "samples_per_epoch": 5760,
+      "batch_size": 32,
+      "grad_accum": 1,
+      "steps_per_epoch": 180,
+      "total_steps": 5400,
+      "head_peak_lr": 0.0006,
+      "head_main_lr": 0.00025,
+      "backbone_lrs": {
+        "stage4": 4e-05,
+        "stage3": 1.6e-05,
+        "stage2": 6e-06
+      },
+      "weight_decay": 0.05,
+      "stochastic_depth": 0.2,
+      "freeze_bn_eval": false,
+      "ema_start_epoch": 4,
+      "ema_max_decay": 0.994,
+      "mixstyle": true,
+      "mixstyle_p": 0.35,
+      "mixstyle_alpha": 0.12,
+      "mixstyle_cross_domain": true,
+      "aug_profile": "v3_field",
+      "bg_pool_relpath": "bg_pool",
+      "bg_composite_prob": 0.25,
+      "cutmix_prob": 0.1,
+      "label_smoothing": 0.04,
+      "cooldown_label_smoothing": 0.01,
+      "sampler_caps": {
+        "field": 1.6,
+        "greenhouse": 0.45,
+        "other": 1.5,
+        "controlled": 1.15,
+        "negative": 1.05
+      },
+      "max_domain_shares": {
+        "greenhouse": 0.35
+      },
+      "max_class_ratio": 1.05,
+      "max_source_share": 0.45,
+      "sampler_domain_shares": {
+        "field": 0.6,
+        "greenhouse": 0.12,
+        "controlled": 0.18,
+        "other": 0.1
+      },
+      "hard_pairs": [
+        [
+          "late_blight",
+          "early_blight"
+        ],
+        [
+          "early_blight",
+          "late_blight"
+        ],
+        [
+          "bacterial_spot",
+          "septoria_leaf_spot"
+        ],
+        [
+          "septoria_leaf_spot",
+          "bacterial_spot"
+        ],
+        [
+          "early_blight",
+          "bacterial_spot"
+        ],
+        [
+          "bacterial_spot",
+          "early_blight"
+        ]
+      ],
+      "hard_pair_weight": 0.08,
+      "hard_pair_reduction": "concat_mean",
+      "hard_pair_weights": null,
+      "s_select_version": "v3",
+      "min_bs_support": 25,
+      "select_cooldown_only": true,
+      "guardrail_thresholds": {
+        "min_healthy_nonlab_recall": 0.82,
+        "min_negative_recall": 0.92,
+        "min_bs_nonlab_f1": 0.55
+      },
+      "calib_domain_weights": {
+        "nonlab": 0.85,
+        "controlled": 0.15
+      },
+      "threshold_scope": "nonlab_in_domain",
+      "target_coverage": 0.8,
+      "min_neg_rejection": 0.96,
+      "verify_hashes": true,
+      "manifest_relpath": "manifests/train-val-calib-v4-2.csv",
+      "manifest_sha256_key": "train_val_calib_v4_2_csv"
+    },
+    "G2_v4_2_treat_bs_loss": {
+      "name": "convnext_tiny_axial_bigru_v4_2_treat_bs_loss",
+      "model_version": "g2-leaf-v4-2-20261203-treat-bs-loss",
+      "architecture": "convnext_tiny",
+      "use_gru_head": true,
+      "license": "MIT",
+      "proj_dim": 512,
+      "hidden_dim": 256,
+      "pretrained_source": "convnext_tiny_22k_1k_384",
+      "pretrained_url": "https://dl.fbaipublicfiles.com/convnext/convnext_tiny_22k_1k_384.pth",
+      "pretrained_sha256": "f22f8850dcded245f4ae3bc402bbde9c6f5e4e23e76dfaea3aadb75aa9d3705a",
+      "input_size": 384,
+      "epochs": 30,
+      "stage1_epochs": 2,
+      "cooldown_epochs": 6,
+      "pilot_epochs": 8,
+      "samples_per_epoch": 5760,
+      "batch_size": 32,
+      "grad_accum": 1,
+      "steps_per_epoch": 180,
+      "total_steps": 5400,
+      "head_peak_lr": 0.0006,
+      "head_main_lr": 0.00025,
+      "backbone_lrs": {
+        "stage4": 4e-05,
+        "stage3": 1.6e-05,
+        "stage2": 6e-06
+      },
+      "weight_decay": 0.05,
+      "stochastic_depth": 0.2,
+      "freeze_bn_eval": false,
+      "ema_start_epoch": 4,
+      "ema_max_decay": 0.994,
+      "mixstyle": true,
+      "mixstyle_p": 0.35,
+      "mixstyle_alpha": 0.12,
+      "mixstyle_cross_domain": true,
+      "aug_profile": "v3_field",
+      "bg_pool_relpath": "bg_pool",
+      "bg_composite_prob": 0.25,
+      "cutmix_prob": 0.1,
+      "label_smoothing": 0.04,
+      "cooldown_label_smoothing": 0.01,
+      "sampler_caps": {
+        "field": 1.6,
+        "greenhouse": 0.45,
+        "other": 1.5,
+        "controlled": 1.15,
+        "negative": 1.05
+      },
+      "max_domain_shares": {
+        "greenhouse": 0.35
+      },
+      "max_class_ratio": 1.05,
+      "max_source_share": 0.45,
+      "sampler_domain_shares": {
+        "field": 0.6,
+        "greenhouse": 0.12,
+        "controlled": 0.18,
+        "other": 0.1
+      },
+      "hard_pairs": [
+        [
+          "late_blight",
+          "early_blight"
+        ],
+        [
+          "early_blight",
+          "late_blight"
+        ],
+        [
+          "bacterial_spot",
+          "septoria_leaf_spot"
+        ],
+        [
+          "septoria_leaf_spot",
+          "bacterial_spot"
+        ],
+        [
+          "early_blight",
+          "bacterial_spot"
+        ],
+        [
+          "bacterial_spot",
+          "early_blight"
+        ],
+        [
+          "bacterial_spot",
+          "spider_mites"
+        ],
+        [
+          "bacterial_spot",
+          "healthy"
+        ],
+        [
+          "bacterial_spot",
+          "late_blight"
+        ]
+      ],
+      "hard_pair_weight": 0.0,
+      "hard_pair_reduction": "batch_mean",
+      "hard_pair_weights": [
+        0.12,
+        0.12,
+        0.2,
+        0.12,
+        0.12,
+        0.2,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "s_select_version": "v3",
+      "min_bs_support": 25,
+      "select_cooldown_only": true,
+      "guardrail_thresholds": {
+        "min_healthy_nonlab_recall": 0.82,
+        "min_negative_recall": 0.92,
+        "min_bs_nonlab_f1": 0.55
+      },
+      "calib_domain_weights": {
+        "nonlab": 0.85,
+        "controlled": 0.15
+      },
+      "threshold_scope": "nonlab_in_domain",
+      "target_coverage": 0.8,
+      "min_neg_rejection": 0.96,
+      "verify_hashes": true,
+      "manifest_relpath": "manifests/train-val-calib-v4-2.csv",
+      "manifest_sha256_key": "train_val_calib_v4_2_csv"
+    }
+  },
+  "inputs_sha256": {
+    "train_val_calib_v4_2_csv": "b5f209abafe3a68403d5684fa777f2dc8fa90a365eb4c5aad1544dd2b6deaff6",
+    "oos_stress_inat_spots_csv": "3dc8873b226fa20f4f2d062ab59afc1517c15f15d3318077ca566319188df5c8",
+    "eval_fresh_v4_2_supp_csv": "2e0bf4a99d3a0c22341d5a9108a70391dc23ff7a7f41dda5776b5077afab75b5",
+    "holdout_reference_lock_v4_1_json": "828d0b70783580ad247de21178c3bf4f684752bd43fa2d24431acda693f5f805",
+    "g2_leaf_v4_1_data_zip": "5aee9a1f7db636837b18a0f34d672a335d2696605ecc3c17e2b5f8afe5181d6b"
+  },
+  "base_data_archive": {
+    "filename": "g2-leaf-v4-1-data.zip",
+    "drive_relpath": "TomatoAI/g2-leaf-v4-1-20261201/g2-leaf-v4-1-data.zip",
+    "bytes": 7292633683,
+    "sha256": "5aee9a1f7db636837b18a0f34d672a335d2696605ecc3c17e2b5f8afe5181d6b",
+    "reuse_reason": "17,743/17,743 train-val-calib-v4-2.csv rows + 55/55 oos-stress-inat-spots.csv rows + 557/557 bg_pool files verified byte-identical inside existing Drive archive"
+  }
+}

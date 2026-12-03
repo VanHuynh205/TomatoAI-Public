@@ -2,7 +2,9 @@
 
 import importlib
 import importlib.util
+import json
 import math
+from fractions import Fraction
 from types import ModuleType
 from typing import Any
 
@@ -166,3 +168,185 @@ def test_invalid_negative_class_index_is_rejected(negative_index: Any) -> None:
         core().select_coverage_threshold([[1.0, 0.0]], 1.0, 0.5, negative_class_index=negative_index)
     with pytest.raises(ValueError):
         core().acceptance_mask([[1.0, 0.0]], 1.0, 0.5, negative_class_index=negative_index)
+
+
+def test_weighted_temperature_matches_replicated_rows_and_shifts_ood() -> None:
+    logits = np.array([[4.0, 0.0], [2.0, 0.0], [2.0, 0.0]], dtype=float)
+    targets = np.array([0, 0, 1])
+    # Weighting row 1 and 2 by 5x equals replicating each 5 times
+    w_res = core().fit_temperature(logits, targets, sample_weights=[1.0, 5.0, 5.0])
+    rep_logits = np.vstack([logits[0:1], np.repeat(logits[1:], 5, axis=0)])
+    rep_targets = np.concatenate([targets[0:1], np.repeat(targets[1:], 5)])
+    u_res = core().fit_temperature(rep_logits, rep_targets)
+    assert w_res.temperature == pytest.approx(u_res.temperature, rel=1e-7)
+    assert w_res.nll_after == pytest.approx(u_res.nll_after, rel=1e-7)
+    assert w_res.sample_count == 3
+
+
+def test_weighted_temperature_and_nonlab_threshold_edge_cases() -> None:
+    logits = np.log([[0.98, 0.01, 0.01], [0.97, 0.02, 0.01], [0.80, 0.15, 0.05], [0.65, 0.30, 0.05]])
+    targets = [0, 0, 0, 0]
+    bad_weights: tuple[Any, ...] = (
+        [],
+        [1.0],
+        [1.0, -0.1, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [math.nan, 1.0, 1.0, 1.0],
+        [True, 1.0, 1.0, 1.0],
+    )
+    for bad_w in bad_weights:
+        with pytest.raises(ValueError):
+            core().fit_temperature(logits, targets, sample_weights=bad_w)
+    # include_mask selects only nonlab rows (indices 2, 3) -> threshold drops from 0.97 to 0.80 at cov=0.5
+    th_nonlab = core().select_weighted_coverage_threshold(
+        logits, 1.0, 0.5, negative_class_index=2, include_mask=[False, False, True, True]
+    )
+    assert th_nonlab == pytest.approx(0.80)
+    # Weighted quantile branch: sample_weights matches full len(logits) before include_mask slicing & preserves ties
+    tie_logits = np.log([[0.99, 0.005, 0.005], [0.80, 0.15, 0.05], [0.80, 0.15, 0.05], [0.60, 0.35, 0.05]])
+    th_w = core().select_weighted_coverage_threshold(
+        tie_logits,
+        1.0,
+        0.5,
+        negative_class_index=2,
+        sample_weights=[10.0, 2.0, 2.0, 2.0],
+        include_mask=[False, True, True, True],
+    )
+    assert th_w == pytest.approx(0.80)
+    # Unattainable weighted coverage after negative-class rejection raises ValueError("unattainable")
+    neg_logits = np.log([[0.90, 0.05, 0.05], [0.05, 0.05, 0.90]])
+    with pytest.raises(ValueError, match="unattainable"):
+        core().select_weighted_coverage_threshold(
+            neg_logits, 1.0, 0.6, negative_class_index=2, sample_weights=[1.0, 3.0]
+        )
+    with pytest.raises(ValueError, match="empty|include_mask"):
+        core().select_weighted_coverage_threshold(
+            logits, 1.0, 0.5, negative_class_index=2, include_mask=[False, False, False, False]
+        )
+
+
+def test_risk_coverage_summary_monotonic_and_reports_neg_reject() -> None:
+    logits = np.log([
+        [0.95, 0.03, 0.02],  # in-domain correct
+        [0.82, 0.15, 0.03],  # in-domain wrong (gt=1)
+        [0.72, 0.25, 0.03],  # in-domain correct
+        [0.05, 0.05, 0.90],  # negative rejected
+        [0.88, 0.07, 0.05],  # negative false-accept at <= 0.88
+    ])
+    targets = [0, 1, 0, 2, 2]
+    curve = core().risk_coverage_summary(
+        logits, targets, 1.0, thresholds=(0.70, 0.85, 0.90, 0.99), negative_class_index=2
+    )
+    assert [row["threshold"] for row in curve] == [0.70, 0.85, 0.90, 0.99]
+    covs = [row["coverage"] for row in curve]
+    assert covs[0] >= covs[1] >= covs[2] >= covs[3]
+    assert curve[0]["negative_rejection_rate"] == pytest.approx(0.5)
+    assert curve[2]["negative_rejection_rate"] == pytest.approx(1.0)
+    assert curve[2]["selective_accuracy"] == pytest.approx(1.0)
+    assert curve[3]["accepted_count"] == 0 and curve[3]["selective_accuracy"] is None and curve[3]["risk"] is None
+
+
+def test_negative_rejection_threshold_returns_zero_when_already_rejected() -> None:
+    logits = np.log([
+        [0.05, 0.05, 0.90],
+        [0.04, 0.06, 0.90],
+        [0.85, 0.10, 0.05],
+        [0.75, 0.20, 0.05],
+    ])
+    tau = core().select_negative_rejection_threshold(
+        logits, 1.0, 0.5, negative_class_index=2
+    )
+    assert tau == 0.0
+
+
+def test_negative_rejection_threshold_strictly_rejects_boundary_and_survives_json() -> None:
+    logits = np.log([
+        [0.05, 0.05, 0.90],  # already rejected by negative argmax
+        [0.70, 0.20, 0.10],  # cutoff row (need=1)
+        [0.85, 0.10, 0.05],  # remains accepted
+        [0.92, 0.05, 0.03],  # remains accepted
+    ])
+    tau = core().select_negative_rejection_threshold(
+        logits, 1.0, 0.5, negative_class_index=2
+    )
+    assert tau is not None
+    cutoff = float(core().scaled_probabilities(logits, 1.0)[1].max())
+    assert tau == float(np.nextafter(np.float64(cutoff), np.float64(1.0)))
+    assert float(json.loads(json.dumps(tau))) == tau
+    mask = core().acceptance_mask(logits, 1.0, tau, negative_class_index=2)
+    assert mask.tolist() == [False, False, True, True]
+
+
+def test_negative_rejection_threshold_rejects_tied_boundary_rows() -> None:
+    logits = np.log([
+        [0.80, 0.15, 0.05],
+        [0.80, 0.15, 0.05],
+        [0.80, 0.15, 0.05],
+        [0.95, 0.03, 0.02],
+    ])
+    tau = core().select_negative_rejection_threshold(
+        logits, 1.0, 0.5, negative_class_index=2
+    )
+    assert tau is not None
+    mask = core().acceptance_mask(logits, 1.0, tau, negative_class_index=2)
+    assert mask.tolist() == [False, False, False, True]
+    assert float((~mask).mean()) >= 0.5
+
+
+def test_negative_rejection_threshold_returns_none_at_saturated_one() -> None:
+    logits = [[100.0, 0.0, 0.0], [100.0, 0.0, 0.0]]
+    tau = core().select_negative_rejection_threshold(
+        logits, 1.0, 0.5, negative_class_index=2
+    )
+    assert tau is None
+
+
+@pytest.mark.parametrize("min_neg_rejection", [-0.1, 1.01, math.nan, math.inf, True])
+def test_negative_rejection_threshold_rejects_invalid_rate(min_neg_rejection: Any) -> None:
+    with pytest.raises(ValueError):
+        core().select_negative_rejection_threshold(
+            [[1.0, 0.0, 0.0]], 1.0, min_neg_rejection, negative_class_index=2
+        )
+
+
+def test_negative_rejection_threshold_zero_rate_validates_and_returns_zero() -> None:
+    tau = core().select_negative_rejection_threshold(
+        [[100.0, 0.0, 0.0]], 1.0, 0.0, negative_class_index=2
+    )
+    assert tau == 0.0
+    with pytest.raises(ValueError):
+        core().select_negative_rejection_threshold(
+            [[1.0, 0.0, 0.0]], -1.0, 0.0, negative_class_index=2
+        )
+
+
+def test_weighted_coverage_threshold_preserves_exact_fraction_weights() -> None:
+    # 5 sources (4x6 + 1x1): float 0.2/6 rounds down and misses exact 4/5 = 0.80 coverage.
+    high = np.log([0.90, 0.05, 0.05])
+    low = np.log([0.50, 0.30, 0.20])
+    ctrl = np.log([0.99, 0.005, 0.005])
+    logits = np.vstack([ctrl, np.tile(high, (24, 1)), low])
+    weights = [Fraction(0), *([Fraction(1, 30)] * 24), Fraction(1, 5)]
+    mask = [False, *([True] * 25)]
+    th = core().select_weighted_coverage_threshold(
+        logits,
+        1.0,
+        0.80,
+        negative_class_index=2,
+        sample_weights=weights,
+        include_mask=mask,
+    )
+    assert th == pytest.approx(0.90)
+
+
+def test_weighted_coverage_threshold_rejects_underflowing_negative_fraction_weight() -> None:
+    logits = np.log([[0.90, 0.05, 0.05], [0.70, 0.20, 0.10]])
+    with pytest.raises(ValueError, match="non-negative"):
+        core().select_weighted_coverage_threshold(
+            logits,
+            1.0,
+            0.5,
+            negative_class_index=2,
+            sample_weights=[Fraction(-1, 10**400), Fraction(1, 1)],
+        )
+

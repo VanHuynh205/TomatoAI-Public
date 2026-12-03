@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createApiClient, type HealthResponse } from './api/client';
 import { Diagnosis } from './features/Diagnosis';
+import { modelLabel } from './format';
 
 export function App() {
   const [session, setSession] = useState<{ api: ReturnType<typeof createApiClient>; health: HealthResponse } | null>(null);
@@ -45,7 +46,7 @@ export function App() {
       <main id="main" tabIndex={-1}>
         {error ? <p role="alert" className="error">{error}</p> : session ? <Diagnosis api={session.api} /> : <p role="status">Đang kết nối ứng dụng desktop…</p>}
       </main>
-      <footer>{session ? <><span>Mô hình: {session.health.model_version}</span><span>Tri thức: {session.health.knowledge_version}</span></> : <span>Ứng dụng desktop · Tiếng Việt</span>}</footer>
+      <footer>{session ? <><span title={session.health.model_version}>Mô hình: {modelLabel(session.health.model_version)}</span><span>Tri thức: {session.health.knowledge_version}</span></> : <span>Ứng dụng desktop · Tiếng Việt</span>}</footer>
     </div>
   );
 }

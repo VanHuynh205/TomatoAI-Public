@@ -316,3 +316,118 @@ def test_convnext_mixstyle_train_only_parameter_free_and_rejected_elsewhere() ->
         y_plain_1 = plain.extract_features(x[:1])
         y_mixed_1 = mixed.extract_features(x[:1])
         torch.testing.assert_close(y_mixed_1, y_plain_1, atol=1e-6, rtol=1e-6)
+
+
+def test_mixstyle_cooldown_disable_and_single_domain_fallback() -> None:
+    model = build_cnn_gru_model(
+        "convnext_tiny",
+        9,
+        stochastic_depth_prob=0.0,
+        mixstyle=True,
+        mixstyle_p=1.0,
+        mixstyle_alpha=0.15,
+        mixstyle_cross_domain=True,
+    )
+    assert model.mixstyle is not None and model.mixstyle.enabled is True
+    model.train()
+    x = torch.randn(4, 3, 64, 64)
+    # Single-domain batch and batch_size=1 must not crash or emit NaN
+    out_single_dom = model(x, domain_ids=torch.zeros(4, dtype=torch.long))
+    assert torch.isfinite(out_single_dom).all()
+    assert torch.isfinite(
+        model(x[:1], domain_ids=torch.zeros(1, dtype=torch.long))
+    ).all()
+    # Cross-domain batch mixes different domains without changing state_dict keys
+    out_cross = model(x, domain_ids=torch.tensor([0, 0, 1, 1]))
+    assert torch.isfinite(out_cross).all()
+    # Cross-domain pairing mixes across domain boundary even when within-domain samples match
+    x_dom0 = torch.randn(1, 3, 64, 64)
+    x_dom1 = torch.randn(1, 3, 64, 64) * 3.0 + 2.0
+    x_paired = torch.cat([x_dom0, x_dom0, x_dom1, x_dom1], dim=0)
+    with torch.no_grad():
+        f_cross = model.extract_features(
+            x_paired, domain_ids=torch.tensor([0, 0, 1, 1])
+        )
+        model.mixstyle.enabled = False
+        f_disabled = model.extract_features(
+            x_paired, domain_ids=torch.tensor([0, 0, 1, 1])
+        )
+    assert (f_cross - f_disabled).abs().max().item() > 1e-4
+    # Disabling MixStyle for cooldown makes forward deterministic in train mode
+    f1 = model.extract_features(x, domain_ids=torch.tensor([0, 0, 1, 1]))
+    f2 = model.extract_features(x, domain_ids=torch.tensor([0, 0, 1, 1]))
+    assert torch.equal(f1, f2)
+    # Parameter-free invariant: state_dict keys identical to mixstyle=False
+    ref = build_cnn_gru_model("convnext_tiny", 9, mixstyle=False)
+    assert model.state_dict().keys() == ref.state_dict().keys()
+
+
+def test_init_checkpoint_warm_start_and_mutual_exclusion(tmp_path: Path) -> None:
+    from safetensors.torch import save_file
+
+    src = build_cnn_gru_model("convnext_tiny", 9, hidden_dim=16, proj_dim=32)
+    ckpt_pt = tmp_path / "best-epoch-25-ema.pt"
+    torch.save({"model": src.state_dict(), "epoch": 25, "variant": "ema"}, ckpt_pt)
+    ckpt_st = tmp_path / "model.safetensors"
+    save_file({k: v.cpu().contiguous() for k, v in src.state_dict().items()}, ckpt_st)
+
+    for ckpt in (ckpt_pt, ckpt_st):
+        loaded = build_cnn_gru_model(
+            "convnext_tiny", 9, hidden_dim=16, proj_dim=32, init_checkpoint=ckpt
+        )
+        for k, v in src.state_dict().items():
+            assert torch.equal(loaded.state_dict()[k], v)
+
+    # Reject mutual exclusion with convnext_checkpoint / pretrained_weights
+    with pytest.raises(ValueError, match="init_checkpoint"):
+        build_cnn_gru_model(
+            "convnext_tiny",
+            9,
+            hidden_dim=16,
+            proj_dim=32,
+            init_checkpoint=ckpt_pt,
+            pretrained_weights="DEFAULT",
+        )
+    with pytest.raises(ValueError, match="init_checkpoint"):
+        build_cnn_gru_model(
+            "convnext_tiny",
+            9,
+            hidden_dim=16,
+            proj_dim=32,
+            init_checkpoint=ckpt_pt,
+            convnext_checkpoint=ckpt_pt,
+        )
+    # Reject mismatched class_count, missing key, or non-finite tensor
+    with pytest.raises(ValueError, match="mismatch|shape"):
+        build_cnn_gru_model(
+            "convnext_tiny", 8, hidden_dim=16, proj_dim=32, init_checkpoint=ckpt_pt
+        )
+    missing_key_state = {
+        k: v for k, v in src.state_dict().items() if k != "classifier.1.bias"
+    }
+    missing_pt = tmp_path / "missing.pt"
+    torch.save({"model": missing_key_state}, missing_pt)
+    with pytest.raises(ValueError, match="mismatch|key"):
+        build_cnn_gru_model(
+            "convnext_tiny", 9, hidden_dim=16, proj_dim=32, init_checkpoint=missing_pt
+        )
+    bad = {k: v.clone() for k, v in src.state_dict().items()}
+    bad["classifier.1.bias"][0] = float("nan")
+    bad_pt = tmp_path / "bad.pt"
+    torch.save({"model": bad}, bad_pt)
+    with pytest.raises(ValueError, match="finite"):
+        build_cnn_gru_model(
+            "convnext_tiny", 9, hidden_dim=16, proj_dim=32, init_checkpoint=bad_pt
+        )
+
+
+def test_convnext_tiny_384_grid_and_weight_budget() -> None:
+    model = build_cnn_gru_model("convnext_tiny", 9).eval()
+    x = torch.randn(2, 3, 384, 384)
+    with torch.inference_mode():
+        feat = model.extract_features(x)
+        logits = model(x)
+    assert feat.shape == (2, 768, 12, 12)
+    assert logits.shape == (2, 9)
+    total_bytes = sum(t.numel() * t.element_size() for t in model.state_dict().values())
+    assert total_bytes <= 256_000_000

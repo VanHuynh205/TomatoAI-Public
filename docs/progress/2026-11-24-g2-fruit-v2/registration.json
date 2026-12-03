@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "run_id": "g2-fruit-v2",
+  "seed": "g2-fruit-v2",
+  "classes": [
+    "fruit_blossom_end_rot",
+    "fruit_early_blight",
+    "fruit_healthy",
+    "fruit_late_blight",
+    "fruit_mold",
+    "fruit_sunburn",
+    "fruit_target_spot",
+    "not_tomato_fruit"
+  ],
+  "deferred": {
+    "fruit_anthracnose": "Only 27 original TFDD files (< 30 rule; 9 SIFT clusters / 8 physical scenes; anthracnose18-21 shares the same physical tomato with Cracking/Fruit_Cracking1-13). Deferred to Wave 2.",
+    "fruit_cracking": "35 original TFDD files collapse to only 3 physical tomato scenes (1 shared with Anthracnose); cannot form a leak-free 4-way split (train/val_select/val_calib/test). Deferred to Wave 2.",
+    "fruit_fruitworm": "61 original TFDD files plus aug-only 1068_jpg collapse to only 9 physical tomato scenes (1092.jpg shares exact SHA-256 with Early Blight/IMG_3958.jpg); locking 3 test scenes leaves too few scenes for leak-free train/val_select/val_calib. Deferred to Wave 2.",
+    "fruit_gray_mold": "Merged into fruit_mold: 46/49 TFDD Mold raw filenames are Gray_Mold*.jpg (48/49 scenes are gray mold, field) and Yongbo GrayMold_Fruit collapses to 20 SIFT / 19 physical clusters (controlled greenhouse). Merging avoids biological synonymy, a 100% controlled-vs-field domain shortcut, and exclusion from val_select source_macro_f1_nonlab."
+  },
+  "target_coverage": 0.85,
+  "sampler": "cnn_bigru_weights_strict",
+  "counts": {
+    "train": 3860,
+    "val_calib": 706,
+    "val_select": 795
+  },
+  "inputs_sha256": {
+    "manifest_csv": "7941c7a9983b6e09a3394dfa7b306ee053368396c6d8d3d03df0ce13c8deadfb",
+    "g2_fruit_data_zip": "a7fc8276c80fd908e97bb2481e6e07fec1e329aafa7fbf897632205efcac645a",
+    "g2_fruit_test_zip": "2fc0ebb5ad92f958a0712bdf55d5b2d535c30b42f010a852313ffd2db06e35b5"
+  },
+  "experiments": {
+    "F0": {
+      "name": "convnext_tiny_gap_baseline",
+      "architecture": "convnext_tiny",
+      "use_gru_head": false,
+      "pretrained_source": "convnext_tiny_22k_1k_384",
+      "pretrained_url": "https://dl.fbaipublicfiles.com/convnext/convnext_tiny_22k_1k_384.pth",
+      "license": "MIT",
+      "proj_dim": 512,
+      "hidden_dim": 256,
+      "backbone_lrs": {
+        "stage4": 5e-05,
+        "stage3": 2e-05,
+        "stage2": 8e-06
+      },
+      "freeze_bn_eval": false,
+      "mixstyle": true,
+      "mixstyle_p": 0.35,
+      "mixstyle_alpha": 0.1,
+      "stochastic_depth": 0.15,
+      "input_size": 288,
+      "epochs": 22,
+      "samples_per_epoch": 4992,
+      "batch_size": 32,
+      "steps_per_epoch": 156,
+      "total_steps": 3432,
+      "cooldown_epochs": 3,
+      "head_peak_lr": 0.0008,
+      "head_main_lr": 0.0003,
+      "label_smoothing": 0.02,
+      "ema_max_decay": 0.992,
+      "ema_start_epoch": 4
+    },
+    "F2": {
+      "name": "convnext_tiny_axial_bigru",
+      "architecture": "convnext_tiny",
+      "use_gru_head": true,
+      "pretrained_source": "convnext_tiny_22k_1k_384",
+      "pretrained_url": "https://dl.fbaipublicfiles.com/convnext/convnext_tiny_22k_1k_384.pth",
+      "license": "MIT",
+      "proj_dim": 512,
+      "hidden_dim": 256,
+      "backbone_lrs": {
+        "stage4": 5e-05,
+        "stage3": 2e-05,
+        "stage2": 8e-06
+      },
+      "freeze_bn_eval": false,
+      "mixstyle": true,
+      "mixstyle_p": 0.35,
+      "mixstyle_alpha": 0.1,
+      "stochastic_depth": 0.15,
+      "input_size": 288,
+      "epochs": 22,
+      "samples_per_epoch": 4992,
+      "batch_size": 32,
+      "steps_per_epoch": 156,
+      "total_steps": 3432,
+      "cooldown_epochs": 3,
+      "head_peak_lr": 0.0008,
+      "head_main_lr": 0.0003,
+      "label_smoothing": 0.02,
+      "ema_max_decay": 0.992,
+      "ema_start_epoch": 4
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "assessed_at_utc": "2026-11-18T08:47:46.331820+00:00",
+  "total_files": 37,
+  "labels": {
+    "KEEP_EVIDENCE": 18,
+    "KEEP_REUSE": 11,
+    "DISPOSABLE": 8
+  },
+  "changed_or_new_files": 16,
+  "changed_or_new_labels": {
+    "KEEP_EVIDENCE": 6,
+    "KEEP_REUSE": 2,
+    "DISPOSABLE": 8
+  },
+  "changed_or_new_bytes": 772230276,
+  "missing_since_snapshot": [],
+  "review_required": [],
+  "reparse_points_preserved_and_skipped": [
+    ".scratch/retrain-20261107/full-unsandboxed-temp/test_junction_escape_is_exclud0/source/linked",
+    ".scratch/yolo-image/pytest-full-v2/test_junction_escape_is_exclud0/source/linked",
+    ".scratch/yolo-task2/pytest-full/test_junction_escape_is_exclud0/source/linked",
+    ".scratch/yolo-task2/pytest-full-final/test_junction_escape_is_exclud0/source/linked",
+    ".scratch/yolo-task3/pytest-full-v2/test_junction_escape_is_exclud0/source/linked"
+  ],
+  "inventory_sha256": "e567c8cef06d6b1a9eefdecd006fe2e3439fac82f589206a88eef04b68e5b9e1"
+}

@@ -21,7 +21,7 @@ def test_fixture_bundle_mode_uses_yolo_runtime(
     app = browser_server.create_browser_app(
         "fixture-bundle", "test-session", "http://127.0.0.1:8765"
     )
-    assert app.state.runtime.ready
+    assert not app.state.runtime.stopping.is_set()
     assert app.state.runtime.predictor.model_version == "yolo-fixture-v1"
 
 

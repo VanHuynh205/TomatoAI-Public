@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "checked_local": "2026-11-28T15:48:11+07:00",
+  "status": "blocked_before_split_lock",
+  "screen_receipt": "docs/verification/2026-11-28-g2-screen-output-receipt.json",
+  "screen_receipt_sha256": "e973f1efe8d93479e66597bdf9a5918fd8f0e3c984ec084e4eb2e7eb07b887b2",
+  "gates": {
+    "raw_immutability": "pass_for_screened_inputs",
+    "hash_screen": "pass_as_candidate_screen_only",
+    "geometry_screen": "pass_as_bounded_candidate_screen_only",
+    "rights_approval": "blocked",
+    "label_approval": "blocked",
+    "capture_group_approval": "blocked",
+    "split_lock": "blocked",
+    "hash_enforced_g2_training_bundle": "not_built",
+    "full_model_initialization": "not_pinned",
+    "comparator_and_promotion_criteria": "not_approved",
+    "cnn_gru_browser_e2e": "not_run_missing_test_environment",
+    "colab_upload": "blocked",
+    "paid_compute": "not_authorized"
+  },
+  "observations": {
+    "historical_rows": 12839,
+    "candidate_rows": 7900,
+    "hash_pairs": 6381,
+    "hash_label_disagreements": 129,
+    "hash_label_conflict_rows": 1077,
+    "geometry_matched_pairs": 3820,
+    "candidate_touching_geometry_pairs": 976,
+    "candidate_cross_split_geometry_pairs": 572,
+    "candidate_geometry_label_disagreements": 113,
+    "historical_dev_cross_split_geometry_pairs": 172,
+    "historical_dev_cross_split_rows": 202,
+    "historical_dev_cross_split_components": 35,
+    "rows_in_those_components_all_corpora": 1663,
+    "label_conflict_rows_in_those_components_all_corpora": 7,
+    "historical_dev_to_legacy_geometry_pairs": 14,
+    "candidate_quarantined_rows": 3324,
+    "geometry_unselected_pairs": 2561,
+    "rows_without_hash_edge": 12129
+  },
+  "quarantine": {
+    "rar": "exclude_historically_exposed_rar",
+    "sheikh": "review_required; generic Leaf Curl Leaf is not approved as TYLCV",
+    "rachin": "review_required; previously exposed in development/evaluation",
+    "bapari": "quarantine_all_452_due_to_label_or_capture_review",
+    "hossain": "exclude_from_field_test; detached leaves and three sessions without independent plant IDs",
+    "chen": "review_required; web-photo rights, unmapped labels and reuploads unresolved",
+    "plantseg": "review_required; source-photo rights, host/label and reupload evidence unresolved",
+    "inat": "review_required; 27 observations, species/label and rights evidence incomplete",
+    "rutgers": "review_required; one image lacks case-level rights and capture metadata",
+    "slif": "do_not_lock; zero confirmed independent groups"
+  },
+  "split_lock_decision": {
+    "train": "not_locked",
+    "val_select": "not_locked",
+    "val_calib": "not_locked",
+    "final_holdout": "not_locked",
+    "reason": "172 g2_dev-only geometry candidates cross historical train/validation boundaries (train↔val_select 80, train↔val_calib 61, val_calib↔val_select 31). Their 202 endpoints belong to 35 components with 1,663 rows across all corpora; review the full components before any new split. Another 14 pairs connect g2_dev to legacy (186 pairs across these two disjoint scopes). Candidate rights, labels and capture independence remain unresolved."
+  },
+  "required_next_evidence": [
+    "source-level rights and attribution approval for every image selected for Colab",
+    "expert label review for unresolved class mappings and label conflicts",
+    "attested plant/capture group IDs sufficient to keep groups across split boundaries",
+    "new split manifest with hash-enforced membership and a separate unseen holdout",
+    "explicit comparator, operating point and promotion criteria",
+    "user authorization for Colab account, runtime/GPU, paid units and spending ceiling"
+  ],
+  "independent_reviews": {"provider": "easy-cliproxyapi", "model": "gpt-6.2-sol", "reasoning_effort": "high", "agents": ["rights-split-review", "bundle-preflight-review"], "parallel_agents": 2, "scope": "read-only, local"},
+  "local_pretrain_check": {
+    "historical_release_validation": "pass_metadata_and_file_digests_only",
+    "historical_bundle_receipt": ".scratch/cnn-bigru-20261118/colab-bundle/bundle-hashes.json",
+    "code_differs_from_historical_bundle_pins": ["ai/cnn_gru_train.py", "ai/cnn_gru_inference.py"],
+    "historical_bundle_reuse": "not_approved_for_new_matched_run",
+    "cnn_gru_tests": {"passed": 49, "failed": 0, "exit_code": 0},
+    "cnn_gru_browser_e2e_missing_env": ["TOMATO_E2E_SESSION_TOKEN", "TOMATO_E2E_MODEL_DIR", "TOMATO_E2E_LEAF_IMAGE", "TOMATO_E2E_NON_LEAF_IMAGE", "TOMATO_E2E_LEAF_CLASS_ID"]
+  },
+  "limitations": [
+    "No hash or geometry miss proves independence.",
+    "Confirmed geometry identifies quarantine candidates; it does not establish original-source identity or copyright status.",
+    "No split was locked, no data was uploaded, and no model training or deployment ran."
+  ]
+}

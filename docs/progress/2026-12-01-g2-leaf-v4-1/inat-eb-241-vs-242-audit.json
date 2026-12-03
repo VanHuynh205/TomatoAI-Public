@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-02T08:26:00+00:00",
+  "source": "inat_alternaria_eb",
+  "wave2_scout_total_observations": 77,
+  "wave2_scout_total_photos": 242,
+  "wave2_scout_breakdown": {
+    "Alternaria tomatophila": {"observations": 15, "photos": 37},
+    "Alternaria solani": {"observations": 62, "photos": 205}
+  },
+  "excluded_v4_overlap": {
+    "count_observations": 1,
+    "count_photos": 1,
+    "obs_id": "401344795",
+    "photo_id": "736621616",
+    "taxon": "Alternaria solani",
+    "existing_v4_source": "inat_pathogens_open",
+    "existing_v4_path": ".scratch/g2-leaf-v3-20261129/sources/inat_pathogens_open/early_blight/inat_401344795_736621616.jpg",
+    "existing_v4_group": "inat:obs_401344795",
+    "reason": "Already present in train-val-calib-v4.csv; excluded upstream by fetch_wave2_13_sources.py excluded_obs."
+  },
+  "phase1_qa_ledger_total_observations": 76,
+  "phase1_qa_ledger_total_photos": 241,
+  "phase1_qa_ledger_breakdown": {
+    "Alternaria tomatophila": {"observations": 15, "photos": 37},
+    "Alternaria solani": {"observations": 61, "photos": 204}
+  },
+  "phase1_qa_verdicts": {
+    "KEEP": 85,
+    "QUARANTINE": 156
+  },
+  "delta_reconciled": true,
+  "equation": "241 (QA ledger) + 1 (pre-excluded v4 duplicate obs_id=401344795) = 242 (Wave 2 scout)"
+}

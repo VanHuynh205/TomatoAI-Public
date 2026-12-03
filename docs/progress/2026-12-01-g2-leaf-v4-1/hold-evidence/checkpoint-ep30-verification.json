@@ -1,0 +1,229 @@
+{
+  "verified_at_utc": "2026-12-02T14:47:00.826133+00:00",
+  "checkpoint_path": "c:\\Users\\admin\\code\\DoAnCN_CaChua\\.scratch\\g2-leaf-v4-1-20261201\\hold-diag\\last.pt",
+  "drive_file_id": "147kyA_5ZvUIEDNoIXOLmeFLRjH2nMlFi",
+  "size_bytes": 492050495,
+  "sha256": "704c2242e0002eac0455a4a6e987feeb7c6914bb081545d0ec05e66f9ee45d63",
+  "pilot_ep3_sha256": "e848078d72ed46d92399d9ea876dbce8b757ba0f17406c8f844dee253efe8893",
+  "epoch": 30,
+  "classes": [
+    "bacterial_spot",
+    "early_blight",
+    "late_blight",
+    "leaf_mold",
+    "septoria_leaf_spot",
+    "spider_mites",
+    "yellow_leaf_curl",
+    "healthy",
+    "not_tomato_leaf"
+  ],
+  "expected_classes": [
+    "bacterial_spot",
+    "early_blight",
+    "late_blight",
+    "leaf_mold",
+    "septoria_leaf_spot",
+    "spider_mites",
+    "yellow_leaf_curl",
+    "healthy",
+    "not_tomato_leaf"
+  ],
+  "manifest_path": "c:\\Users\\admin\\code\\DoAnCN_CaChua\\.scratch\\g2-leaf-v4-1-20261201\\manifests\\train-val-calib-v4-1.csv",
+  "manifest_sha256": "7980f789bee50857b8de7151fc8ba4272873f8ca03edc759f2480a271bdbbd38",
+  "manifest_disk_sha256": "7980f789bee50857b8de7151fc8ba4272873f8ca03edc759f2480a271bdbbd38",
+  "ema_tensor_count": 215,
+  "ema_param_count": 30857835,
+  "ema_updates": 4859,
+  "global_step": 5398,
+  "best_epoch": 0,
+  "selected_variant": "raw",
+  "top_level_keys": [
+    "artifacts",
+    "best_epoch",
+    "best_key",
+    "ema_model",
+    "ema_updates",
+    "epoch",
+    "global_step",
+    "history",
+    "model",
+    "optimizer",
+    "run",
+    "scaler",
+    "selected_variant"
+  ],
+  "run_config": {
+    "schema_version": 1,
+    "manifest_sha256": "7980f789bee50857b8de7151fc8ba4272873f8ca03edc759f2480a271bdbbd38",
+    "classes": [
+      "bacterial_spot",
+      "early_blight",
+      "late_blight",
+      "leaf_mold",
+      "septoria_leaf_spot",
+      "spider_mites",
+      "yellow_leaf_curl",
+      "healthy",
+      "not_tomato_leaf"
+    ],
+    "architecture": "convnext_tiny",
+    "use_gru_head": true,
+    "hidden_dim": 256,
+    "proj_dim": 512,
+    "model_version": "g2-leaf-v4-1-20261201-fresh384",
+    "init_checkpoint_sha256": null,
+    "pretrained_sha256": "f22f8850dcded245f4ae3bc402bbde9c6f5e4e23e76dfaea3aadb75aa9d3705a",
+    "stochastic_depth_prob": 0.2,
+    "freeze_bn_eval": false,
+    "mixstyle": true,
+    "mixstyle_p": 0.35,
+    "mixstyle_alpha": 0.12,
+    "mixstyle_cross_domain": true,
+    "size": 384,
+    "epochs": 30,
+    "stage1_epochs": 2,
+    "cooldown_epochs": 6,
+    "cooldown_label_smoothing": 0.01,
+    "aug_profile": "v3_field",
+    "bg_pool_dir": "/content/g2-leaf-v4-1-run/data/bg_pool",
+    "cutmix_prob": 0.1,
+    "samples": 5760,
+    "batch_size": 32,
+    "grad_accum": 1,
+    "seed": 42,
+    "head_peak_lr": 0.0006,
+    "head_main_lr": 0.00025,
+    "backbone_lrs": {
+      "stage4": 4e-05,
+      "stage3": 1.6e-05,
+      "stage2": 6e-06
+    },
+    "weight_decay": 0.05,
+    "label_smoothing": 0.04,
+    "ema_start_epoch": 4,
+    "ema_max_decay": 0.994,
+    "target_coverage": 0.8,
+    "sampler_caps": {
+      "field": 1.6,
+      "greenhouse": 0.45,
+      "other": 1.5,
+      "controlled": 1.15,
+      "negative": 1.05
+    },
+    "max_class_ratio": 1.05,
+    "max_source_share": 0.45,
+    "max_domain_shares": {
+      "greenhouse": 0.35
+    },
+    "hard_pairs": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "hard_pair_weight": 0.0,
+    "s_select_version": "v3",
+    "guardrail_thresholds": {
+      "min_healthy_nonlab_recall": 0.82,
+      "min_negative_recall": 0.92,
+      "min_bs_nonlab_f1": 0.55
+    },
+    "min_bs_support": 25,
+    "calib_domain_weights": {
+      "nonlab": 0.85,
+      "controlled": 0.15
+    },
+    "threshold_scope": "nonlab_in_domain",
+    "artifact_kind": "trained",
+    "bg_composite_prob": 0.18,
+    "sampler_domain_shares": {
+      "field": 0.58,
+      "greenhouse": 0.12,
+      "controlled": 0.22,
+      "other": 0.08
+    },
+    "select_cooldown_only": true,
+    "min_neg_rejection": 0.96,
+    "per_class_caps": {
+      "bacterial_spot": {
+        "greenhouse": 1.0
+      },
+      "yellow_leaf_curl": {
+        "greenhouse": 1.0
+      }
+    },
+    "per_class_max_domain_shares": {
+      "bacterial_spot": {
+        "greenhouse": 0.36,
+        "controlled": 0.3
+      },
+      "yellow_leaf_curl": {
+        "greenhouse": 0.2
+      }
+    },
+    "per_class_max_source_share": {
+      "bacterial_spot": 0.35,
+      "septoria_leaf_spot": 0.35
+    },
+    "source_cap_transfer_order": [
+      "other",
+      "greenhouse",
+      "field",
+      "controlled"
+    ],
+    "hard_pair_reduction": "batch_mean",
+    "hard_pair_weights": [
+      0.12,
+      0.12,
+      0.1,
+      0.1,
+      0.08,
+      0.08,
+      0.1,
+      0.08
+    ],
+    "bg_composite_prob_by_class": {
+      "bacterial_spot": 0.35,
+      "yellow_leaf_curl": 0.3
+    },
+    "class_desat_prob": {
+      "yellow_leaf_curl": 0.25
+    }
+  },
+  "checks": {
+    "distinct_from_pilot_ep3_sha256": true,
+    "epoch_is_30": true,
+    "classes_match_dinov3_field": true,
+    "manifest_sha256_matches_disk": true,
+    "ema_model_present_and_non_empty": true
+  },
+  "all_checks_passed": true
+}

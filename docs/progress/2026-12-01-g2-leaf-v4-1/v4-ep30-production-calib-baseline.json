@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-02T08:43:01.665175+00:00",
+  "model_source": {
+    "checkpoint": ".scratch/g2-leaf-v4-20261130/preserved_v4_ep30_ema/last.pt",
+    "epoch": 30,
+    "variant": "ema",
+    "architecture": "convnext_tiny",
+    "eval_size": 384,
+    "exploratory_hold_preserved": true
+  },
+  "manifest": {
+    "path": ".scratch/g2-leaf-v4-20261130/manifests/train-val-calib-v4.csv",
+    "val_calib_rows": 1501,
+    "in_domain_rows": 1174,
+    "negative_rows": 327
+  },
+  "calibration_config": {
+    "calib_domain_weights": {
+      "nonlab": 0.85,
+      "controlled": 0.15
+    },
+    "threshold_scope": "nonlab_in_domain",
+    "target_coverage": 0.8,
+    "min_neg_rejection": 0.96
+  },
+  "preserved_diag_reproduction_check": {
+    "preserved_T": 1.4411354224591222,
+    "reproduced_diag_T": 1.4411354224591222,
+    "abs_diff_T": 0.0,
+    "preserved_tau_neg": 0.4315638587186537,
+    "reproduced_diag_tau_neg": 0.4315638587186537,
+    "preserved_tau_cov": 0.7506388588916617,
+    "reproduced_diag_tau_cov": 0.7506388588916617
+  },
+  "comparison": {
+    "eval_v4_diag_ep30": {
+      "method": "eval_v4_diag_ep30.py (all-samples T, sample_weights=None, unweighted scope)",
+      "temperature": 1.4411354224591222,
+      "nll_before": 0.6004165916706178,
+      "nll_after": 0.5249291724650924,
+      "tau_neg": 0.4315638587186537,
+      "tau_cov": 0.7506388588916617,
+      "feasible_interval": [
+        0.4315638587186537,
+        0.7506388588916617
+      ],
+      "chosen_threshold": 0.7506388588916617,
+      "calibration_status": "OK",
+      "per_bucket_rejection": {
+        "F": {
+          "count": 33,
+          "rejected_at_threshold": 33,
+          "neg_rej_rate": 1.0,
+          "raw_negative_tp": 33,
+          "raw_negative_recall": 1.0
+        },
+        "M": {
+          "count": 36,
+          "rejected_at_threshold": 36,
+          "neg_rej_rate": 1.0,
+          "raw_negative_tp": 32,
+          "raw_negative_recall": 0.888889
+        },
+        "S": {
+          "count": 24,
+          "rejected_at_threshold": 24,
+          "neg_rej_rate": 1.0,
+          "raw_negative_tp": 24,
+          "raw_negative_recall": 1.0
+        },
+        "X": {
+          "count": 43,
+          "rejected_at_threshold": 43,
+          "neg_rej_rate": 1.0,
+          "raw_negative_tp": 40,
+          "raw_negative_recall": 0.930233
+        },
+        "baseline": {
+          "count": 191,
+          "rejected_at_threshold": 188,
+          "neg_rej_rate": 0.984293,
+          "raw_negative_tp": 179,
+          "raw_negative_recall": 0.937173
+        }
+      },
+      "raw_neg": {
+        "count": 327,
+        "raw_negative_tp": 308,
+        "raw_negative_recall": 0.941896,
+        "rejected_at_threshold": 324,
+        "neg_rej_rate": 0.990826
+      },
+      "weighted_nonlab_positive_coverage": 0.6792526583712254,
+      "unweighted_nonlab_positive_coverage": 0.8010973936899863,
+      "per_source_positive_coverage": {
+        "bapari_2025_v1": {
+          "count": 217,
+          "accepted": 145,
+          "coverage": 0.668203,
+          "is_nonlab_present": true
+        },
+        "fieldplant_v11": {
+          "count": 37,
+          "accepted": 27,
+          "coverage": 0.72973,
+          "is_nonlab_present": true
+        },
+        "ghana_ccmt": {
+          "count": 223,
+          "accepted": 212,
+          "coverage": 0.950673,
+          "is_nonlab_present": true
+        },
+        "imtiaz": {
+          "count": 38,
+          "accepted": 33,
+          "coverage": 0.868421,
+          "is_nonlab_present": true
+        },
+        "plantcity": {
+          "count": 140,
+          "accepted": 119,
+          "coverage": 0.85,
+          "is_nonlab_present": true
+        },
+        "plantdoc": {
+          "count": 42,
+          "accepted": 27,
+          "coverage": 0.642857,
+          "is_nonlab_present": true
+        },
+        "plantseg_v7": {
+          "count": 29,
+          "accepted": 21,
+          "coverage": 0.724138,
+          "is_nonlab_present": true
+        },
+        "plantvillage": {
+          "count": 445,
+          "accepted": 411,
+          "coverage": 0.923596,
+          "is_nonlab_present": false
+        },
+        "sls_inat_ccbync": {
+          "count": 3,
+          "accepted": 0,
+          "coverage": 0.0,
+          "is_nonlab_present": true
+        }
+      }
+    },
+    "trainer_production_path": {
+      "method": "ai.cnn_gru_train.calibrate_and_export (in-domain T + calib_domain_weights + Fraction per-source coverage)",
+      "temperature": 1.4686774667018687,
+      "nll_before": 0.7643557179971692,
+      "nll_after": 0.6734579282701925,
+      "at_bound": false,
+      "tau_neg": 0.4263679069536932,
+      "tau_cov": 0.6156095578871373,
+      "feasible_interval": [
+        0.4263679069536932,
+        0.6156095578871373
+      ],
+      "chosen_threshold": 0.6156095578871373,
+      "calibration_status": "OK",
+      "hold": false,
+      "hold_detail": null,
+      "trainer_in_domain_coverage": 0.9122657580919932,
+      "trainer_weighted_nonlab_coverage": 0.8000311444239797,
+      "trainer_negative_rejection_rate": 0.9724770642201834,
+      "trainer_per_source_coverage": {
+        "bapari_2025_v1": 0.783410138248848,
+        "fieldplant_v11": 0.8378378378378378,
+        "ghana_ccmt": 0.9730941704035875,
+        "imtiaz": 0.9473684210526315,
+        "plantcity": 0.9357142857142857,
+        "plantdoc": 0.7619047619047619,
+        "plantseg_v7": 0.8275862068965517,
+        "plantvillage": 0.9640449438202248,
+        "sls_inat_ccbync": 0.3333333333333333
+      },
+      "per_bucket_rejection": {
+        "F": {
+          "count": 33,
+          "rejected_at_threshold": 33,
+          "neg_rej_rate": 1.0,
+          "raw_negative_tp": 33,
+          "raw_negative_recall": 1.0
+        },
+        "M": {
+          "count": 36,
+          "rejected_at_threshold": 35,
+          "neg_rej_rate": 0.972222,
+          "raw_negative_tp": 32,
+          "raw_negative_recall": 0.888889
+        },
+        "S": {
+          "count": 24,
+          "rejected_at_threshold": 24,
+          "neg_rej_rate": 1.0,
+          "raw_negative_tp": 24,
+          "raw_negative_recall": 1.0
+        },
+        "X": {
+          "count": 43,
+          "rejected_at_threshold": 42,
+          "neg_rej_rate": 0.976744,
+          "raw_negative_tp": 40,
+          "raw_negative_recall": 0.930233
+        },
+        "baseline": {
+          "count": 191,
+          "rejected_at_threshold": 184,
+          "neg_rej_rate": 0.963351,
+          "raw_negative_tp": 179,
+          "raw_negative_recall": 0.937173
+        }
+      },
+      "raw_neg": {
+        "count": 327,
+        "raw_negative_tp": 308,
+        "raw_negative_recall": 0.941896,
+        "rejected_at_threshold": 318,
+        "neg_rej_rate": 0.972477
+      },
+      "weighted_nonlab_positive_coverage": 0.8000311444239797,
+      "unweighted_nonlab_positive_coverage": 0.8806584362139918,
+      "per_source_positive_coverage": {
+        "bapari_2025_v1": {
+          "count": 217,
+          "accepted": 170,
+          "coverage": 0.78341,
+          "is_nonlab_present": true
+        },
+        "fieldplant_v11": {
+          "count": 37,
+          "accepted": 31,
+          "coverage": 0.837838,
+          "is_nonlab_present": true
+        },
+        "ghana_ccmt": {
+          "count": 223,
+          "accepted": 217,
+          "coverage": 0.973094,
+          "is_nonlab_present": true
+        },
+        "imtiaz": {
+          "count": 38,
+          "accepted": 36,
+          "coverage": 0.947368,
+          "is_nonlab_present": true
+        },
+        "plantcity": {
+          "count": 140,
+          "accepted": 131,
+          "coverage": 0.935714,
+          "is_nonlab_present": true
+        },
+        "plantdoc": {
+          "count": 42,
+          "accepted": 32,
+          "coverage": 0.761905,
+          "is_nonlab_present": true
+        },
+        "plantseg_v7": {
+          "count": 29,
+          "accepted": 24,
+          "coverage": 0.827586,
+          "is_nonlab_present": true
+        },
+        "plantvillage": {
+          "count": 445,
+          "accepted": 429,
+          "coverage": 0.964045,
+          "is_nonlab_present": false
+        },
+        "sls_inat_ccbync": {
+          "count": 3,
+          "accepted": 1,
+          "coverage": 0.333333,
+          "is_nonlab_present": true
+        }
+      }
+    },
+    "deltas_prod_minus_diag": {
+      "temperature": 0.027542044242746533,
+      "tau_neg": -0.005195951764960516,
+      "tau_cov": -0.13502930100452437,
+      "status_changed": false
+    }
+  }
+}

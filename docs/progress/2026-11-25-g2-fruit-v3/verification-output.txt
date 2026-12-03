@@ -1,0 +1,36 @@
+sha256 g2-fruit-data.zip 2fb54f3995e6b37e44313687f8e117a248724e9c1ef2226610920354e71e8154
+sha256 g2-fruit-test.zip 461d76d251a0868429be56ec4cacf1ec74ffe25cb61a964b21c7f37ce1fa41e1
+final trainval/test groups {'fruit_blossom_end_rot': (700, 20), 'fruit_early_blight': (513, 2), 'fruit_healthy': (1652, 129), 'fruit_late_blight': (91, 11), 'fruit_mold': (175, 0), 'fruit_target_spot': (443, 0), 'not_tomato_fruit': (387, 68)}
+sha256 g2-fruit-data.zip a92a34ab4e3eaae47bca044c20a6e8bbb65921fc8396c9e9abd761e4823ba2f0
+sha256 g2-fruit-test.zip 1b055e38c6816e529ae496624dbefeedf9c9353af9b25529bcc531baf9496ac3
+provisional deferred trainval/test groups (checked against archived bundle) {'fruit_sunburn': (16, 7)}
+excluded {'roboflow_1501_v2': {'ber_secondary_or_unclear': 325, 'calyx_only': 101, 'eb_lesion_unclear': 123}, 'roboflow_ripeness_rotten': {'license_unclear': 82, 'mold_not_visible': 95, 'multi_fruit': 69, 'not_photo': 36}, 'roboflow_tfdd9': {'license_unclear': 26, 'mold_not_visible': 24, 'not_photo': 16}, 'tfdd_v3': {'possible_late_blight': 19}, 'tom2024': {'ber_secondary_or_unclear': 30, 'eb_lesion_unclear': 19, 'lb_unclear': 19, 'multi_fruit': 3, 'not_eb_morphology': 58, 'not_lb_morphology': 1}, 'yongbo_liu_v1': {'mold_not_visible': 24}}
+skipped {}
+median short side 1501 {'fruit_early_blight': 956, 'fruit_blossom_end_rot': 1014.0, 'fruit_healthy': 1100}
+
+| Lớp | Nguồn | `train` | `val_select` | `val_calib` | `test` |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `fruit_blossom_end_rot` | `roboflow_1501_v2` | 900/435 | 128/77 | 148/76 | 0/0 |
+| `fruit_blossom_end_rot` | `roboflow_tfdd9` | 226/46 | 36/8 | 59/8 | 0/0 |
+| `fruit_blossom_end_rot` | `tfdd_v3` | 13/1 | 6/1 | 33/1 | 0/0 |
+| `fruit_blossom_end_rot` | `tom2024` | 44/35 | 7/6 | 9/6 | 24/20 |
+| `fruit_early_blight` | `roboflow_1501_v2` | 966/378 | 174/66 | 137/66 | 0/0 |
+| `fruit_early_blight` | `tom2024` | 1/1 | 1/1 | 1/1 | 3/2 |
+| `fruit_healthy` | `leaf_fruit_swtt5wy2pr` | 139/120 | 64/59 | 60/59 | 0/0 |
+| `fruit_healthy` | `roboflow_1501_v2` | 1112/725 | 224/128 | 165/127 | 0/0 |
+| `fruit_healthy` | `roboflow_tfdd9` | 797/97 | 124/17 | 118/17 | 0/0 |
+| `fruit_healthy` | `tfdd_v3` | 29/13 | 14/2 | 11/2 | 0/0 |
+| `fruit_healthy` | `tom2024` | 269/222 | 48/39 | 54/39 | 156/129 |
+| `fruit_late_blight` | `roboflow_tfdd9` | 232/46 | 28/8 | 49/8 | 0/0 |
+| `fruit_late_blight` | `tfdd_v3` | 33/6 | 1/1 | 9/1 | 0/0 |
+| `fruit_late_blight` | `tom2024` | 21/19 | 3/3 | 4/3 | 11/11 |
+| `fruit_mold` | `roboflow_ripeness_rotten` | 235/85 | 51/15 | 45/15 | 0/0 |
+| `fruit_mold` | `roboflow_tfdd9` | 194/36 | 32/7 | 12/6 | 0/0 |
+| `fruit_mold` | `tfdd_v3` | 27/3 | 7/1 | 15/1 | 0/0 |
+| `fruit_mold` | `yongbo_liu_v1` | 22/8 | 4/2 | 2/1 | 0/0 |
+| `fruit_target_spot` | `leaf_fruit_swtt5wy2pr` | 354/328 | 66/58 | 66/57 | 0/0 |
+| `not_tomato_fruit` | `g2_leaf_neg` | 172/133 | 28/24 | 28/23 | 26/23 |
+| `not_tomato_fruit` | `g2_nonleaf_neg` | 79/51 | 9/9 | 11/9 | 27/20 |
+| `not_tomato_fruit` | `leaf_fruit_a4_neg` | 108/102 | 18/18 | 18/18 | 26/25 |
+
+OK: all v3 assertions passed

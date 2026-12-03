@@ -2,6 +2,7 @@
 
 import math
 import stat
+from collections.abc import Sequence
 from pathlib import Path
 
 import torch
@@ -113,14 +114,31 @@ def prediction_from_logits(
     *,
     temperature: float = 1.0,
     threshold: float = 0.5,
+    classes: Sequence[str] = CLASSES,
 ) -> Prediction:
+    if isinstance(classes, (str, bytes, bytearray, memoryview)) or not isinstance(
+        classes, Sequence
+    ):
+        raise TypeError("classes must be a sequence of class IDs")
+    class_ids = tuple(classes)
+    if (
+        len(class_ids) < 2
+        or any(
+            not isinstance(item, str) or not item or item != item.strip()
+            for item in class_ids
+        )
+        or len(set(class_ids)) != len(class_ids)
+    ):
+        raise ValueError("classes must contain at least two unique nonempty strings")
     if (
         not isinstance(logits, torch.Tensor)
-        or logits.shape != (1, len(CLASSES))
+        or logits.layout != torch.strided
+        or logits.is_meta
+        or logits.shape != (1, len(class_ids))
         or not logits.is_floating_point()
         or not bool(torch.isfinite(logits).all())
     ):
-        raise ValueError("invalid leaf classifier logits")
+        raise ValueError("invalid classifier logits")
     if (
         isinstance(temperature, bool)
         or not isinstance(temperature, (int, float))
@@ -140,16 +158,16 @@ def prediction_from_logits(
         logits.detach().cpu().double().numpy(), float(temperature)
     )[0].tolist()
     order = sorted(
-        range(len(CLASSES)),
+        range(len(class_ids)),
         key=lambda index: (-scores[index], -raw_logits[index], index),
     )
-    non_leaf = len(CLASSES) - 1
+    negative_index = len(class_ids) - 1
     top = [
-        ScoredClass(CLASSES[index], scores[index])
+        ScoredClass(class_ids[index], scores[index])
         for index in order
-        if index != non_leaf
+        if index != negative_index
     ][:3]
-    accepted = order[0] != non_leaf and top[0].score >= float(threshold)
+    accepted = order[0] != negative_index and top[0].score >= float(threshold)
     return Prediction(
         top_k=top,
         status="ok" if accepted else "uncertain",

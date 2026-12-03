@@ -1,6 +1,6 @@
 # Tomato Desktop: thông báo thành phần
 
-Bản Windows CPU mặc định dùng G2 ConvNeXt-Tiny + BiGRU (`cnn-bigru-20261118-g2-convnext_tiny_axial_bigru`) và nội dung chăm sóc `care-v1`. Giấy phép của từng thành phần giữ phạm vi riêng. Thông báo này không cấp lại quyền cho toàn bộ ứng dụng.
+Bản Windows CPU mặc định dùng G2-Leaf v4 ConvNeXt-Tiny + BiGRU (`g2-leaf-v4-20261130-g2_v4_b_fresh384-diag-ep30-ema`) và nội dung chăm sóc `care-v1`. Giấy phép của từng thành phần giữ phạm vi riêng. Thông báo này không cấp lại quyền cho toàn bộ ứng dụng.
 
 `python/` chứa nguyên văn LICENSE, COPYING, NOTICE, AUTHORS và METADATA từ các wheel đúng phiên bản trong `requirements-runtime-cpu.lock`. Spec lấy trực tiếp từ môi trường build, giữ đường dẫn tương đối để các thông báo cùng tên không ghi đè nhau. License của PyTorch gồm `third_party/`; license tổng hợp của NumPy gồm OpenBLAS/LAPACK/GCC runtime; license tổng hợp của Pillow gồm các thư viện codec và FreeType. PyInstaller và hooks có giấy phép cùng ngoại lệ riêng trong bản gốc. CPython có thông báo tại `cpython/LICENSE.txt`.
 

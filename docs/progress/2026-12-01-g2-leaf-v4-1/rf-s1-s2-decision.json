@@ -1,0 +1,136 @@
+{
+  "selected_mode": "S1",
+  "promotion_eligible": false,
+  "val_select_mode": "exploratory_31_clean",
+  "roboflow_split_policy": {
+    "tomatoyolo12_crops": "100% train_only (single cohort BS+SLS)",
+    "ict_designed": "100% train_only (split_block = ict_designed:train_cohort)"
+  },
+  "s2_chosen_day": null,
+  "s1_lock_reason": "No single whole capture day (without trimming and keeping cross-day same-plant groups together) satisfies strict 20 <= k <= 30 QA-kept BS crops, <50% per-source share, and zero ambiguous mappings.",
+  "evaluated_before_model_predictions": true,
+  "baseline_val_select_bs": {
+    "agmmu_v1_extension": 22,
+    "us_extension_bs_galleries": 5,
+    "plantdoc": 4
+  },
+  "provenance_summary": {
+    "total_rows": 488,
+    "verified_total": 488,
+    "unverified_total": 0,
+    "unverified_among_qa_kept": 0,
+    "by_source_status": {
+      "ict_designed:verified": 99,
+      "tomatoyolo12_crops:verified": 389
+    }
+  },
+  "qa_kept_summary": {
+    "tomatoyolo12_bs": 152,
+    "tomatoyolo12_sls": 8,
+    "ict_designed_greenhouse": 30,
+    "ict_designed_controlled": 63
+  },
+  "tomatoyolo12_capture_date_breakdown": {
+    "20250706": {
+      "total_crops": 60,
+      "total_bs": 44,
+      "total_sls": 16,
+      "qa_kept_bs": 1,
+      "qa_kept_sls": 0,
+      "unique_parents": 37,
+      "unique_bursts": 6
+    },
+    "20250713": {
+      "total_crops": 53,
+      "total_bs": 53,
+      "total_sls": 0,
+      "qa_kept_bs": 18,
+      "qa_kept_sls": 0,
+      "unique_parents": 22,
+      "unique_bursts": 2
+    },
+    "20250721": {
+      "total_crops": 276,
+      "total_bs": 262,
+      "total_sls": 14,
+      "qa_kept_bs": 133,
+      "qa_kept_sls": 8,
+      "unique_parents": 125,
+      "unique_bursts": 8
+    }
+  },
+  "cross_day_same_plant_links": [],
+  "s2_day_evaluations": [
+    {
+      "capture_date": "20250706",
+      "linked_dates": [
+        "20250706"
+      ],
+      "qa_kept_bs_k": 1,
+      "qa_kept_sls": 0,
+      "final_val_select_bs_total": 32,
+      "source_shares": {
+        "agmmu_v1_extension": 0.6875,
+        "us_extension_bs_galleries": 0.15625,
+        "plantdoc": 0.125,
+        "tomatoyolo12_crops": 0.03125
+      },
+      "max_source_share": 0.6875,
+      "meets_20_to_30": false,
+      "meets_max_share_lt_0_50": false,
+      "eligible": false
+    },
+    {
+      "capture_date": "20250713",
+      "linked_dates": [
+        "20250713"
+      ],
+      "qa_kept_bs_k": 18,
+      "qa_kept_sls": 0,
+      "final_val_select_bs_total": 49,
+      "source_shares": {
+        "agmmu_v1_extension": 0.44898,
+        "us_extension_bs_galleries": 0.102041,
+        "plantdoc": 0.081633,
+        "tomatoyolo12_crops": 0.367347
+      },
+      "max_source_share": 0.44898,
+      "meets_20_to_30": false,
+      "meets_max_share_lt_0_50": true,
+      "eligible": false
+    },
+    {
+      "capture_date": "20250721",
+      "linked_dates": [
+        "20250721"
+      ],
+      "qa_kept_bs_k": 133,
+      "qa_kept_sls": 8,
+      "final_val_select_bs_total": 164,
+      "source_shares": {
+        "agmmu_v1_extension": 0.134146,
+        "us_extension_bs_galleries": 0.030488,
+        "plantdoc": 0.02439,
+        "tomatoyolo12_crops": 0.810976
+      },
+      "max_source_share": 0.810976,
+      "meets_20_to_30": false,
+      "meets_max_share_lt_0_50": false,
+      "eligible": false
+    }
+  ],
+  "post_hash_screen_final": {
+    "reconciled_with": "docs/progress/2026-12-01-g2-leaf-v4-1/split-lock-v4-1-report.json",
+    "selected_mode": "S1",
+    "val_select_mode": "exploratory_29_clean",
+    "min_bs_support": 25,
+    "promotion_eligible": false,
+    "bs_nonlab_total": 29,
+    "bs_nonlab_by_source": {
+      "agmmu_v1_extension": 21,
+      "plantdoc": 4,
+      "us_extension_bs_galleries": 4
+    },
+    "note": "Pre-screen baseline had 31 non-lab BS; hash_screen_v6 dropped 2 baseline images (wisc_2.jpg SIFT leak into test.rar:12859 and 870435_2.jpg mirror-underside dup of 870435_1.jpg), locking final S1 mode to exploratory_29_clean (min_bs_support=25, promotion_eligible=false)."
+  }
+}

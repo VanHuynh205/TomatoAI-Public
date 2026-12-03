@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-02T18:29:20.500322+00:00",
+  "verdict": "QUOTA_SHORTAGE",
+  "immutable_pins": {
+    "all_ok": true,
+    "pins": {
+      "cnn_gru_inference": {
+        "path": "ai/cnn_gru_inference.py",
+        "expected_bytes": 12195,
+        "actual_bytes": 12195,
+        "expected_sha256": "812218934cfd8be78e4f0515d1bb298c360e7a0f65b214c3222ac23fb3ad8d8c",
+        "actual_sha256": "812218934cfd8be78e4f0515d1bb298c360e7a0f65b214c3222ac23fb3ad8d8c",
+        "ok": true
+      },
+      "test_rar": {
+        "path": "C:/Users/admin/Downloads/test.rar",
+        "expected_bytes": 69836010,
+        "actual_bytes": 69836010,
+        "expected_sha256": "fe86e9ef230ec3842d47d4fc6cb9e757fa50c5a2737365614310f2e40e2086e2",
+        "actual_sha256": "fe86e9ef230ec3842d47d4fc6cb9e757fa50c5a2737365614310f2e40e2086e2",
+        "ok": true
+      },
+      "g2_review_gate": {
+        "path": "docs/verification/2026-11-28-g2-review-gate.json",
+        "expected_bytes": 4811,
+        "actual_bytes": 4811,
+        "expected_sha256": "17f42609f8ef6c6fd192e981a5546d3493f2c278f3f345f5e60e1279b0430da7",
+        "actual_sha256": "17f42609f8ef6c6fd192e981a5546d3493f2c278f3f345f5e60e1279b0430da7",
+        "ok": true
+      },
+      "production_g2_v1_weights": {
+        "path": "ai/artifacts/cnn-bigru-20261118-g2-convnext_tiny_axial_bigru/model.safetensors",
+        "expected_bytes": 123453100,
+        "actual_bytes": 123453100,
+        "expected_sha256": "85e0450a49a95f77e640a9e1ff63d8d9dc4befb5fe8bcd8674caa16d316a1a9e",
+        "actual_sha256": "85e0450a49a95f77e640a9e1ff63d8d9dc4befb5fe8bcd8674caa16d316a1a9e",
+        "ok": true
+      }
+    }
+  },
+  "reference_coverage": {
+    "holdout_lock_items": 3793,
+    "holdout_dhashes_loaded": 3793,
+    "manifest_row_counts": {
+      "train-val-calib-v4.csv": 17665,
+      "train-val-calib-v4-1.csv": 18731
+    },
+    "manifest_unique_shas": 42521,
+    "contact_sheets_found": [
+      "acad_barak_valley_assam_2026",
+      "acad_inat_fulvia_fulva_lm",
+      "acad_khetleaf_gujarat_2026",
+      "ext_agmmu_look_p1",
+      "ext_agmmu_look_p2",
+      "ext_bugwood_bs_p1",
+      "ext_bugwood_bs_p2",
+      "ext_bugwood_bs_p3",
+      "ext_bugwood_bs_p4",
+      "ext_bugwood_early_blight_p1",
+      "ext_bugwood_early_blight_p2",
+      "ext_bugwood_healthy_p1",
+      "ext_bugwood_healthy_p2",
+      "ext_bugwood_late_blight_p1",
+      "ext_bugwood_late_blight_p2",
+      "ext_bugwood_leaf_mold_p1",
+      "ext_bugwood_leaf_mold_p2",
+      "ext_bugwood_septoria_all_p1",
+      "ext_bugwood_yellow_leaf_curl_p1",
+      "ext_ucipm_foliage",
+      "ext_uni_galleries_p1",
+      "ext_uni_galleries_p2",
+      "ext_uni_galleries_p3",
+      "ext_uni_wave2_p1"
+    ]
+  },
+  "candidate_csvs": {
+    "ext": {
+      "path": "C:/Users/admin/code/DoAnCN_CaChua/docs/progress/2026-12-03-g2-leaf-v4-2/candidates-extension-ipm.csv",
+      "exists": true,
+      "rows": 105
+    },
+    "acad": {
+      "path": "C:/Users/admin/code/DoAnCN_CaChua/docs/progress/2026-12-03-g2-leaf-v4-2/candidates-academic-open.csv",
+      "exists": true,
+      "rows": 1115
+    },
+    "rf": {
+      "path": "C:/Users/admin/code/DoAnCN_CaChua/docs/progress/2026-12-03-g2-leaf-v4-2/candidates-roboflow-wholeleaf.csv",
+      "exists": true,
+      "rows": 0
+    }
+  },
+  "screening_summary": {
+    "total_submitted": 1220,
+    "accepted_clean": 390,
+    "rejected": 830,
+    "review_flagged": 0,
+    "rejection_reason_counts": {
+      "holdout_byte_dup": 1,
+      "holdout_dhash_le6": 4,
+      "within_batch_dhash_le6": 2,
+      "manifest_dup": 823,
+      "decode_error": 1
+    },
+    "rejected_by_source": {
+      "barak_valley_assam_2026": 821,
+      "bugwood_ipm": 6,
+      "uc_ipm": 2,
+      "us_ext_diag_galleries": 1
+    }
+  },
+  "step4_quota": {
+    "verdict": "QUOTA_SHORTAGE",
+    "overall_clean_total": 390,
+    "class_totals": {
+      "bacterial_spot": 16,
+      "early_blight": 28,
+      "healthy": 4,
+      "late_blight": 8,
+      "leaf_mold": 67,
+      "not_tomato_leaf": 240,
+      "septoria_leaf_spot": 6,
+      "spider_mites": 1,
+      "yellow_leaf_curl": 20
+    },
+    "dev_slice": {
+      "qualifying_sources_ge20_bs_and_lookalikes": [],
+      "bs_only_sources_ge20_without_lookalikes": [],
+      "required_sources": 3,
+      "source_gap": 3,
+      "ge100_class_gaps": {
+        "healthy": 96,
+        "not_tomato_leaf": 0,
+        "late_blight": 92,
+        "leaf_mold": 33
+      },
+      "presence_classes_counts": {
+        "early_blight": 28,
+        "septoria_leaf_spot": 6,
+        "spider_mites": 1,
+        "yellow_leaf_curl": 20
+      },
+      "presence_classes_missing": []
+    },
+    "train_bs_arm": {
+      "required_disjoint_field_bs": 94,
+      "proposed_dev_sources": [],
+      "proposed_train_bs_sources": [
+        "bugwood_ipm",
+        "uc_ipm",
+        "uf_ifas_edis"
+      ],
+      "disjoint_train_field_bs_count": 16,
+      "train_bs_gap": 78
+    },
+    "per_source": {
+      "agmmu_v1_lookalikes": {
+        "scout": "ext",
+        "total": 14,
+        "bacterial_spot": 0,
+        "field_bacterial_spot": 0,
+        "non_bs_lookalikes": 14,
+        "unique_sessions": 7,
+        "classes": {
+          "early_blight": 12,
+          "septoria_leaf_spot": 2
+        },
+        "domains": {
+          "field": 14
+        },
+        "qualifies_for_dev_source": false
+      },
+      "bugwood_ipm": {
+        "scout": "ext",
+        "total": 66,
+        "bacterial_spot": 10,
+        "field_bacterial_spot": 10,
+        "non_bs_lookalikes": 56,
+        "unique_sessions": 21,
+        "classes": {
+          "bacterial_spot": 10,
+          "early_blight": 15,
+          "healthy": 4,
+          "late_blight": 8,
+          "leaf_mold": 13,
+          "septoria_leaf_spot": 3,
+          "yellow_leaf_curl": 13
+        },
+        "domains": {
+          "field": 46,
+          "greenhouse": 20
+        },
+        "qualifies_for_dev_source": false
+      },
+      "inat_fulvia_fulva_lm": {
+        "scout": "acad",
+        "total": 54,
+        "bacterial_spot": 0,
+        "field_bacterial_spot": 0,
+        "non_bs_lookalikes": 54,
+        "unique_sessions": 16,
+        "classes": {
+          "leaf_mold": 54
+        },
+        "domains": {
+          "field": 54
+        },
+        "qualifies_for_dev_source": false
+      },
+      "khetleaf_gujarat_2026": {
+        "scout": "acad",
+        "total": 240,
+        "bacterial_spot": 0,
+        "field_bacterial_spot": 0,
+        "non_bs_lookalikes": 240,
+        "unique_sessions": 11,
+        "classes": {
+          "not_tomato_leaf": 240
+        },
+        "domains": {
+          "field": 240
+        },
+        "qualifies_for_dev_source": false
+      },
+      "uc_ipm": {
+        "scout": "ext",
+        "total": 9,
+        "bacterial_spot": 2,
+        "field_bacterial_spot": 2,
+        "non_bs_lookalikes": 7,
+        "unique_sessions": 2,
+        "classes": {
+          "bacterial_spot": 2,
+          "yellow_leaf_curl": 7
+        },
+        "domains": {
+          "field": 9
+        },
+        "qualifies_for_dev_source": false
+      },
+      "uf_ifas_edis": {
+        "scout": "ext",
+        "total": 4,
+        "bacterial_spot": 4,
+        "field_bacterial_spot": 4,
+        "non_bs_lookalikes": 0,
+        "unique_sessions": 1,
+        "classes": {
+          "bacterial_spot": 4
+        },
+        "domains": {
+          "field": 3,
+          "greenhouse": 1
+        },
+        "qualifies_for_dev_source": false
+      },
+      "us_ext_diag_galleries": {
+        "scout": "ext",
+        "total": 3,
+        "bacterial_spot": 0,
+        "field_bacterial_spot": 0,
+        "non_bs_lookalikes": 3,
+        "unique_sessions": 3,
+        "classes": {
+          "early_blight": 1,
+          "septoria_leaf_spot": 1,
+          "spider_mites": 1
+        },
+        "domains": {
+          "field": 3
+        },
+        "qualifies_for_dev_source": false
+      }
+    }
+  },
+  "scratch_cleanup": {
+    "scratch_root": "C:/Users/admin/code/DoAnCN_CaChua/.scratch/g2-leaf-v4-2-20261203",
+    "tmp_dirs_clean": true,
+    "tmp_leftovers": [],
+    "total_kept_files": 1244,
+    "by_label": {
+      "KEEP_REUSE": 1220,
+      "KEEP_EVIDENCE": 24
+    },
+    "skipped_reparse_points": []
+  },
+  "review_flags": [],
+  "rejected_non_bulk": [
+    {
+      "cand_id": "ext:11:bugwood_ipm:002_1234080.jpg",
+      "scout": "ext",
+      "source_slug": "bugwood_ipm",
+      "class_id": "early_blight",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/early_blight/002_1234080.jpg",
+      "reasons": [
+        "holdout_byte_dup:legacy:11442",
+        "holdout_dhash_le6:legacy:11442:identity:d1"
+      ]
+    },
+    {
+      "cand_id": "ext:19:bugwood_ipm:015_1573855.jpg",
+      "scout": "ext",
+      "source_slug": "bugwood_ipm",
+      "class_id": "early_blight",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/early_blight/015_1573855.jpg",
+      "reasons": [
+        "holdout_dhash_le6:legacy:11446:identity:d4"
+      ]
+    },
+    {
+      "cand_id": "ext:21:bugwood_ipm:017_1573857.jpg",
+      "scout": "ext",
+      "source_slug": "bugwood_ipm",
+      "class_id": "early_blight",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/early_blight/017_1573857.jpg",
+      "reasons": [
+        "holdout_dhash_le6:rar:12880:identity:d1"
+      ]
+    },
+    {
+      "cand_id": "ext:44:bugwood_ipm:032_5487925.jpg",
+      "scout": "ext",
+      "source_slug": "bugwood_ipm",
+      "class_id": "leaf_mold",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/leaf_mold/032_5487925.jpg",
+      "reasons": [
+        "holdout_dhash_le6:rar:12953:identity:d0"
+      ]
+    },
+    {
+      "cand_id": "ext:58:bugwood_ipm:012_5077048.jpg",
+      "scout": "ext",
+      "source_slug": "bugwood_ipm",
+      "class_id": "yellow_leaf_curl",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/yellow_leaf_curl/012_5077048.jpg",
+      "reasons": [
+        "within_batch_dhash_le6:ext:55:bugwood_ipm:005_1265082.jpg:identity:d1"
+      ]
+    },
+    {
+      "cand_id": "ext:59:bugwood_ipm:013_5077049.jpg",
+      "scout": "ext",
+      "source_slug": "bugwood_ipm",
+      "class_id": "yellow_leaf_curl",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/yellow_leaf_curl/013_5077049.jpg",
+      "reasons": [
+        "within_batch_dhash_le6:ext:57:bugwood_ipm:009_1265086.jpg:identity:d2"
+      ]
+    },
+    {
+      "cand_id": "ext:86:uc_ipm:14_yellow_leaf_curl_D-TO-TYLV-FO_008.jpg",
+      "scout": "ext",
+      "source_slug": "uc_ipm",
+      "class_id": "yellow_leaf_curl",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uc_ipm/yellow_leaf_curl/14_yellow_leaf_curl_D-TO-TYLV-FO_008.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4-1.csv:val_select:ucipm_tylcv_field"
+      ]
+    },
+    {
+      "cand_id": "ext:87:uc_ipm:15_yellow_leaf_curl_D-TO-TYLV-FO_009.jpg",
+      "scout": "ext",
+      "source_slug": "uc_ipm",
+      "class_id": "yellow_leaf_curl",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uc_ipm/yellow_leaf_curl/15_yellow_leaf_curl_D-TO-TYLV-FO_009.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4-1.csv:val_select:ucipm_tylcv_field"
+      ]
+    },
+    {
+      "cand_id": "ext:91:us_ext_diag_galleries:003_pnw_late_blight.jpg",
+      "scout": "ext",
+      "source_slug": "us_ext_diag_galleries",
+      "class_id": "late_blight",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/us_ext_diag_galleries/late_blight/003_pnw_late_blight.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:plantdoc"
+      ]
+    }
+  ],
+  "rejected_sample": [
+    {
+      "cand_id": "ext:11:bugwood_ipm:002_1234080.jpg",
+      "scout": "ext",
+      "source_slug": "bugwood_ipm",
+      "class_id": "early_blight",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/early_blight/002_1234080.jpg",
+      "reasons": [
+        "holdout_byte_dup:legacy:11442",
+        "holdout_dhash_le6:legacy:11442:identity:d1"
+      ]
+    },
+    {
+      "cand_id": "ext:19:bugwood_ipm:015_1573855.jpg",
+      "scout": "ext",
+      "source_slug": "bugwood_ipm",
+      "class_id": "early_blight",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/early_blight/015_1573855.jpg",
+      "reasons": [
+        "holdout_dhash_le6:legacy:11446:identity:d4"
+      ]
+    },
+    {
+      "cand_id": "ext:21:bugwood_ipm:017_1573857.jpg",
+      "scout": "ext",
+      "source_slug": "bugwood_ipm",
+      "class_id": "early_blight",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/early_blight/017_1573857.jpg",
+      "reasons": [
+        "holdout_dhash_le6:rar:12880:identity:d1"
+      ]
+    },
+    {
+      "cand_id": "ext:44:bugwood_ipm:032_5487925.jpg",
+      "scout": "ext",
+      "source_slug": "bugwood_ipm",
+      "class_id": "leaf_mold",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/leaf_mold/032_5487925.jpg",
+      "reasons": [
+        "holdout_dhash_le6:rar:12953:identity:d0"
+      ]
+    },
+    {
+      "cand_id": "ext:58:bugwood_ipm:012_5077048.jpg",
+      "scout": "ext",
+      "source_slug": "bugwood_ipm",
+      "class_id": "yellow_leaf_curl",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/yellow_leaf_curl/012_5077048.jpg",
+      "reasons": [
+        "within_batch_dhash_le6:ext:55:bugwood_ipm:005_1265082.jpg:identity:d1"
+      ]
+    },
+    {
+      "cand_id": "ext:59:bugwood_ipm:013_5077049.jpg",
+      "scout": "ext",
+      "source_slug": "bugwood_ipm",
+      "class_id": "yellow_leaf_curl",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/yellow_leaf_curl/013_5077049.jpg",
+      "reasons": [
+        "within_batch_dhash_le6:ext:57:bugwood_ipm:009_1265086.jpg:identity:d2"
+      ]
+    },
+    {
+      "cand_id": "ext:86:uc_ipm:14_yellow_leaf_curl_D-TO-TYLV-FO_008.jpg",
+      "scout": "ext",
+      "source_slug": "uc_ipm",
+      "class_id": "yellow_leaf_curl",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uc_ipm/yellow_leaf_curl/14_yellow_leaf_curl_D-TO-TYLV-FO_008.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4-1.csv:val_select:ucipm_tylcv_field"
+      ]
+    },
+    {
+      "cand_id": "ext:87:uc_ipm:15_yellow_leaf_curl_D-TO-TYLV-FO_009.jpg",
+      "scout": "ext",
+      "source_slug": "uc_ipm",
+      "class_id": "yellow_leaf_curl",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uc_ipm/yellow_leaf_curl/15_yellow_leaf_curl_D-TO-TYLV-FO_009.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4-1.csv:val_select:ucipm_tylcv_field"
+      ]
+    },
+    {
+      "cand_id": "ext:91:us_ext_diag_galleries:003_pnw_late_blight.jpg",
+      "scout": "ext",
+      "source_slug": "us_ext_diag_galleries",
+      "class_id": "late_blight",
+      "local_path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/us_ext_diag_galleries/late_blight/003_pnw_late_blight.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:plantdoc"
+      ]
+    },
+    {
+      "cand_id": "acad:1:barak_valley_assam_2026:Sarjad_21022026_382_crop.jpg",
+      "scout": "acad",
+      "source_slug": "barak_valley_assam_2026",
+      "class_id": "healthy",
+      "local_path": "c:/Users/admin/code/DoAnCN_CaChua/.scratch/g2-leaf-v4-2-20261203/accepted/acad/barak_valley_assam_2026/healthy/Sarjad_21022026_382_crop.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:barak_valley_tomato_2026"
+      ]
+    },
+    {
+      "cand_id": "acad:2:barak_valley_assam_2026:Sarjad_21022026_397_crop.jpg",
+      "scout": "acad",
+      "source_slug": "barak_valley_assam_2026",
+      "class_id": "healthy",
+      "local_path": "c:/Users/admin/code/DoAnCN_CaChua/.scratch/g2-leaf-v4-2-20261203/accepted/acad/barak_valley_assam_2026/healthy/Sarjad_21022026_397_crop.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:barak_valley_tomato_2026"
+      ]
+    },
+    {
+      "cand_id": "acad:3:barak_valley_assam_2026:Sarjad_21022026_398_crop.jpg",
+      "scout": "acad",
+      "source_slug": "barak_valley_assam_2026",
+      "class_id": "healthy",
+      "local_path": "c:/Users/admin/code/DoAnCN_CaChua/.scratch/g2-leaf-v4-2-20261203/accepted/acad/barak_valley_assam_2026/healthy/Sarjad_21022026_398_crop.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:barak_valley_tomato_2026"
+      ]
+    },
+    {
+      "cand_id": "acad:4:barak_valley_assam_2026:Sarjad_21022026_400_crop.jpg",
+      "scout": "acad",
+      "source_slug": "barak_valley_assam_2026",
+      "class_id": "healthy",
+      "local_path": "c:/Users/admin/code/DoAnCN_CaChua/.scratch/g2-leaf-v4-2-20261203/accepted/acad/barak_valley_assam_2026/healthy/Sarjad_21022026_400_crop.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:barak_valley_tomato_2026"
+      ]
+    },
+    {
+      "cand_id": "acad:5:barak_valley_assam_2026:Sarjad_21022026_402_crop.jpg",
+      "scout": "acad",
+      "source_slug": "barak_valley_assam_2026",
+      "class_id": "healthy",
+      "local_path": "c:/Users/admin/code/DoAnCN_CaChua/.scratch/g2-leaf-v4-2-20261203/accepted/acad/barak_valley_assam_2026/healthy/Sarjad_21022026_402_crop.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:barak_valley_tomato_2026"
+      ]
+    },
+    {
+      "cand_id": "acad:6:barak_valley_assam_2026:Sarjad_21022026_403_crop.jpg",
+      "scout": "acad",
+      "source_slug": "barak_valley_assam_2026",
+      "class_id": "healthy",
+      "local_path": "c:/Users/admin/code/DoAnCN_CaChua/.scratch/g2-leaf-v4-2-20261203/accepted/acad/barak_valley_assam_2026/healthy/Sarjad_21022026_403_crop.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:barak_valley_tomato_2026"
+      ]
+    },
+    {
+      "cand_id": "acad:7:barak_valley_assam_2026:Sarjad_21022026_408_crop.jpg",
+      "scout": "acad",
+      "source_slug": "barak_valley_assam_2026",
+      "class_id": "healthy",
+      "local_path": "c:/Users/admin/code/DoAnCN_CaChua/.scratch/g2-leaf-v4-2-20261203/accepted/acad/barak_valley_assam_2026/healthy/Sarjad_21022026_408_crop.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:barak_valley_tomato_2026"
+      ]
+    },
+    {
+      "cand_id": "acad:8:barak_valley_assam_2026:Sarjad_21022026_410_crop.jpg",
+      "scout": "acad",
+      "source_slug": "barak_valley_assam_2026",
+      "class_id": "healthy",
+      "local_path": "c:/Users/admin/code/DoAnCN_CaChua/.scratch/g2-leaf-v4-2-20261203/accepted/acad/barak_valley_assam_2026/healthy/Sarjad_21022026_410_crop.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:barak_valley_tomato_2026"
+      ]
+    },
+    {
+      "cand_id": "acad:9:barak_valley_assam_2026:Sarjad_21022026_412_crop.jpg",
+      "scout": "acad",
+      "source_slug": "barak_valley_assam_2026",
+      "class_id": "healthy",
+      "local_path": "c:/Users/admin/code/DoAnCN_CaChua/.scratch/g2-leaf-v4-2-20261203/accepted/acad/barak_valley_assam_2026/healthy/Sarjad_21022026_412_crop.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:barak_valley_tomato_2026"
+      ]
+    },
+    {
+      "cand_id": "acad:10:barak_valley_assam_2026:Sarjad_21022026_414_crop.jpg",
+      "scout": "acad",
+      "source_slug": "barak_valley_assam_2026",
+      "class_id": "healthy",
+      "local_path": "c:/Users/admin/code/DoAnCN_CaChua/.scratch/g2-leaf-v4-2-20261203/accepted/acad/barak_valley_assam_2026/healthy/Sarjad_21022026_414_crop.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:barak_valley_tomato_2026"
+      ]
+    },
+    {
+      "cand_id": "acad:11:barak_valley_assam_2026:Sarjad_21022026_415_crop.jpg",
+      "scout": "acad",
+      "source_slug": "barak_valley_assam_2026",
+      "class_id": "healthy",
+      "local_path": "c:/Users/admin/code/DoAnCN_CaChua/.scratch/g2-leaf-v4-2-20261203/accepted/acad/barak_valley_assam_2026/healthy/Sarjad_21022026_415_crop.jpg",
+      "reasons": [
+        "manifest_dup:train-val-calib-v4.csv:train:barak_valley_tomato_2026"
+      ]
+    }
+  ]
+}

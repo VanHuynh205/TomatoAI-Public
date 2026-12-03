@@ -1,0 +1,132 @@
+{
+  "tfdd_v3": {
+    "doi": "10.17632/ktfnhjspjn.3",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_note": "Verified in TFDD.zip data.yaml (roboflow.license: CC BY 4.0, project tomato-fruit-diseases-detection-uwa4c v3) and TFDD_MetaData.csv (CC BY 4.0, Commercial use; 288 raw images -> 682 640x640 Roboflow 3x train-augmented JPEGs); no separate LICENSE file in archives.",
+    "attribution": "Shraboni Biswas Naboni, Waliul Hasnat Wasif, Sadik Saleh, Md. Sabbir Hossain, Abdur Rahman, Kamruddin Nur, Tanzeem Rahat, Shahnaj Parvin, TFDD: A High-Quality Image Dataset for Accurate Tomato Fruit Disease Detection and Classification (Mendeley Data v3, DOI: 10.17632/ktfnhjspjn.3, https://data.mendeley.com/datasets/ktfnhjspjn/3); modifications: YOLO bounding-box cropping, label remapping, dataset merging.",
+    "raw_dir": ".scratch/g2-fruit/raw/tfdd_v3",
+    "kind": "yolo",
+    "domain": "field",
+    "names": [
+      "Anthracnose",
+      "Blossom_end_rot",
+      "Cracking",
+      "Early_Blight",
+      "Fruitworm",
+      "Healthy",
+      "Late_Blight",
+      "Mold"
+    ],
+    "label_map": {
+      "Anthracnose": "fruit_anthracnose",
+      "Blossom_end_rot": "fruit_blossom_end_rot",
+      "Cracking": "fruit_cracking",
+      "Early_Blight": "fruit_early_blight",
+      "Fruitworm": "fruit_fruitworm",
+      "Healthy": "fruit_healthy",
+      "Late_Blight": "fruit_late_blight",
+      "Mold": "fruit_mold"
+    },
+    "role": "train"
+  },
+  "yongbo_liu_v1": {
+    "doi": "10.17632/c2x8rynybg.1",
+    "license": "CC BY 4.0 (Mendeley Data v1 / Hugging Face); CC BY-NC 4.0 (Data in Brief article)",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_note": "Mendeley Data v1 (DOI: 10.17632/c2x8rynybg.1) and downloaded Hugging Face Project-AgML/tomato_disease_detection README.md YAML frontmatter declare license: cc-by-4.0 (https://creativecommons.org/licenses/by/4.0/), whereas the companion Data in Brief article (Vol. 63, 112032, 2025, DOI: 10.1016/j.dib.2025.112032, https://www.sciencedirect.com/science/article/pii/S2352340925007541) states CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Conflict preserved for model card and commercial-use review.",
+    "attribution": "Yongbo Liu, Yuhang Zhu, Liang Hu, Yao Huo, Wenbo Gao, Rongping Hu, Peng He, Tomato Disease Dataset v1 (Mendeley Data v1, DOI: 10.17632/c2x8rynybg.1, https://data.mendeley.com/datasets/c2x8rynybg/1; Hugging Face Project-AgML/tomato_disease_detection; Data in Brief Vol. 63, 112032, 2025, DOI: 10.1016/j.dib.2025.112032); modifications: GrayMold subset extraction, EXIF-transposed Pascal VOC bounding-box cropping (GrayMold_Fruit), label remapping (GrayMold_Fruit -> fruit_mold), dataset merging.",
+    "raw_dir": ".scratch/g2-fruit/raw/yongbo_liu_v1",
+    "kind": "voc",
+    "domain": "controlled",
+    "label_map": {
+      "GrayMold_Fruit": "fruit_mold"
+    },
+    "role": "train"
+  },
+  "tom2024": {
+    "doi": "10.17632/3d4yg89rtr.1",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_note": "Verified in downloaded Hugging Face Project-AgML/TOM2024_disease_classification README.md (YAML frontmatter license: cc-by-4.0; Mendeley Data V1 DOI: 10.17632/3d4yg89rtr.1; filtered strictly to crop_type == 'Tomato').",
+    "attribution": "Obed Appiah, Kwame Oppong Hackman, Diakalia Son, Belko Abdoul Aziz Diallo, Kehinde Olufunso Ogunjobi, Valentin Ouedraogo, Momo Bêbê, Audrey Kantz Dossou Codjia, Kisito Gandji, Damoue Abdoul-Karim et al., TOM2024 v1 (Mendeley Data v1, DOI: 10.17632/3d4yg89rtr.1, https://data.mendeley.com/datasets/3d4yg89rtr/1; Hugging Face Project-AgML/TOM2024_disease_classification; Data in Brief Vol. 59, 111357, 2025); modifications: Tomato crop filtering, fruit folder filtering, manual review of ambiguous folders (Sunburn, Alternaria, Tomato_late_blight), label remapping, dataset merging.",
+    "raw_dir": ".scratch/g2-fruit/raw/tom2024",
+    "kind": "folder",
+    "domain": "field",
+    "ambiguous_folders": [
+      "Sunburn",
+      "Alternaria",
+      "Tomato_late_blight"
+    ],
+    "review_csv": "infra/data/fruit-v1/tom2024-review.csv",
+    "label_map": {
+      "Healthy Fruit": "fruit_healthy",
+      "Blossom_end_rot": "fruit_blossom_end_rot"
+    },
+    "role": "train"
+  },
+  "leaf_fruit_swtt5wy2pr": {
+    "doi": "10.17632/swtt5wy2pr.1",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_note": "Verified in README.pdf (V2, May 2026, Section 8 License: CC BY 4.0; Section 9 Citation DOI: 10.17632/swtt5wy2pr.1) and MetaData (Raw Dataset).csv: Resize Dataset.zip provides 3,500 non-augmented 512x512 RGB PNGs on White (A4 paper) background (mapped to 'other' domain; 500 per folder across 7 folders, including Healthy Fruits and Target Spot Fruits).",
+    "attribution": "Foysal Sheikh, Md Abdul Bakii, Nishat Sultana Raki, Mosa. Nadia Sultana Pria, Shahnaj Parvin, Mafiul Hasan Matin, Tomato Leaf and Fruit Disease Image Dataset (Mendeley Data v1, DOI: 10.17632/swtt5wy2pr.1, https://data.mendeley.com/datasets/swtt5wy2pr/1; README.pdf V2, May 2026); modifications: fruit folder selection (Healthy Fruits, Target Spot Fruits), label remapping, dataset merging.",
+    "raw_dir": ".scratch/g2-fruit/raw/leaf_fruit_swtt5wy2pr",
+    "kind": "folder",
+    "domain": "other",
+    "label_map": {
+      "Healthy Fruits": "fruit_healthy",
+      "Target Spot Fruits": "fruit_target_spot"
+    },
+    "role": "train"
+  },
+  "roboflow_1501_v2": {
+    "doi": "not-assigned (Roboflow Universe version; see attribution)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_note": "Verified on the Universe v2 page and in the YOLOv8 export data.yaml. Version title is RAW; export has auto-orient and stretch to 1920x1920, with no Roboflow version augmentation. Original capture domain is not verified.",
+    "attribution": "tomato-fruit-disease-detection (Roboflow Universe), TomatoFruitDiseasesDetection1501 v2 2025-04-02 12-12pm_RAW (https://universe.roboflow.com/tomato-fruit-disease-detection/tomatofruitdiseasesdetection1501/dataset/2). Modifications: polygon-envelope cropping, label filtering and remapping, dataset merging.",
+    "raw_dir": ".scratch/g2-fruit-v2/raw/roboflow_1501_v2",
+    "kind": "yolo",
+    "domain": "other",
+    "yolo_polygon": true,
+    "names": ["Anthracnose", "Blossom End Rot", "Early Blight", "Healthy"],
+    "label_map": {
+      "Blossom End Rot": "fruit_blossom_end_rot",
+      "Early Blight": "fruit_early_blight",
+      "Healthy": "fruit_healthy"
+    },
+    "role": "test"
+  },
+  "roboflow_tfdd9": {
+    "doi": "not-assigned (Roboflow Universe version; see attribution)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_note": "Verified on the Universe v3 page and in the YOLOv8 export data.yaml. Export contains eight labels, no objects label; training augmentation 3x, stretch to 640x640. Capture domain and overlap with TFDD v3 are not established by the license.",
+    "attribution": "tomato-fruit-diseases (Roboflow Universe), Tomato Fruit Diseases Detection v3 (https://universe.roboflow.com/tomato-fruit-diseases/tomato-fruit-diseases-detection/dataset/3). Modifications: bounding-box cropping, label filtering and remapping, dataset merging.",
+    "raw_dir": ".scratch/g2-fruit-v2/raw/roboflow_tfdd9",
+    "kind": "yolo",
+    "domain": "other",
+    "names": ["Anthracnose", "Blossom_End_Rot", "Catfaced", "Fruit_Cracking", "Healthy_Tomato", "Late_Blight", "Mold", "Spotted_Wilt_Virus"],
+    "label_map": {
+      "Blossom_End_Rot": "fruit_blossom_end_rot",
+      "Healthy_Tomato": "fruit_healthy",
+      "Late_Blight": "fruit_late_blight",
+      "Mold": "fruit_mold"
+    },
+    "role": "train"
+  },
+  "roboflow_ripeness_rotten": {
+    "doi": "not-assigned (Roboflow Universe version; see attribution)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_note": "Verified on the Universe v1 page and in the YOLOv8 export data.yaml. Resize 640x640, training augmentation 3x. Only mold is used; ripeness and rotten do not establish health or a disease class.",
+    "attribution": "tomato-pkbye (Roboflow Universe), tomato detection ripeness + rotten v1 ripe-rotten-mold (https://universe.roboflow.com/tomato-pkbye/tomato-detection-ripeness-rotten/dataset/1). Modifications: bounding-box cropping, label filtering and remapping, dataset merging.",
+    "raw_dir": ".scratch/g2-fruit-v2/raw/roboflow_ripeness_rotten",
+    "kind": "yolo",
+    "domain": "other",
+    "names": ["half_ripe", "mold", "ripe", "rotten", "unripe"],
+    "label_map": {"mold": "fruit_mold"},
+    "role": "train"
+  }
+}

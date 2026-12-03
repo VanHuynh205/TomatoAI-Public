@@ -4,6 +4,7 @@ import hashlib
 import json
 import subprocess
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 from unittest.mock import Mock
@@ -25,6 +26,13 @@ from ai.cnn_gru_model import IMAGENET_MEAN, IMAGENET_STD, build_cnn_gru_model
 from ai.dinov3_field import CLASSES
 from ai.dinov3_inference import prediction_from_logits
 
+FRUIT: tuple[str, ...] = (
+    "fruit_healthy",
+    "fruit_mold",
+    "fruit_cracking",
+    "not_tomato_fruit",
+)
+
 
 def _write_cnn_gru_bundle(
     target_dir: Path,
@@ -35,11 +43,12 @@ def _write_cnn_gru_bundle(
     temperature: float = 1.25,
     threshold: float = 0.45,
     model_version: str = "cnn-gru-test-v1",
+    class_ids: Sequence[str] = CLASSES,
 ) -> Path:
     target_dir.mkdir(parents=True, exist_ok=True)
     model = build_cnn_gru_model(
         architecture,
-        len(CLASSES),
+        len(class_ids),
         use_gru_head=use_gru_head,
         hidden_dim=16,
         proj_dim=32,
@@ -56,7 +65,7 @@ def _write_cnn_gru_bundle(
         "hidden_dim": 16,
         "proj_dim": 32,
         "model_version": model_version,
-        "class_ids": list(CLASSES),
+        "class_ids": list(class_ids),
         "size": 288,
         "mean": list(IMAGENET_MEAN),
         "std": list(IMAGENET_STD),
@@ -292,3 +301,63 @@ def test_predictor_tta_and_threshold_boundary(tmp_path: Path) -> None:
     res_uncertain = predictor_strict.predict(image)
     assert res_uncertain.status == "uncertain"
     assert res_uncertain.class_id is None
+
+
+def test_leaf_default_still_rejects_fruit_bundle(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="metadata"):
+        validate_cnn_gru_export(_write_cnn_gru_bundle(tmp_path, class_ids=FRUIT))
+
+
+def test_fruit_bundle_loads_with_open_class_ids(tmp_path: Path) -> None:
+    bundle = _write_cnn_gru_bundle(tmp_path, class_ids=FRUIT)
+    assert validate_cnn_gru_export(bundle, class_ids=None)["class_ids"] == FRUIT
+    p = CnnGruPredictor(bundle, class_ids=None)
+    assert p.class_ids == FRUIT[:-1]
+    pred = p.predict(Image.new("RGB", (64, 64)))
+    assert len(pred.top_k) == 3
+    assert all(i.class_id in FRUIT[:-1] for i in pred.top_k)
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        ("a", "b", "c"),
+        ("fruit_x", "fruit_x", "not_tomato_fruit"),
+        ("Fruit_X", "y", "not_tomato_fruit"),
+        ("a", "not_tomato_fruit"),
+        tuple(f"c_{i}" for i in range(64)) + ("not_tomato_fruit",),
+    ],
+)
+def test_open_class_ids_reject_invalid_lists(
+    tmp_path: Path, bad: tuple[str, ...]
+) -> None:
+    bundle = _write_cnn_gru_bundle(tmp_path, class_ids=bad)
+    with pytest.raises(ValueError):
+        validate_cnn_gru_export(bundle, class_ids=None)
+
+
+def test_prediction_from_logits_uses_given_negative_class() -> None:
+    pred = prediction_from_logits(
+        torch.tensor([[0.0, 0.0, 0.0, 9.0]]), "v", classes=FRUIT
+    )
+    assert pred.status == "uncertain"
+    assert pred.class_id is None
+    assert all(i.class_id != "not_tomato_fruit" for i in pred.top_k)
+
+    pos = prediction_from_logits(
+        torch.tensor([[9.0, 0.0, 0.0, 0.0]]), "v", classes=FRUIT
+    )
+    assert pos.status == "ok"
+    assert pos.class_id == "fruit_healthy"
+
+
+def test_cnn_gru_embed_is_unit_norm_and_flip_invariant(tmp_path: Path) -> None:
+    bundle = _write_cnn_gru_bundle(tmp_path, class_ids=FRUIT)
+    p = CnnGruPredictor(bundle, class_ids=None)
+    img = Image.new("RGB", (64, 48), (200, 40, 30))
+    img.paste((20, 160, 40), (0, 0, 20, 48))
+    emb = p.embed(img)
+    assert emb.ndim == 1 and emb.dtype == torch.float32
+    assert abs(float(emb.norm()) - 1.0) < 1e-5
+    flipped = p.embed(img.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
+    assert float(torch.dot(emb, flipped)) > 0.999

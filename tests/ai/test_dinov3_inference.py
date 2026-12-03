@@ -74,3 +74,43 @@ def test_class_order_mismatch_fails_before_loading_weights(
     with pytest.raises(ValueError, match="class order"):
         dinov3_inference.DinoV3Predictor(export)
     load.assert_not_called()
+
+
+def test_prediction_from_logits_supports_custom_classes() -> None:
+    fruit = ("fruit_healthy", "fruit_mold", "fruit_cracking", "not_tomato_fruit")
+    ok_pred = dinov3_inference.prediction_from_logits(
+        torch.tensor([[9.0, 0.0, 0.0, 0.0]]), "v-fruit", classes=fruit
+    )
+    assert ok_pred.status == "ok"
+    assert ok_pred.class_id == "fruit_healthy"
+    assert ok_pred.model_version == "v-fruit"
+    assert len(ok_pred.top_k) == 3
+    assert all(item.class_id in fruit[:-1] for item in ok_pred.top_k)
+
+    neg_pred = dinov3_inference.prediction_from_logits(
+        torch.tensor([[0.0, 0.0, 0.0, 9.0]]), "v-fruit", classes=fruit
+    )
+    assert neg_pred.status == "uncertain"
+    assert neg_pred.class_id is None
+    assert len(neg_pred.top_k) == 3
+    assert all(item.class_id != "not_tomato_fruit" for item in neg_pred.top_k)
+
+
+def test_prediction_from_logits_rejects_mismatched_logits_or_invalid_classes() -> None:
+    fruit = ("fruit_healthy", "fruit_mold", "fruit_cracking", "not_tomato_fruit")
+    with pytest.raises(ValueError, match="logits"):
+        dinov3_inference.prediction_from_logits(
+            torch.zeros((1, len(CLASSES))), "v-fruit", classes=fruit
+        )
+    with pytest.raises(TypeError):
+        dinov3_inference.prediction_from_logits(
+            torch.zeros((1, 3)), "v-fruit", classes="abc"
+        )
+    with pytest.raises(ValueError):
+        dinov3_inference.prediction_from_logits(
+            torch.zeros((1, 1)), "v-fruit", classes=("not_tomato_fruit",)
+        )
+    with pytest.raises(ValueError):
+        dinov3_inference.prediction_from_logits(
+            torch.zeros((1, 3)), "v-fruit", classes=("a", "a", "not_tomato_fruit")
+        )

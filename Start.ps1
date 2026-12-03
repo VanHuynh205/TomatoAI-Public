@@ -6,11 +6,11 @@ try {
     if ([Environment]::OSVersion.Platform -ne 'Win32NT' -or -not [Environment]::Is64BitOperatingSystem) {
         throw 'Tomato Desktop requires Windows x64. macOS and Linux desktop hosts are not supported.'
     }
-    $bundle = Join-Path $PSScriptRoot 'ai/artifacts/cnn-bigru-20261118-g2-convnext_tiny_axial_bigru'
+    $bundle = Join-Path $PSScriptRoot 'ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384'
     $required = @('cnn-gru-release.json', 'leaf-classifier.json', 'model.safetensors')
     $missing = @($required | Where-Object { -not (Test-Path -LiteralPath (Join-Path $bundle $_) -PathType Leaf) })
     if ($missing.Count) {
-        throw ('Missing trained G2 bundle files: ' + ($missing -join ', ') + '. Extract TomatoDesktop-G2-model.zip at the repository root. See README.md and MODEL_CARD.md for the expected paths.')
+        throw ('Missing trained G2 bundle files: ' + ($missing -join ', ') + '. Extract TomatoDesktop-G2-v4-model.zip at the repository root. See README.md and MODEL_CARD.md for the expected paths.')
     }
     if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
         throw 'Install uv from https://docs.astral.sh/uv/getting-started/installation/ and rerun this script.'

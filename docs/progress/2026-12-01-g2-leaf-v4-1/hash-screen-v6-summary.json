@@ -1,0 +1,910 @@
+{
+  "schema_version": 3,
+  "status": "screened_v6_fail_closed",
+  "checked_utc": "2026-12-02T09:48:19.824127+00:00",
+  "read_errors": 0,
+  "sift_errors": 0,
+  "sift_low_keypoint_counts": {
+    "external": 18,
+    "hist_val_calib": 3,
+    "hist_val_select": 2,
+    "legacy": 2
+  },
+  "sift_coverage": {
+    "insufficient_sift_kp_threshold": 15,
+    "ref_total": 6800,
+    "ref_with_keypoints_count": 6775,
+    "ref_insufficient_sift_kp_count": 25,
+    "ref_exact_zero_kp_count": 3,
+    "ref_1_to_14_kp_count": 22,
+    "ref_zero_keypoint_count": 25,
+    "ref_zero_keypoint_ids": [
+      {
+        "id": "12082",
+        "corpus": "legacy",
+        "bucket": "legacy",
+        "member": "legacy/images/99/99add3655009399cf1456b24c9c5f325eb620b96eb3f286c5142d20104d41606.jpg",
+        "sift_keypoint_count": 3
+      },
+      {
+        "id": "12104",
+        "corpus": "legacy",
+        "bucket": "legacy",
+        "member": "legacy/images/9b/9bbe8f9abaff27302593fea41cae5085c2105189da30bb071ff95aa48196acee.jpg",
+        "sift_keypoint_count": 13
+      },
+      {
+        "id": "12749",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/bf/bff4abd78962d00ce2684136dd0545294fd57aca1fe74699f675eb9e28738eaa.jpg",
+        "sift_keypoint_count": 14
+      },
+      {
+        "id": "12750",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/07/07c2155c863a8a72726ff6ec7977a136623da1f3e62b9bfc6be43267bd01b2b8.jpg",
+        "sift_keypoint_count": 12
+      },
+      {
+        "id": "12758",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/11/1187f598442f599fd9c7b0926815ccac0bbf6bf02a678bdcd8e7a25d265236ea.jpg",
+        "sift_keypoint_count": 1
+      },
+      {
+        "id": "12759",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/78/78f4870d4e543cf7b137577adaf5fc21e1c5bdaffcd17a0b34cc74676aeb6c98.jpg",
+        "sift_keypoint_count": 1
+      },
+      {
+        "id": "12761",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/98/986679093e1a66b0494ee1c3d67942c94f3801fc7b409abeaa19210d991f3a26.jpg",
+        "sift_keypoint_count": 5
+      },
+      {
+        "id": "12764",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/97/97be6f6375b047ccf96dd4b598f284e335120bf377662d2d29680f4eca9b702a.jpg",
+        "sift_keypoint_count": 3
+      },
+      {
+        "id": "12765",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/17/1781a419c27709853c10a752be50490f230c6bfde6109c94d919d6af1d23ca9c.jpg",
+        "sift_keypoint_count": 3
+      },
+      {
+        "id": "12766",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/04/0469e503b580cf1135d2dd4af903f05c00be16fe6bd2b323059facdc29a524b1.jpg",
+        "sift_keypoint_count": 1
+      },
+      {
+        "id": "12767",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/9c/9cebeb55db390a3cb75dc070a178b6799e1e8116c2a038ba5023a4323d6d4d2d.jpg",
+        "sift_keypoint_count": 1
+      },
+      {
+        "id": "12768",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/d3/d3f1fdc59fcd6afb5d27fc6479f3860d86d44668c22434c9d197c1aa5f261b79.jpg",
+        "sift_keypoint_count": 0
+      },
+      {
+        "id": "12769",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/dd/dd315dc98fa2eb88fb20b823f576338d9451b85a2a9bb2d7584b002da678b2c0.jpg",
+        "sift_keypoint_count": 10
+      },
+      {
+        "id": "12770",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/ed/eda1548df97571d11db10535a1fc5a9876c547bd9cd8e672dee063a37b2969f2.jpg",
+        "sift_keypoint_count": 13
+      },
+      {
+        "id": "12771",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/a3/a35fa8a45bb462f989e795a9b205b533668f35d26b3bd168cc168a7c22985c3f.jpg",
+        "sift_keypoint_count": 1
+      },
+      {
+        "id": "12772",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/e4/e45d289375f86fae7b76dae429dd51738d23f90e6d9a83f971bdbc2bb167abf1.jpg",
+        "sift_keypoint_count": 3
+      },
+      {
+        "id": "12777",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/1a/1a7d097324efdc69a5aeb6168fb5ec26cf114bd9d0bab46a6b76399ff6a21efc.jpg",
+        "sift_keypoint_count": 0
+      },
+      {
+        "id": "12778",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/11/115179bb2868d05eaf27ccdc5ce45e39f7f15660d9c04732f033414bc27d2001.jpg",
+        "sift_keypoint_count": 7
+      },
+      {
+        "id": "12779",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/31/318c03e9aa24d4ceec7b6e6fade529797eaca27bfa28d78f9040aac56942946f.jpg",
+        "sift_keypoint_count": 7
+      },
+      {
+        "id": "12781",
+        "corpus": "external",
+        "bucket": "external",
+        "member": "external/images/47/478398b8daf34be8ecd0b0aeb60e31147f2e626b176d09813367826121477c1a.jpg",
+        "sift_keypoint_count": 0
+      },
+      {
+        "id": "val_calib:14144:de60bb08efdfc4f3cded5bc77ba154040e6a16d5478d5afdac9e7c5313bb4e60",
+        "corpus": "hist_val_calib",
+        "bucket": "hist_val_calib",
+        "member": "data/images/15/159b253c60be0c1181852625565bd25ade0d85dd5dfcb510ea2dacbc3f170c52.jpg",
+        "sift_keypoint_count": 13
+      },
+      {
+        "id": "val_calib:14154:aa5604f0c52993f1cc532ff1f108327b021a162d9c2576242e95243e7f799d5e",
+        "corpus": "hist_val_calib",
+        "bucket": "hist_val_calib",
+        "member": "data/images/8a/8aba015e19ba1e570e4899f02351e0774c8ab6676da06ade4280780181070e03.jpg",
+        "sift_keypoint_count": 5
+      },
+      {
+        "id": "val_select:15193:e6aa1876316d86651b52260fb7b0452f91f967e9fc26ba9cdab2dcb3213e73dc",
+        "corpus": "hist_val_select",
+        "bucket": "hist_val_select",
+        "member": "data/images/64/643cc95c821be120b8f7dd7d2ae2f17d9a989e3ea1f6074d1aa92ec6c56b1790.jpg",
+        "sift_keypoint_count": 9
+      },
+      {
+        "id": "val_select:15417:0ba56880a5d36ff510302e2a34b0c66fd6bcfae1d7c215ad5cb2b24cd94e0014",
+        "corpus": "hist_val_select",
+        "bucket": "hist_val_select",
+        "member": "data/images/a2/a2bfe817e73b92d4428e3ff3cfcda140bd98b3629a57abb699acbe69ba19d053.jpg",
+        "sift_keypoint_count": 14
+      },
+      {
+        "id": "val_calib:17044:a7621ddafda5649e1673b7d5a8fa0785c7e4bce19d660c61a83d142ae6ebf32e",
+        "corpus": "hist_val_calib",
+        "bucket": "hist_val_calib",
+        "member": ".scratch/g2-leaf-v4-20261130/qa/hard_oos/accepted/F/F159_tom2024.png",
+        "sift_keypoint_count": 7
+      }
+    ],
+    "cand_total": 1255,
+    "cand_with_keypoints_count": 1255,
+    "cand_insufficient_sift_kp_count": 0,
+    "cand_zero_keypoint_count": 0,
+    "cand_zero_keypoint_ids": [],
+    "with_keypoints_all_evaluated": true,
+    "zero_kp_fallback_method": "orientation-aligned 8-orient dHash128<=10 AND aligned 64x64 grayscale NCC>=0.92",
+    "zero_kp_fallback_checked_pairs": 31375,
+    "zero_kp_fallback_hits": 0,
+    "zero_kp_fallback_complete": true
+  },
+  "protected_holdout_counts": {
+    "legacy": 2647,
+    "external": 460,
+    "plantdisease": 210,
+    "new_unseen_holdout": 211,
+    "ylcv_clean_holdout": 15,
+    "slif": 21,
+    "rar": 229
+  },
+  "protected_holdout_total": 3793,
+  "historical_val_counts": {
+    "hist_val_select": 1506,
+    "hist_val_calib": 1501
+  },
+  "ref_id_set_equality": {
+    "external": true,
+    "hist_val_calib": true,
+    "hist_val_select": true,
+    "legacy": true,
+    "new_unseen_holdout": true,
+    "plantdisease": true,
+    "rar": true,
+    "slif": true,
+    "ylcv_clean_holdout": true
+  },
+  "all_ref_id_sets_equal": true,
+  "candidate_stage_id_set_equality": {
+    "byte_sha256_raw_and_cropped": true,
+    "pixel_hash": true,
+    "dhash128_8orient_le4": true,
+    "sift_ransac": true,
+    "cross_candidate_dedup": true
+  },
+  "all_candidate_stages_equal": true,
+  "candidate_rows_input": 1255,
+  "candidate_rows_dropped": 58,
+  "candidate_rows_accepted": 1197,
+  "component_ref_quarantined_count": 6,
+  "component_ref_quarantined": [
+    {
+      "candidate_id": "cand:0098:ucipm_tylcv_field:602b875a5677014e",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.001.jpg",
+      "reason": "connected_component_ref_collision:comp_3354",
+      "matched_corpus": "connected_component",
+      "matched_id": "3354"
+    },
+    {
+      "candidate_id": "cand:0099:ucipm_tylcv_field:8d73d60de761c83e",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.002.jpg",
+      "reason": "connected_component_ref_collision:comp_3354",
+      "matched_corpus": "connected_component",
+      "matched_id": "3354"
+    },
+    {
+      "candidate_id": "cand:0100:ucipm_tylcv_field:f2eb44c9aeca6f95",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.003.jpg",
+      "reason": "connected_component_ref_collision:comp_3354",
+      "matched_corpus": "connected_component",
+      "matched_id": "3354"
+    },
+    {
+      "candidate_id": "cand:0101:ucipm_tylcv_field:5050dde2836aa90b",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.004.jpg",
+      "reason": "connected_component_ref_collision:comp_3354",
+      "matched_corpus": "connected_component",
+      "matched_id": "3354"
+    },
+    {
+      "candidate_id": "cand:0102:ucipm_tylcv_field:81fc193a3b0cc212",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.005.jpg",
+      "reason": "connected_component_ref_collision:comp_3354",
+      "matched_corpus": "connected_component",
+      "matched_id": "3354"
+    },
+    {
+      "candidate_id": "cand:0103:ucipm_tylcv_field:6de39f557ed41a70",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.006.jpg",
+      "reason": "connected_component_ref_collision:comp_3354",
+      "matched_corpus": "connected_component",
+      "matched_id": "3354"
+    }
+  ],
+  "accepted_by_source": {
+    "agmmu_v1_extension": 21,
+    "agmmu_v1_sls": 49,
+    "deepweeds_field": 180,
+    "digigreen_ylcv_rem": 9,
+    "eppo_tylcv0_rem": 5,
+    "ict_designed": 91,
+    "inat_alternaria_eb": 76,
+    "inat_nontomato_leaf_spots": 153,
+    "inat_sls_new": 19,
+    "inat_solanaceae_weeds": 200,
+    "makerere_ibean_field": 79,
+    "shabrina_potato_field_2024": 177,
+    "tomatoyolo12_crops": 131,
+    "ucipm_tylcv_field": 3,
+    "us_extension_bs_galleries": 4
+  },
+  "dropped_by_category": {
+    "connected_component_ref_collision": 6,
+    "cross_candidate_duplicate": 50,
+    "holdout_collision": 2
+  },
+  "dropped_by_source": {
+    "agmmu_v1_extension": 1,
+    "agmmu_v1_sls": 2,
+    "ict_designed": 2,
+    "inat_alternaria_eb": 9,
+    "inat_nontomato_leaf_spots": 1,
+    "inat_sls_new": 1,
+    "makerere_ibean_field": 1,
+    "shabrina_potato_field_2024": 3,
+    "tomatoyolo12_crops": 29,
+    "ucipm_tylcv_field": 8,
+    "us_extension_bs_galleries": 1
+  },
+  "drop_details": [
+    {
+      "candidate_id": "cand:0026:us_extension_bs_galleries:c037298bca55093a",
+      "source": "us_extension_bs_galleries",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/us_extension_bs_galleries/wisc_2.jpg",
+      "reason": "holdout_collision:rar:sift_ransac_geometry",
+      "matched_corpus": "rar",
+      "matched_id": "12859"
+    },
+    {
+      "candidate_id": "cand:0104:ucipm_tylcv_field:12ab6711e50258be",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.007.jpg",
+      "reason": "holdout_collision:rar:sift_ransac_geometry",
+      "matched_corpus": "rar",
+      "matched_id": "13065"
+    },
+    {
+      "candidate_id": "cand:0020:agmmu_v1_extension:d678758e211b47b1",
+      "source": "agmmu_v1_extension",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/agmmu_v1_extension/870435_2.jpg",
+      "reason": "cross_candidate_duplicate:agmmu_v1_extension:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0019:agmmu_v1_extension:4bb5fffd6e860940"
+    },
+    {
+      "candidate_id": "cand:0057:agmmu_v1_sls:c1af3293d973dcd2",
+      "source": "agmmu_v1_sls",
+      "class_id": "septoria_leaf_spot",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/agmmu_v1_sls/806723_2.jpg",
+      "reason": "cross_candidate_duplicate:agmmu_v1_sls:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0056:agmmu_v1_sls:a65fde59c224f932"
+    },
+    {
+      "candidate_id": "cand:0060:agmmu_v1_sls:14627a34ce57397a",
+      "source": "agmmu_v1_sls",
+      "class_id": "septoria_leaf_spot",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/agmmu_v1_sls/806723_7.jpg",
+      "reason": "cross_candidate_duplicate:agmmu_v1_sls:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0059:agmmu_v1_sls:6f86dc02fa18e9f3"
+    },
+    {
+      "candidate_id": "cand:0088:inat_sls_new:642366ae398cbdcf",
+      "source": "inat_sls_new",
+      "class_id": "septoria_leaf_spot",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/inat_sls_new/inat_132367188_225404935.jpg",
+      "reason": "cross_candidate_duplicate:inat_sls_new:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0087:inat_sls_new:a7ad2b27e51ab3c3"
+    },
+    {
+      "candidate_id": "cand:0108:ucipm_tylcv_field:60d8da8df930810c",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.011.jpg",
+      "reason": "cross_candidate_duplicate:ucipm_tylcv_field:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0107:ucipm_tylcv_field:aa77b0365b2cc647"
+    },
+    {
+      "candidate_id": "cand:0124:inat_alternaria_eb:2f9b47a59b418e5f",
+      "source": "inat_alternaria_eb",
+      "class_id": "early_blight",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/inat_alternaria_eb/tom_375173434_685828583.jpg",
+      "reason": "cross_candidate_duplicate:inat_alternaria_eb:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0123:inat_alternaria_eb:56aa136769ac420f"
+    },
+    {
+      "candidate_id": "cand:0125:inat_alternaria_eb:df23c49418a3d87a",
+      "source": "inat_alternaria_eb",
+      "class_id": "early_blight",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/inat_alternaria_eb/tom_375173434_685828645.jpg",
+      "reason": "cross_candidate_duplicate:inat_alternaria_eb:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0123:inat_alternaria_eb:56aa136769ac420f"
+    },
+    {
+      "candidate_id": "cand:0159:inat_alternaria_eb:c3f86544f113d097",
+      "source": "inat_alternaria_eb",
+      "class_id": "early_blight",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/inat_alternaria_eb/sol_307609550_554862464.jpg",
+      "reason": "cross_candidate_duplicate:inat_alternaria_eb:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0158:inat_alternaria_eb:b404daf4e73e46f7"
+    },
+    {
+      "candidate_id": "cand:0162:inat_alternaria_eb:601cd38b2707ba88",
+      "source": "inat_alternaria_eb",
+      "class_id": "early_blight",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/inat_alternaria_eb/sol_296639588_534155728.jpg",
+      "reason": "cross_candidate_duplicate:inat_alternaria_eb:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0161:inat_alternaria_eb:e234da472de4fd42"
+    },
+    {
+      "candidate_id": "cand:0168:inat_alternaria_eb:d59dd541654c3860",
+      "source": "inat_alternaria_eb",
+      "class_id": "early_blight",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/inat_alternaria_eb/sol_251546948_450075768.jpg",
+      "reason": "cross_candidate_duplicate:inat_alternaria_eb:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0164:inat_alternaria_eb:1651ae337f5eabac"
+    },
+    {
+      "candidate_id": "cand:0178:inat_alternaria_eb:1d18073e83b5cc93",
+      "source": "inat_alternaria_eb",
+      "class_id": "early_blight",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/inat_alternaria_eb/sol_202179157_357229429.jpg",
+      "reason": "cross_candidate_duplicate:inat_alternaria_eb:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0176:inat_alternaria_eb:e5db780254035374"
+    },
+    {
+      "candidate_id": "cand:0193:inat_alternaria_eb:8432d35649df6c91",
+      "source": "inat_alternaria_eb",
+      "class_id": "early_blight",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/inat_alternaria_eb/sol_87641303_144516600.jpg",
+      "reason": "cross_candidate_duplicate:inat_alternaria_eb:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0192:inat_alternaria_eb:c810e79e1bea6aaf"
+    },
+    {
+      "candidate_id": "cand:0199:inat_alternaria_eb:96baf77430d04358",
+      "source": "inat_alternaria_eb",
+      "class_id": "early_blight",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/inat_alternaria_eb/sol_85165538_140082928.jpg",
+      "reason": "cross_candidate_duplicate:inat_alternaria_eb:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0197:inat_alternaria_eb:3656bc0b113c85d4"
+    },
+    {
+      "candidate_id": "cand:0205:inat_alternaria_eb:ae4bfee7ed7a509c",
+      "source": "inat_alternaria_eb",
+      "class_id": "early_blight",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/inat_alternaria_eb/sol_31267702_48923111.jpg",
+      "reason": "cross_candidate_duplicate:inat_alternaria_eb:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0204:inat_alternaria_eb:b346c653e6b36e3b"
+    },
+    {
+      "candidate_id": "cand:0242:shabrina_potato_field_2024:a20972a88879f29f",
+      "source": "shabrina_potato_field_2024",
+      "class_id": "not_tomato_leaf",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/shabrina_potato_field_2024/potato_bacteria_01540.jpg",
+      "reason": "cross_candidate_duplicate:shabrina_potato_field_2024:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0238:shabrina_potato_field_2024:60bebe787ffa2c64"
+    },
+    {
+      "candidate_id": "cand:0357:shabrina_potato_field_2024:7e33db58369891e6",
+      "source": "shabrina_potato_field_2024",
+      "class_id": "not_tomato_leaf",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/shabrina_potato_field_2024/potato_phytopthora_01000.jpg",
+      "reason": "cross_candidate_duplicate:shabrina_potato_field_2024:cross_candidate_byte_equal|exif_rgb_pixel_equal|orientation_dhash128_le4|sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0345:shabrina_potato_field_2024:7e33db58369891e6"
+    },
+    {
+      "candidate_id": "cand:0381:shabrina_potato_field_2024:1d0de2061b1e5e35",
+      "source": "shabrina_potato_field_2024",
+      "class_id": "not_tomato_leaf",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/shabrina_potato_field_2024/potato_phytopthora_01089.jpg",
+      "reason": "cross_candidate_duplicate:shabrina_potato_field_2024:cross_candidate_byte_equal|exif_rgb_pixel_equal|orientation_dhash128_le4|sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0372:shabrina_potato_field_2024:1d0de2061b1e5e35"
+    },
+    {
+      "candidate_id": "cand:0423:makerere_ibean_field:a3ea8e6dd3cf5f92",
+      "source": "makerere_ibean_field",
+      "class_id": "not_tomato_leaf",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/makerere_ibean_field/ibean_angular_leaf_spot_angular_leaf_spot_train.68.jpg",
+      "reason": "cross_candidate_duplicate:makerere_ibean_field:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0405:makerere_ibean_field:225049b0fc788e62"
+    },
+    {
+      "candidate_id": "cand:0558:inat_nontomato_leaf_spots:35c032f306fef19c",
+      "source": "inat_nontomato_leaf_spots",
+      "class_id": "not_tomato_leaf",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/inat_nontomato_leaf_spots/train_only/cercospora_capsici_407683188_749235843.jpg",
+      "reason": "cross_candidate_duplicate:inat_nontomato_leaf_spots:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:0557:inat_nontomato_leaf_spots:b11e0de710596ee0"
+    },
+    {
+      "candidate_id": "cand:1005:tomatoyolo12_crops:6f1a73dffb752c09",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0011.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1004:tomatoyolo12_crops:687cabe8bedac975"
+    },
+    {
+      "candidate_id": "cand:1057:tomatoyolo12_crops:f79b8bcb9829ef27",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0143.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1004:tomatoyolo12_crops:687cabe8bedac975"
+    },
+    {
+      "candidate_id": "cand:1061:tomatoyolo12_crops:baee41aea46ef053",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0148.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1004:tomatoyolo12_crops:687cabe8bedac975"
+    },
+    {
+      "candidate_id": "cand:1068:tomatoyolo12_crops:6d19e9132fda3b20",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0156.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1004:tomatoyolo12_crops:687cabe8bedac975"
+    },
+    {
+      "candidate_id": "cand:1072:tomatoyolo12_crops:248c64015f09170d",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0160.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1004:tomatoyolo12_crops:687cabe8bedac975"
+    },
+    {
+      "candidate_id": "cand:1079:tomatoyolo12_crops:36fd1f5ba2b63711",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0168.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1004:tomatoyolo12_crops:687cabe8bedac975"
+    },
+    {
+      "candidate_id": "cand:1058:tomatoyolo12_crops:e9a6205bd79ed811",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0144.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1006:tomatoyolo12_crops:393703a7f24e6c2e"
+    },
+    {
+      "candidate_id": "cand:1059:tomatoyolo12_crops:b5096103f8ab568a",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0145.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1007:tomatoyolo12_crops:984922c8d28de50d"
+    },
+    {
+      "candidate_id": "cand:1062:tomatoyolo12_crops:75d77f82544216f9",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0149.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1007:tomatoyolo12_crops:984922c8d28de50d"
+    },
+    {
+      "candidate_id": "cand:1071:tomatoyolo12_crops:01c341b37e8928b1",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0159.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1007:tomatoyolo12_crops:984922c8d28de50d"
+    },
+    {
+      "candidate_id": "cand:1074:tomatoyolo12_crops:8ce677c1dabdd849",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0162.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1007:tomatoyolo12_crops:984922c8d28de50d"
+    },
+    {
+      "candidate_id": "cand:1064:tomatoyolo12_crops:0476129965ae7e23",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0152.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1009:tomatoyolo12_crops:e8e9f5e229653bb4"
+    },
+    {
+      "candidate_id": "cand:1091:tomatoyolo12_crops:a3713ee200ee6054",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0184.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1010:tomatoyolo12_crops:a9c4ca1b919ce4fb"
+    },
+    {
+      "candidate_id": "cand:1018:tomatoyolo12_crops:ac805e86118352ae",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0032.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1017:tomatoyolo12_crops:006bbc3146e84ce6"
+    },
+    {
+      "candidate_id": "cand:1029:tomatoyolo12_crops:399444868ef4a6cd",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0086.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1027:tomatoyolo12_crops:46a4a19e2004daf1"
+    },
+    {
+      "candidate_id": "cand:1036:tomatoyolo12_crops:71fc8bdfc532b3b9",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0101.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1035:tomatoyolo12_crops:a5d1e99313a8ee38"
+    },
+    {
+      "candidate_id": "cand:1038:tomatoyolo12_crops:61735199f0102228",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0104.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1037:tomatoyolo12_crops:5aa4f2be07947085"
+    },
+    {
+      "candidate_id": "cand:1044:tomatoyolo12_crops:70a5fe6ff06b92ac",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0111.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1041:tomatoyolo12_crops:28a26ccdc6d98c20"
+    },
+    {
+      "candidate_id": "cand:1078:tomatoyolo12_crops:a1e5c393ca4fc762",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0167.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1067:tomatoyolo12_crops:885158b7be21f2ad"
+    },
+    {
+      "candidate_id": "cand:1082:tomatoyolo12_crops:a6101ae58f1d3a9e",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0171.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1067:tomatoyolo12_crops:885158b7be21f2ad"
+    },
+    {
+      "candidate_id": "cand:1083:tomatoyolo12_crops:409a83beeacfd710",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0172.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1075:tomatoyolo12_crops:836cf01afdf9adbc"
+    },
+    {
+      "candidate_id": "cand:1087:tomatoyolo12_crops:3a3cf04afbe1d1c3",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0176.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1075:tomatoyolo12_crops:836cf01afdf9adbc"
+    },
+    {
+      "candidate_id": "cand:1080:tomatoyolo12_crops:8eda0c7a61c13a83",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0169.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1076:tomatoyolo12_crops:384b65c5f5cd9a89"
+    },
+    {
+      "candidate_id": "cand:1086:tomatoyolo12_crops:624977825df01364",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0175.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1081:tomatoyolo12_crops:8634c03d79e41a3f"
+    },
+    {
+      "candidate_id": "cand:1085:tomatoyolo12_crops:2eae7eb855dc46f3",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0174.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1084:tomatoyolo12_crops:960b19ec5a74d173"
+    },
+    {
+      "candidate_id": "cand:1095:tomatoyolo12_crops:d3b00a444b3eead9",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0188.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1092:tomatoyolo12_crops:0b04f7286721d120"
+    },
+    {
+      "candidate_id": "cand:1108:tomatoyolo12_crops:0351cbc18f5ed624",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0223.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1104:tomatoyolo12_crops:b2aa3d45af785657"
+    },
+    {
+      "candidate_id": "cand:1107:tomatoyolo12_crops:7a2b1a4dc492b997",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0222.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1106:tomatoyolo12_crops:df9d4e265b59d1fe"
+    },
+    {
+      "candidate_id": "cand:1124:tomatoyolo12_crops:b99ceed6a29454cd",
+      "source": "tomatoyolo12_crops",
+      "class_id": "bacterial_spot",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/bacterial_spot/tomatoyolo12_crops/tomatoyolo12_bacterial_spot_crop_0259.jpg",
+      "reason": "cross_candidate_duplicate:tomatoyolo12_crops:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1121:tomatoyolo12_crops:4443187f2ca6df18"
+    },
+    {
+      "candidate_id": "cand:1253:ict_designed:c4374136a0a6fa3b",
+      "source": "ict_designed",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/yellow_leaf_curl/ict_designed/ict_designed_yellow_leaf_curl_0098.jpg",
+      "reason": "cross_candidate_duplicate:ict_designed:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1171:ict_designed:8f6913e9520f3280"
+    },
+    {
+      "candidate_id": "cand:1250:ict_designed:17862b6f85738156",
+      "source": "ict_designed",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-research/roboflow_accepted/yellow_leaf_curl/ict_designed/ict_designed_yellow_leaf_curl_0095.jpg",
+      "reason": "cross_candidate_duplicate:ict_designed:sift_ransac_geometry",
+      "matched_corpus": "v4_1_candidate",
+      "matched_id": "cand:1225:ict_designed:30152b8b305b7dc9"
+    },
+    {
+      "candidate_id": "cand:0098:ucipm_tylcv_field:602b875a5677014e",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.001.jpg",
+      "reason": "connected_component_ref_collision:comp_3354",
+      "matched_corpus": "connected_component",
+      "matched_id": "3354"
+    },
+    {
+      "candidate_id": "cand:0099:ucipm_tylcv_field:8d73d60de761c83e",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.002.jpg",
+      "reason": "connected_component_ref_collision:comp_3354",
+      "matched_corpus": "connected_component",
+      "matched_id": "3354"
+    },
+    {
+      "candidate_id": "cand:0100:ucipm_tylcv_field:f2eb44c9aeca6f95",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.003.jpg",
+      "reason": "connected_component_ref_collision:comp_3354",
+      "matched_corpus": "connected_component",
+      "matched_id": "3354"
+    },
+    {
+      "candidate_id": "cand:0101:ucipm_tylcv_field:5050dde2836aa90b",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.004.jpg",
+      "reason": "connected_component_ref_collision:comp_3354",
+      "matched_corpus": "connected_component",
+      "matched_id": "3354"
+    },
+    {
+      "candidate_id": "cand:0102:ucipm_tylcv_field:81fc193a3b0cc212",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.005.jpg",
+      "reason": "connected_component_ref_collision:comp_3354",
+      "matched_corpus": "connected_component",
+      "matched_id": "3354"
+    },
+    {
+      "candidate_id": "cand:0103:ucipm_tylcv_field:6de39f557ed41a70",
+      "source": "ucipm_tylcv_field",
+      "class_id": "yellow_leaf_curl",
+      "path": ".scratch/g2-leaf-v4-1-20261201/staged_wave2/ucipm_tylcv_field/D-TO-TYLV-FO.006.jpg",
+      "reason": "connected_component_ref_collision:comp_3354",
+      "matched_corpus": "connected_component",
+      "matched_id": "3354"
+    }
+  ],
+  "sift_ref_candidate_pairs_checked": 256,
+  "sift_ref_pairs_found": 2,
+  "sift_cross_candidate_pairs_checked": 2423,
+  "sift_cross_pairs_found": 78,
+  "total_pairs": 80,
+  "pair_methods": {
+    "sift_ransac_geometry": 80,
+    "cross_candidate_byte_equal": 2,
+    "exif_rgb_pixel_equal": 2,
+    "orientation_dhash128_le4": 2
+  },
+  "remaining_holdout_collisions_on_accepted": 0,
+  "remaining_hist_val_collisions_on_accepted": 0,
+  "remaining_component_ref_collisions_on_accepted": 0,
+  "ZERO_HOLDOUT_COLLISIONS": true,
+  "MISSING_ATTRIBUTION": 0,
+  "hard_blocks_enforced": {
+    "eppo_ids": [
+      "10213",
+      "10607",
+      "10609",
+      "10611",
+      "15974",
+      "15975",
+      "5146",
+      "5147",
+      "5149"
+    ],
+    "digigreen_files": [
+      "00633.jpg",
+      "00744.jpg"
+    ],
+    "inat_obs_ids": [
+      "29766425",
+      "74376904"
+    ]
+  },
+  "orientations": [
+    "identity",
+    "flip_lr",
+    "flip_tb",
+    "rotate_90",
+    "rotate_180",
+    "rotate_270",
+    "transpose",
+    "transverse"
+  ],
+  "dhash_max_distance": 4
+}

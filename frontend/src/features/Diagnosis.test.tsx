@@ -35,7 +35,7 @@ it('shows the exact nonzero file size and layout-independent instructions', asyn
   render(<Diagnosis api={api()} />);
   expect(screen.getByText('Chọn ảnh rồi bấm Nhận diện. Kết quả và thông tin chăm sóc có nguồn sẽ xuất hiện tại đây.')).toBeVisible();
   await userEvent.upload(screen.getByLabelText('Chọn ảnh lá'), newFile());
-  expect(screen.getByText('9 byte')).toBeVisible();
+  expect(screen.getByText('9 B')).toBeVisible();
 });
 
 it('requires an image, announces loading, and maps the returned card name', async () => {
@@ -52,8 +52,8 @@ it('requires an image, announces loading, and maps the returned card name', asyn
   expect(screen.getByRole('status')).toHaveTextContent('Đang nhận diện');
   await act(async () => { pending.resolve(prediction); });
   expect(await screen.findByRole('heading', { name: 'Lá khỏe theo nhãn dữ liệu' })).toBeVisible();
-  expect(screen.getByRole('region', { name: 'Thông tin chăm sóc' })).toBeVisible();
-  expect(screen.getByText('Điểm mô hình')).toBeVisible();
+  expect(screen.getByRole('region', { name: /^Thông tin chăm sóc/ })).toBeVisible();
+  expect(screen.getByText(/^Điểm mô hình cho nhãn này: /)).toBeVisible();
   expect(screen.getByText('Thông tin tham khảo đã đối chiếu tài liệu; chưa thẩm định chuyên môn tại địa phương')).toBeVisible();
   expect(client.care).toHaveBeenCalledWith('healthy', expect.any(AbortSignal));
 });
@@ -66,7 +66,7 @@ it('shows uncertain status without requesting or rendering care', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Nhận diện' }));
   expect(await screen.findByRole('heading', { name: 'Chưa đủ cơ sở xác định' })).toBeVisible();
   expect(client.care).not.toHaveBeenCalled();
-  expect(screen.queryByRole('region', { name: 'Thông tin chăm sóc' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: /^Thông tin chăm sóc/ })).not.toBeInTheDocument();
 });
 
 it.each(['prediction', 'care'] as const)('ignores an old %s after selecting another image', async (stage) => {
@@ -87,7 +87,7 @@ it.each(['prediction', 'care'] as const)('ignores an old %s after selecting anot
     oldCare.resolve({ ...card, class_id: 'early_blight', name_vi: 'Đốm vòng' });
   });
   expect(screen.queryByText('Đốm vòng')).not.toBeInTheDocument();
-  expect(screen.queryByRole('region', { name: 'Thông tin chăm sóc' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: /^Thông tin chăm sóc/ })).not.toBeInTheDocument();
   expect(revoke).toHaveBeenCalledWith('blob:test-1');
   await userEvent.click(screen.getByRole('button', { name: 'Nhận diện' }));
   expect(await screen.findByRole('heading', { name: 'Lá khỏe theo nhãn dữ liệu' })).toBeVisible();
@@ -124,7 +124,7 @@ it.each([[413, 'payload_too_large'], [503, 'model_unavailable'], [500, 'internal
   await userEvent.upload(screen.getByLabelText('Chọn ảnh lá'), newFile());
   await userEvent.click(screen.getByRole('button', { name: 'Nhận diện' }));
   expect(await screen.findByRole('alert')).not.toBeEmptyDOMElement();
-  expect(screen.queryByRole('region', { name: 'Thông tin chăm sóc' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: /^Thông tin chăm sóc/ })).not.toBeInTheDocument();
 });
 
 it('rejects unsupported or oversized input before calling the API', async () => {
@@ -137,6 +137,23 @@ it('rejects unsupported or oversized input before calling the API', async () => 
   fireEvent.change(input, { target: { files: [large] } });
   expect(screen.getByRole('alert')).toHaveTextContent('10 MB');
   expect(client.predict).not.toHaveBeenCalled();
+});
+
+it('keeps the current image and result when a rejected file or a cancelled picker follows', async () => {
+  render(<Diagnosis api={api()} />);
+  const input = screen.getByLabelText('Chọn ảnh lá');
+  await userEvent.upload(input, newFile());
+  await userEvent.click(screen.getByRole('button', { name: 'Nhận diện' }));
+  expect(await screen.findByRole('heading', { name: 'Lá khỏe theo nhãn dữ liệu' })).toBeVisible();
+  expect(screen.getByRole('status')).toHaveTextContent('Đã có kết quả: Lá khỏe theo nhãn dữ liệu.');
+  fireEvent.change(input, { target: { files: [] } });
+  fireEvent.change(input, { target: { files: [new File(['x'], 'notes.txt', { type: 'text/plain' })] } });
+  expect(screen.getByRole('alert')).toHaveTextContent('Tệp “notes.txt” không phải ảnh JPEG hoặc PNG.');
+  expect(screen.getByRole('status')).toHaveTextContent('Chưa thể tiếp tục. Xem thông báo lỗi.');
+  expect(screen.getByAltText('Ảnh lá đã chọn')).toHaveAttribute('src', 'blob:test-1');
+  expect(screen.getByRole('heading', { name: 'Lá khỏe theo nhãn dữ liệu' })).toBeVisible();
+  expect(screen.getByRole('region', { name: /^Thông tin chăm sóc/ })).toBeVisible();
+  expect(revoke).not.toHaveBeenCalled();
 });
 
 it('shows source, geographic limits, review date, and opens the external bridge', async () => {
@@ -180,5 +197,5 @@ it('reports care lookup failure without stale care content', async () => {
   await userEvent.upload(screen.getByLabelText('Chọn ảnh lá'), newFile());
   await userEvent.click(screen.getByRole('button', { name: 'Nhận diện' }));
   expect(await screen.findByRole('alert')).toHaveTextContent('thẻ chăm sóc');
-  expect(screen.queryByRole('region', { name: 'Thông tin chăm sóc' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: /^Thông tin chăm sóc/ })).not.toBeInTheDocument();
 });

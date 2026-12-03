@@ -320,7 +320,15 @@ class GapOnlyHead(nn.Module):
 class _MixStyle(nn.Module):
     """Parameter-free channel feature-statistics mixing active only during training."""
 
-    def __init__(self, p: float = 0.35, alpha: float = 0.1, eps: float = 1e-6) -> None:
+    def __init__(
+        self,
+        p: float = 0.35,
+        alpha: float = 0.1,
+        eps: float = 1e-6,
+        *,
+        enabled: bool = True,
+        cross_domain: bool = False,
+    ) -> None:
         super().__init__()
         if isinstance(p, bool) or not math.isfinite(p) or not (0.0 <= p <= 1.0):
             raise ValueError("mixstyle_p must be finite within [0, 1]")
@@ -331,9 +339,13 @@ class _MixStyle(nn.Module):
         self.p = float(p)
         self.alpha = float(alpha)
         self.eps = float(eps)
+        self.enabled = bool(enabled)
+        self.cross_domain = bool(cross_domain)
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        if not self.training or self.p <= 0.0 or x.size(0) < 2:
+    def forward(
+        self, x: torch.Tensor, domain_ids: torch.Tensor | None = None
+    ) -> torch.Tensor:
+        if not self.enabled or not self.training or self.p <= 0.0 or x.size(0) < 2:
             return x
         if float(torch.rand((), device="cpu").item()) >= self.p:
             return x
@@ -350,7 +362,20 @@ class _MixStyle(nn.Module):
                 (batch, 1, 1, 1)
             )
             lmda = lmda.to(device=x_fp32.device, dtype=x_fp32.dtype)
-            perm = torch.randperm(batch, device=x_fp32.device)
+            if self.cross_domain and domain_ids is not None:
+                if domain_ids.ndim != 1 or domain_ids.size(0) != batch:
+                    raise ValueError(
+                        "domain_ids must be a 1D tensor matching batch size"
+                    )
+                dom = domain_ids.detach().to(device=x_fp32.device)
+                diff_mask = dom.unsqueeze(1) != dom.unsqueeze(0)
+                perm = (
+                    torch.multinomial(diff_mask.to(dtype=torch.float32), 1).squeeze(1)
+                    if bool(diff_mask.any(dim=1).all())
+                    else torch.randperm(batch, device=x_fp32.device)
+                )
+            else:
+                perm = torch.randperm(batch, device=x_fp32.device)
             mu_mix = lmda * mu_det + (1.0 - lmda) * mu_det[perm]
             sig_mix = lmda * sig_det + (1.0 - lmda) * sig_det[perm]
             mixed: torch.Tensor = (x_normed * sig_mix + mu_mix).to(dtype=x.dtype)
@@ -373,6 +398,7 @@ class SpatialBiGruClassifier(nn.Module):
         mixstyle: bool = False,
         mixstyle_p: float = 0.35,
         mixstyle_alpha: float = 0.1,
+        mixstyle_cross_domain: bool = False,
     ) -> None:
         super().__init__()
         if architecture not in SUPPORTED_BACKBONES:
@@ -383,6 +409,8 @@ class SpatialBiGruClassifier(nn.Module):
             raise ValueError("use_gru_head must be bool")
         if type(mixstyle) is not bool:
             raise ValueError("mixstyle must be bool")
+        if type(mixstyle_cross_domain) is not bool:
+            raise ValueError("mixstyle_cross_domain must be bool")
         if mixstyle and not architecture.startswith("convnext"):
             raise ValueError("mixstyle is only supported for ConvNeXt backbones")
         self.architecture = architecture
@@ -390,7 +418,11 @@ class SpatialBiGruClassifier(nn.Module):
         self.freeze_bn_eval = freeze_bn_eval
         self.backbone = backbone
         self.mixstyle: _MixStyle | None = (
-            _MixStyle(p=mixstyle_p, alpha=mixstyle_alpha) if mixstyle else None
+            _MixStyle(
+                p=mixstyle_p, alpha=mixstyle_alpha, cross_domain=mixstyle_cross_domain
+            )
+            if mixstyle
+            else None
         )
 
         in_channels = _BACKBONE_CHANNELS[architecture]
@@ -417,7 +449,9 @@ class SpatialBiGruClassifier(nn.Module):
                     module.eval()
         return self
 
-    def extract_features(self, pixels: torch.Tensor) -> torch.Tensor:
+    def extract_features(
+        self, pixels: torch.Tensor, domain_ids: torch.Tensor | None = None
+    ) -> torch.Tensor:
         if self.architecture == "resnet50":
             b: Any = self.backbone
             x = b.conv1(pixels)
@@ -434,20 +468,24 @@ class SpatialBiGruClassifier(nn.Module):
             for idx, layer in enumerate(self.backbone.features):  # type: ignore[arg-type]
                 x = layer(x)
                 if idx in (1, 3):
-                    x = self.mixstyle(x)
+                    x = self.mixstyle(x, domain_ids=domain_ids)
             out_cx: torch.Tensor = x
             return out_cx
         features_fn: Any = self.backbone.features
         result: torch.Tensor = features_fn(pixels)
         return result
 
-    def encode_image(self, pixels: torch.Tensor) -> torch.Tensor:
-        features = self.extract_features(pixels)
+    def encode_image(
+        self, pixels: torch.Tensor, domain_ids: torch.Tensor | None = None
+    ) -> torch.Tensor:
+        features = self.extract_features(pixels, domain_ids=domain_ids)
         emb: torch.Tensor = self.head(features)
         return emb
 
-    def forward(self, pixels: torch.Tensor) -> torch.Tensor:
-        emb = self.encode_image(pixels)
+    def forward(
+        self, pixels: torch.Tensor, domain_ids: torch.Tensor | None = None
+    ) -> torch.Tensor:
+        emb = self.encode_image(pixels, domain_ids=domain_ids)
         with torch.amp.autocast(emb.device.type, enabled=False):
             logits: torch.Tensor = self.classifier(emb.float())
             return logits
@@ -541,21 +579,31 @@ def build_cnn_gru_model(
     proj_dim: int = 512,
     pretrained_weights: str | None = None,
     convnext_checkpoint: Path | None = None,
+    init_checkpoint: Path | None = None,
     stochastic_depth_prob: float | None = None,
     freeze_bn_eval: bool = True,
     mixstyle: bool = False,
     mixstyle_p: float = 0.35,
     mixstyle_alpha: float = 0.1,
+    mixstyle_cross_domain: bool = False,
 ) -> SpatialBiGruClassifier:
     """Build a torchvision CNN + SpatialBiGRU (or GAP ablation) classifier."""
     if architecture not in SUPPORTED_BACKBONES:
         raise ValueError("unsupported architecture")
     if type(class_count) is not int or class_count <= 0:
         raise ValueError("class_count must be a positive integer")
+    if init_checkpoint is not None and (
+        pretrained_weights is not None or convnext_checkpoint is not None
+    ):
+        raise ValueError(
+            "init_checkpoint cannot be combined with pretrained_weights or convnext_checkpoint"
+        )
     if convnext_checkpoint is not None and not architecture.startswith("convnext"):
         raise ValueError("convnext_checkpoint is only supported for ConvNeXt backbones")
     if type(mixstyle) is not bool:
         raise ValueError("mixstyle must be bool")
+    if type(mixstyle_cross_domain) is not bool:
+        raise ValueError("mixstyle_cross_domain must be bool")
     if mixstyle and not architecture.startswith("convnext"):
         raise ValueError("mixstyle is only supported for ConvNeXt backbones")
 
@@ -615,8 +663,29 @@ def build_cnn_gru_model(
         mixstyle=mixstyle,
         mixstyle_p=mixstyle_p,
         mixstyle_alpha=mixstyle_alpha,
+        mixstyle_cross_domain=mixstyle_cross_domain,
     )
     if convnext_gap_norm_state is not None:
         gap_norm: Any = model.head.gap_norm
         gap_norm.load_state_dict(convnext_gap_norm_state, strict=True)
+    if init_checkpoint is not None:
+        state = _load_state_file(init_checkpoint)
+        expected = model.state_dict()
+        if state.keys() != expected.keys():
+            missing = len(expected.keys() - state.keys())
+            unexpected = len(state.keys() - expected.keys())
+            raise ValueError(
+                f"init_checkpoint keys mismatch model state_dict "
+                f"(missing={missing}, unexpected={unexpected})"
+            )
+        for key, expected_tensor in expected.items():
+            tensor = state[key]
+            if tensor.shape != expected_tensor.shape:
+                raise ValueError(
+                    f"init_checkpoint tensor shape mismatch for {key}: "
+                    f"got {tuple(tensor.shape)}, expected {tuple(expected_tensor.shape)}"
+                )
+            if not bool(torch.isfinite(tensor).all()):
+                raise ValueError(f"init_checkpoint tensor is not finite: {key}")
+        model.load_state_dict(state, strict=True)
     return model

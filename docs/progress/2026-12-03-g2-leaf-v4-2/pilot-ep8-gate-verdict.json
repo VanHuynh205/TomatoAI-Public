@@ -1,0 +1,2817 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-03T06:31:51.881467+00:00",
+  "verdict": "NO_GO",
+  "replay_mode": false,
+  "expected_epoch": 8,
+  "manifest_sha256": "b5f209abafe3a68403d5684fa777f2dc8fa90a365eb4c5aad1544dd2b6deaff6",
+  "fresh_manifest_sha256": "2e0bf4a99d3a0c22341d5a9108a70391dc23ff7a7f41dda5776b5077afab75b5",
+  "checkpoints": {
+    "control": {
+      "experiment": "G2_v4_2_ctrl_v4base",
+      "epoch": 8,
+      "checkpoint_sha256": "73807df86e471d01b2f3e75bf6f0ab65e07887efb64c5e0d4d1f9bb56fa65acf"
+    },
+    "treatment": {
+      "experiment": "G2_v4_2_treat_bs_loss",
+      "epoch": 8,
+      "checkpoint_sha256": "797ad20dc292ec28adf14557bd8cc9e9968609455d70fc47291d64b05fed6091"
+    }
+  },
+  "eval_protocol": {
+    "tta": "2view_hflip_fp32",
+    "variant": "ema_model",
+    "expected_epoch": 8,
+    "s_select_version": "v3",
+    "classes": [
+      "bacterial_spot",
+      "early_blight",
+      "late_blight",
+      "leaf_mold",
+      "septoria_leaf_spot",
+      "spider_mites",
+      "yellow_leaf_curl",
+      "healthy",
+      "not_tomato_leaf"
+    ]
+  },
+  "manifests": {
+    "train_val_calib": {
+      "path": ".scratch/g2-leaf-v4-2-20261203/manifests/train-val-calib-v4-2.csv",
+      "sha256": "b5f209abafe3a68403d5684fa777f2dc8fa90a365eb4c5aad1544dd2b6deaff6"
+    },
+    "eval_fresh_supp": {
+      "path": ".scratch/g2-leaf-v4-2-20261203/manifests/eval-fresh-v4-2-supp.csv",
+      "sha256": "2e0bf4a99d3a0c22341d5a9108a70391dc23ff7a7f41dda5776b5077afab75b5"
+    }
+  },
+  "control": {
+    "checkpoint_meta": {
+      "checkpoint": ".scratch/g2-leaf-v4-2-20261203/pilot-ep8/G2_v4_2_ctrl_v4base/last.pt",
+      "checkpoint_sha256": "73807df86e471d01b2f3e75bf6f0ab65e07887efb64c5e0d4d1f9bb56fa65acf",
+      "epoch": 8,
+      "ema_updates": 899,
+      "variant": "ema_model",
+      "architecture": "convnext_tiny",
+      "input_size": 384,
+      "run": {
+        "hard_pairs": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "hard_pair_weights": null,
+        "hard_pair_reduction": null,
+        "hard_pair_weight": 0.08,
+        "manifest_sha256": "b5f209abafe3a68403d5684fa777f2dc8fa90a365eb4c5aad1544dd2b6deaff6"
+      }
+    },
+    "val_select": {
+      "total_rows": 1493,
+      "nonlab_tomato_rows": 873,
+      "metrics": {
+        "s_select": 0.6810504236934722,
+        "source_macro_f1_nonlab": 0.6086227966495249,
+        "nonlab_class_macro_f1": 0.6386459843297586,
+        "tomato_macro_f1": 0.8090573735729175,
+        "recall_nonlab_healthy": 0.9702127659574468,
+        "precision_nonlab_bs": 0.22727272727272727,
+        "recall_nonlab_bs": 0.1724137931034483,
+        "f1_nonlab_bs": 0.19607843137254902,
+        "support_nonlab_bs": 29,
+        "precision_nonlab_eb": 0.7125,
+        "recall_nonlab_eb": 0.6705882352941176,
+        "f1_nonlab_eb": 0.6909090909090909,
+        "support_nonlab_eb": 170,
+        "tp_nonlab_eb": 114,
+        "fp_nonlab_eb": 46,
+        "fn_nonlab_eb": 56,
+        "pred_nonlab_eb": 160,
+        "recall_negative": 0.8971428571428571
+      },
+      "nonlab_bs_confusion": {
+        "support": 29,
+        "pred_count": 22,
+        "tp": 5,
+        "fp": 17,
+        "fn": 24,
+        "precision": 0.22727272727272727,
+        "recall": 0.1724137931034483,
+        "f1": 0.19607843137254902,
+        "pred_dist": {
+          "bacterial_spot": 5,
+          "septoria_leaf_spot": 7,
+          "healthy": 3,
+          "yellow_leaf_curl": 2,
+          "early_blight": 7,
+          "late_blight": 4,
+          "leaf_mold": 1
+        },
+        "per_source": {
+          "agmmu_v1_extension": {
+            "nonlab_tomato_rows": 21,
+            "support": 21,
+            "pred_count": 3,
+            "tp": 3,
+            "fp": 0,
+            "fn": 18,
+            "recall": 0.142857,
+            "precision": 1.0,
+            "pred_dist": {
+              "yellow_leaf_curl": 2,
+              "septoria_leaf_spot": 5,
+              "bacterial_spot": 3,
+              "early_blight": 6,
+              "late_blight": 4,
+              "healthy": 1
+            }
+          },
+          "agmmu_v1_sls": {
+            "nonlab_tomato_rows": 12,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "bapari_2025_v1": {
+            "nonlab_tomato_rows": 161,
+            "support": 0,
+            "pred_count": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "recall": null,
+            "precision": 0.0,
+            "pred_dist": {}
+          },
+          "fieldplant_v11": {
+            "nonlab_tomato_rows": 37,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "ghana_ccmt": {
+            "nonlab_tomato_rows": 217,
+            "support": 0,
+            "pred_count": 3,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "recall": null,
+            "precision": 0.0,
+            "pred_dist": {}
+          },
+          "imtiaz": {
+            "nonlab_tomato_rows": 40,
+            "support": 0,
+            "pred_count": 3,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "recall": null,
+            "precision": 0.0,
+            "pred_dist": {}
+          },
+          "inat_alternaria_eb": {
+            "nonlab_tomato_rows": 15,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "inat_sls_new": {
+            "nonlab_tomato_rows": 5,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "lb_inat_group_a": {
+            "nonlab_tomato_rows": 4,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "lb_wikimedia_expanded": {
+            "nonlab_tomato_rows": 2,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "plantcity": {
+            "nonlab_tomato_rows": 280,
+            "support": 0,
+            "pred_count": 6,
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "recall": null,
+            "precision": 0.0,
+            "pred_dist": {}
+          },
+          "plantdoc": {
+            "nonlab_tomato_rows": 41,
+            "support": 4,
+            "pred_count": 4,
+            "tp": 1,
+            "fp": 3,
+            "fn": 3,
+            "recall": 0.25,
+            "precision": 0.25,
+            "pred_dist": {
+              "bacterial_spot": 1,
+              "septoria_leaf_spot": 2,
+              "healthy": 1
+            }
+          },
+          "plantseg_v7": {
+            "nonlab_tomato_rows": 28,
+            "support": 0,
+            "pred_count": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "recall": null,
+            "precision": 0.0,
+            "pred_dist": {}
+          },
+          "sls_inat_ccbync": {
+            "nonlab_tomato_rows": 3,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "ucipm_tylcv_field": {
+            "nonlab_tomato_rows": 3,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "us_extension_bs_galleries": {
+            "nonlab_tomato_rows": 4,
+            "support": 4,
+            "pred_count": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "recall": 0.25,
+            "precision": 1.0,
+            "pred_dist": {
+              "healthy": 1,
+              "leaf_mold": 1,
+              "bacterial_spot": 1,
+              "early_blight": 1
+            }
+          }
+        }
+      },
+      "per_class_all": {
+        "bacterial_spot": {
+          "support": 84,
+          "pred_count": 92,
+          "tp": 60,
+          "fp": 32,
+          "fn": 24,
+          "accuracy": 0.7142857142857143,
+          "precision": 0.6521739130434783,
+          "recall": 0.7142857142857143,
+          "f1": 0.6818181818181818,
+          "pred_dist": {
+            "bacterial_spot": 60,
+            "septoria_leaf_spot": 7,
+            "healthy": 3,
+            "yellow_leaf_curl": 2,
+            "early_blight": 7,
+            "late_blight": 4,
+            "leaf_mold": 1
+          }
+        },
+        "early_blight": {
+          "support": 226,
+          "pred_count": 206,
+          "tp": 155,
+          "fp": 51,
+          "fn": 71,
+          "accuracy": 0.6858407079646017,
+          "precision": 0.7524271844660194,
+          "recall": 0.6858407079646017,
+          "f1": 0.7175925925925926,
+          "pred_dist": {
+            "early_blight": 155,
+            "bacterial_spot": 13,
+            "late_blight": 34,
+            "leaf_mold": 8,
+            "septoria_leaf_spot": 14,
+            "not_tomato_leaf": 2
+          }
+        },
+        "late_blight": {
+          "support": 91,
+          "pred_count": 143,
+          "tp": 77,
+          "fp": 66,
+          "fn": 14,
+          "accuracy": 0.8461538461538461,
+          "precision": 0.5384615384615384,
+          "recall": 0.8461538461538461,
+          "f1": 0.6581196581196581,
+          "pred_dist": {
+            "yellow_leaf_curl": 4,
+            "early_blight": 8,
+            "late_blight": 77,
+            "leaf_mold": 2
+          }
+        },
+        "leaf_mold": {
+          "support": 220,
+          "pred_count": 234,
+          "tp": 216,
+          "fp": 18,
+          "fn": 4,
+          "accuracy": 0.9818181818181818,
+          "precision": 0.9230769230769231,
+          "recall": 0.9818181818181818,
+          "f1": 0.9515418502202643,
+          "pred_dist": {
+            "leaf_mold": 216,
+            "septoria_leaf_spot": 2,
+            "late_blight": 2
+          }
+        },
+        "septoria_leaf_spot": {
+          "support": 221,
+          "pred_count": 192,
+          "tp": 166,
+          "fp": 26,
+          "fn": 55,
+          "accuracy": 0.751131221719457,
+          "precision": 0.8645833333333334,
+          "recall": 0.751131221719457,
+          "f1": 0.8038740920096852,
+          "pred_dist": {
+            "early_blight": 21,
+            "bacterial_spot": 10,
+            "late_blight": 12,
+            "leaf_mold": 6,
+            "septoria_leaf_spot": 166,
+            "healthy": 4,
+            "not_tomato_leaf": 2
+          }
+        },
+        "spider_mites": {
+          "support": 55,
+          "pred_count": 57,
+          "tp": 55,
+          "fp": 2,
+          "fn": 0,
+          "accuracy": 1.0,
+          "precision": 0.9649122807017544,
+          "recall": 1.0,
+          "f1": 0.9821428571428571,
+          "pred_dist": {
+            "spider_mites": 55
+          }
+        },
+        "yellow_leaf_curl": {
+          "support": 130,
+          "pred_count": 90,
+          "tp": 83,
+          "fp": 7,
+          "fn": 47,
+          "accuracy": 0.6384615384615384,
+          "precision": 0.9222222222222223,
+          "recall": 0.6384615384615384,
+          "f1": 0.7545454545454545,
+          "pred_dist": {
+            "yellow_leaf_curl": 83,
+            "spider_mites": 1,
+            "healthy": 28,
+            "early_blight": 13,
+            "late_blight": 5
+          }
+        },
+        "healthy": {
+          "support": 291,
+          "pred_count": 318,
+          "tp": 281,
+          "fp": 37,
+          "fn": 10,
+          "accuracy": 0.9656357388316151,
+          "precision": 0.8836477987421384,
+          "recall": 0.9656357388316151,
+          "f1": 0.922824302134647,
+          "pred_dist": {
+            "healthy": 281,
+            "late_blight": 6,
+            "yellow_leaf_curl": 1,
+            "bacterial_spot": 2,
+            "spider_mites": 1
+          }
+        },
+        "not_tomato_leaf": {
+          "support": 175,
+          "pred_count": 161,
+          "tp": 157,
+          "fp": 4,
+          "fn": 18,
+          "accuracy": 0.8971428571428571,
+          "precision": 0.9751552795031055,
+          "recall": 0.8971428571428571,
+          "f1": 0.9345238095238095,
+          "pred_dist": {
+            "not_tomato_leaf": 157,
+            "late_blight": 3,
+            "bacterial_spot": 7,
+            "septoria_leaf_spot": 3,
+            "early_blight": 2,
+            "leaf_mold": 1,
+            "healthy": 2
+          }
+        }
+      },
+      "per_class_nonlab": {
+        "bacterial_spot": {
+          "support": 29,
+          "pred_count": 22,
+          "tp": 5,
+          "fp": 17,
+          "fn": 24,
+          "accuracy": 0.1724137931034483,
+          "precision": 0.22727272727272727,
+          "recall": 0.1724137931034483,
+          "f1": 0.19607843137254902,
+          "pred_dist": {
+            "bacterial_spot": 5,
+            "septoria_leaf_spot": 7,
+            "healthy": 3,
+            "yellow_leaf_curl": 2,
+            "early_blight": 7,
+            "late_blight": 4,
+            "leaf_mold": 1
+          }
+        },
+        "early_blight": {
+          "support": 170,
+          "pred_count": 160,
+          "tp": 114,
+          "fp": 46,
+          "fn": 56,
+          "accuracy": 0.6705882352941176,
+          "precision": 0.7125,
+          "recall": 0.6705882352941176,
+          "f1": 0.6909090909090909,
+          "pred_dist": {
+            "early_blight": 114,
+            "bacterial_spot": 9,
+            "late_blight": 33,
+            "leaf_mold": 8,
+            "septoria_leaf_spot": 4,
+            "not_tomato_leaf": 2
+          }
+        },
+        "late_blight": {
+          "support": 35,
+          "pred_count": 87,
+          "tp": 26,
+          "fp": 61,
+          "fn": 9,
+          "accuracy": 0.7428571428571429,
+          "precision": 0.2988505747126437,
+          "recall": 0.7428571428571429,
+          "f1": 0.4262295081967213,
+          "pred_dist": {
+            "yellow_leaf_curl": 4,
+            "early_blight": 5,
+            "late_blight": 26
+          }
+        },
+        "leaf_mold": {
+          "support": 164,
+          "pred_count": 176,
+          "tp": 161,
+          "fp": 15,
+          "fn": 3,
+          "accuracy": 0.9817073170731707,
+          "precision": 0.9147727272727273,
+          "recall": 0.9817073170731707,
+          "f1": 0.9470588235294117,
+          "pred_dist": {
+            "leaf_mold": 161,
+            "septoria_leaf_spot": 1,
+            "late_blight": 2
+          }
+        },
+        "septoria_leaf_spot": {
+          "support": 166,
+          "pred_count": 126,
+          "tp": 114,
+          "fp": 12,
+          "fn": 52,
+          "accuracy": 0.6867469879518072,
+          "precision": 0.9047619047619048,
+          "recall": 0.6867469879518072,
+          "f1": 0.7808219178082192,
+          "pred_dist": {
+            "early_blight": 21,
+            "bacterial_spot": 8,
+            "late_blight": 11,
+            "leaf_mold": 6,
+            "septoria_leaf_spot": 114,
+            "healthy": 4,
+            "not_tomato_leaf": 2
+          }
+        },
+        "spider_mites": {
+          "support": 0,
+          "pred_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "pred_dist": {}
+        },
+        "yellow_leaf_curl": {
+          "support": 74,
+          "pred_count": 35,
+          "tp": 28,
+          "fp": 7,
+          "fn": 46,
+          "accuracy": 0.3783783783783784,
+          "precision": 0.8,
+          "recall": 0.3783783783783784,
+          "f1": 0.5137614678899083,
+          "pred_dist": {
+            "yellow_leaf_curl": 28,
+            "healthy": 28,
+            "early_blight": 13,
+            "late_blight": 5
+          }
+        },
+        "healthy": {
+          "support": 235,
+          "pred_count": 263,
+          "tp": 228,
+          "fp": 35,
+          "fn": 7,
+          "accuracy": 0.9702127659574468,
+          "precision": 0.8669201520912547,
+          "recall": 0.9702127659574468,
+          "f1": 0.9156626506024096,
+          "pred_dist": {
+            "healthy": 228,
+            "late_blight": 6,
+            "yellow_leaf_curl": 1
+          }
+        },
+        "not_tomato_leaf": {
+          "support": 0,
+          "pred_count": 4,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "pred_dist": {}
+        }
+      }
+    },
+    "eval_fresh_supp": {
+      "n": 342,
+      "all_accuracy": 0.6345029239766082,
+      "correct_all": 217,
+      "macro_f1": 0.41225159799773897,
+      "positive_n": 102,
+      "positive_correct": 50,
+      "positive_accuracy": 0.49019607843137253,
+      "negative_n": 240,
+      "negative_raw_tp": 167,
+      "negative_raw_recall": 0.6958333333333333,
+      "per_class": {
+        "bacterial_spot": {
+          "support": 16,
+          "pred_count": 18,
+          "tp": 2,
+          "fp": 16,
+          "fn": 14,
+          "accuracy": 0.125,
+          "precision": 0.1111111111111111,
+          "recall": 0.125,
+          "f1": 0.11764705882352941,
+          "pred_dist": {
+            "early_blight": 8,
+            "leaf_mold": 1,
+            "late_blight": 4,
+            "bacterial_spot": 2,
+            "septoria_leaf_spot": 1
+          }
+        },
+        "early_blight": {
+          "support": 14,
+          "pred_count": 27,
+          "tp": 3,
+          "fp": 24,
+          "fn": 11,
+          "accuracy": 0.21428571428571427,
+          "precision": 0.1111111111111111,
+          "recall": 0.21428571428571427,
+          "f1": 0.14634146341463414,
+          "pred_dist": {
+            "leaf_mold": 4,
+            "not_tomato_leaf": 3,
+            "early_blight": 3,
+            "septoria_leaf_spot": 1,
+            "bacterial_spot": 1,
+            "yellow_leaf_curl": 1,
+            "late_blight": 1
+          }
+        },
+        "late_blight": {
+          "support": 8,
+          "pred_count": 25,
+          "tp": 4,
+          "fp": 21,
+          "fn": 4,
+          "accuracy": 0.5,
+          "precision": 0.16,
+          "recall": 0.5,
+          "f1": 0.24242424242424243,
+          "pred_dist": {
+            "late_blight": 4,
+            "not_tomato_leaf": 2,
+            "early_blight": 2
+          }
+        },
+        "leaf_mold": {
+          "support": 41,
+          "pred_count": 43,
+          "tp": 29,
+          "fp": 14,
+          "fn": 12,
+          "accuracy": 0.7073170731707317,
+          "precision": 0.6744186046511628,
+          "recall": 0.7073170731707317,
+          "f1": 0.6904761904761905,
+          "pred_dist": {
+            "early_blight": 4,
+            "late_blight": 5,
+            "leaf_mold": 29,
+            "not_tomato_leaf": 1,
+            "bacterial_spot": 2
+          }
+        },
+        "septoria_leaf_spot": {
+          "support": 6,
+          "pred_count": 16,
+          "tp": 1,
+          "fp": 15,
+          "fn": 5,
+          "accuracy": 0.16666666666666666,
+          "precision": 0.0625,
+          "recall": 0.16666666666666666,
+          "f1": 0.09090909090909091,
+          "pred_dist": {
+            "early_blight": 4,
+            "septoria_leaf_spot": 1,
+            "leaf_mold": 1
+          }
+        },
+        "spider_mites": {
+          "support": 1,
+          "pred_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pred_dist": {
+            "spider_mites": 1
+          }
+        },
+        "yellow_leaf_curl": {
+          "support": 12,
+          "pred_count": 24,
+          "tp": 9,
+          "fp": 15,
+          "fn": 3,
+          "accuracy": 0.75,
+          "precision": 0.375,
+          "recall": 0.75,
+          "f1": 0.5,
+          "pred_dist": {
+            "not_tomato_leaf": 2,
+            "yellow_leaf_curl": 9,
+            "healthy": 1
+          }
+        },
+        "healthy": {
+          "support": 4,
+          "pred_count": 13,
+          "tp": 1,
+          "fp": 12,
+          "fn": 3,
+          "accuracy": 0.25,
+          "precision": 0.07692307692307693,
+          "recall": 0.25,
+          "f1": 0.11764705882352941,
+          "pred_dist": {
+            "healthy": 1,
+            "yellow_leaf_curl": 3
+          }
+        },
+        "not_tomato_leaf": {
+          "support": 240,
+          "pred_count": 175,
+          "tp": 167,
+          "fp": 8,
+          "fn": 73,
+          "accuracy": 0.6958333333333333,
+          "precision": 0.9542857142857143,
+          "recall": 0.6958333333333333,
+          "f1": 0.8048192771084337,
+          "pred_dist": {
+            "not_tomato_leaf": 167,
+            "healthy": 11,
+            "late_blight": 11,
+            "yellow_leaf_curl": 11,
+            "leaf_mold": 8,
+            "bacterial_spot": 13,
+            "septoria_leaf_spot": 13,
+            "early_blight": 6
+          }
+        }
+      },
+      "bacterial_spot_breakdown": {
+        "all_16": {
+          "n": 16,
+          "tp": 2,
+          "recall": 0.125,
+          "mean_bs_rank": 4.125,
+          "mean_bs_margin": -3.559854,
+          "mean_bs_margin_exact": -3.5598536268807948,
+          "by_source": {
+            "uc_ipm": 2,
+            "uf_ifas_edis": 4,
+            "bugwood_ipm": 10
+          },
+          "pred_dist": {
+            "bacterial_spot": 2,
+            "early_blight": 8,
+            "septoria_leaf_spot": 1,
+            "leaf_mold": 1,
+            "late_blight": 4
+          },
+          "per_image": [
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uc_ipm/bacterial_spot/01_bacterial_spot_D-TO-XCAM-FO_001.jpg",
+              "source": "uc_ipm",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "bacterial_spot",
+              "correct": true,
+              "bs_rank": 1,
+              "bs_margin": 0.32831,
+              "bs_logit": 2.90224,
+              "top1_logit": 2.90224,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uc_ipm/bacterial_spot/02_bacterial_spot_D-TO-XCAM-FO_002.jpg",
+              "source": "uc_ipm",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 3,
+              "bs_margin": -1.863458,
+              "bs_logit": 1.434251,
+              "top1_logit": 3.297709,
+              "top2_class": "not_tomato_leaf"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/002_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "bacterial_spot",
+              "correct": true,
+              "bs_rank": 1,
+              "bs_margin": 1.162049,
+              "bs_logit": 3.751881,
+              "top1_logit": 3.751881,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/003_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 3,
+              "bs_margin": -2.461629,
+              "bs_logit": 0.638332,
+              "top1_logit": 3.099961,
+              "top2_class": "septoria_leaf_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/004_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 2,
+              "bs_margin": -1.681133,
+              "bs_logit": 1.841037,
+              "top1_logit": 3.52217,
+              "top2_class": "bacterial_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/005_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "septoria_leaf_spot",
+              "correct": false,
+              "bs_rank": 2,
+              "bs_margin": -1.261772,
+              "bs_logit": 2.439678,
+              "top1_logit": 3.701451,
+              "top2_class": "bacterial_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/015_1568044.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 3,
+              "bs_margin": -3.365365,
+              "bs_logit": 1.011405,
+              "top1_logit": 4.37677,
+              "top2_class": "leaf_mold"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/027_5077054.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "leaf_mold",
+              "correct": false,
+              "bs_rank": 5,
+              "bs_margin": -4.096072,
+              "bs_logit": -0.066056,
+              "top1_logit": 4.030016,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/028_5077077.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 4,
+              "bs_margin": -3.058039,
+              "bs_logit": 1.116977,
+              "top1_logit": 4.175016,
+              "top2_class": "septoria_leaf_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/033_5260022.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 4,
+              "bs_margin": -4.547595,
+              "bs_logit": 0.459749,
+              "top1_logit": 5.007344,
+              "top2_class": "leaf_mold"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/034_5260023.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 4,
+              "bs_margin": -5.178017,
+              "bs_logit": -0.190578,
+              "top1_logit": 4.987439,
+              "top2_class": "late_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/035_5260024.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 5,
+              "bs_margin": -5.812852,
+              "bs_logit": -0.869034,
+              "top1_logit": 4.943818,
+              "top2_class": "late_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/038_5260027.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 9,
+              "bs_margin": -8.189573,
+              "bs_logit": -3.686241,
+              "top1_logit": 4.503332,
+              "top2_class": "leaf_mold"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/054_5360972.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 7,
+              "bs_margin": -5.160244,
+              "bs_logit": -1.963611,
+              "top1_logit": 3.196633,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/055_5360973.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 8,
+              "bs_margin": -6.17558,
+              "bs_logit": -1.946681,
+              "top1_logit": 4.228899,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/056_5360974.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 5,
+              "bs_margin": -5.596687,
+              "bs_logit": -0.642718,
+              "top1_logit": 4.953969,
+              "top2_class": "early_blight"
+            }
+          ]
+        },
+        "clean_zero_stamp": {
+          "n": 6,
+          "tp": 2,
+          "recall": 0.3333333333333333,
+          "mean_bs_rank": 2.0,
+          "mean_bs_margin": -0.962939,
+          "mean_bs_margin_exact": -0.9629388252894083,
+          "by_source": {
+            "uc_ipm": 2,
+            "uf_ifas_edis": 4
+          },
+          "pred_dist": {
+            "bacterial_spot": 2,
+            "early_blight": 3,
+            "septoria_leaf_spot": 1
+          },
+          "per_image": [
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uc_ipm/bacterial_spot/01_bacterial_spot_D-TO-XCAM-FO_001.jpg",
+              "source": "uc_ipm",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "bacterial_spot",
+              "correct": true,
+              "bs_rank": 1,
+              "bs_margin": 0.32831,
+              "bs_logit": 2.90224,
+              "top1_logit": 2.90224,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uc_ipm/bacterial_spot/02_bacterial_spot_D-TO-XCAM-FO_002.jpg",
+              "source": "uc_ipm",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 3,
+              "bs_margin": -1.863458,
+              "bs_logit": 1.434251,
+              "top1_logit": 3.297709,
+              "top2_class": "not_tomato_leaf"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/002_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "bacterial_spot",
+              "correct": true,
+              "bs_rank": 1,
+              "bs_margin": 1.162049,
+              "bs_logit": 3.751881,
+              "top1_logit": 3.751881,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/003_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 3,
+              "bs_margin": -2.461629,
+              "bs_logit": 0.638332,
+              "top1_logit": 3.099961,
+              "top2_class": "septoria_leaf_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/004_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 2,
+              "bs_margin": -1.681133,
+              "bs_logit": 1.841037,
+              "top1_logit": 3.52217,
+              "top2_class": "bacterial_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/005_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "septoria_leaf_spot",
+              "correct": false,
+              "bs_rank": 2,
+              "bs_margin": -1.261772,
+              "bs_logit": 2.439678,
+              "top1_logit": 3.701451,
+              "top2_class": "bacterial_spot"
+            }
+          ]
+        },
+        "corner_id_stamp": {
+          "n": 10,
+          "tp": 0,
+          "recall": 0.0,
+          "mean_bs_rank": 5.4,
+          "mean_bs_margin": -5.118002,
+          "mean_bs_margin_exact": -5.118002507835627,
+          "by_source": {
+            "bugwood_ipm": 10
+          },
+          "pred_dist": {
+            "early_blight": 5,
+            "leaf_mold": 1,
+            "late_blight": 4
+          },
+          "per_image": [
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/015_1568044.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 3,
+              "bs_margin": -3.365365,
+              "bs_logit": 1.011405,
+              "top1_logit": 4.37677,
+              "top2_class": "leaf_mold"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/027_5077054.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "leaf_mold",
+              "correct": false,
+              "bs_rank": 5,
+              "bs_margin": -4.096072,
+              "bs_logit": -0.066056,
+              "top1_logit": 4.030016,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/028_5077077.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 4,
+              "bs_margin": -3.058039,
+              "bs_logit": 1.116977,
+              "top1_logit": 4.175016,
+              "top2_class": "septoria_leaf_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/033_5260022.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 4,
+              "bs_margin": -4.547595,
+              "bs_logit": 0.459749,
+              "top1_logit": 5.007344,
+              "top2_class": "leaf_mold"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/034_5260023.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 4,
+              "bs_margin": -5.178017,
+              "bs_logit": -0.190578,
+              "top1_logit": 4.987439,
+              "top2_class": "late_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/035_5260024.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 5,
+              "bs_margin": -5.812852,
+              "bs_logit": -0.869034,
+              "top1_logit": 4.943818,
+              "top2_class": "late_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/038_5260027.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 9,
+              "bs_margin": -8.189573,
+              "bs_logit": -3.686241,
+              "top1_logit": 4.503332,
+              "top2_class": "leaf_mold"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/054_5360972.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 7,
+              "bs_margin": -5.160244,
+              "bs_logit": -1.963611,
+              "top1_logit": 3.196633,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/055_5360973.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 8,
+              "bs_margin": -6.17558,
+              "bs_logit": -1.946681,
+              "top1_logit": 4.228899,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/056_5360974.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 5,
+              "bs_margin": -5.596687,
+              "bs_logit": -0.642718,
+              "top1_logit": 4.953969,
+              "top2_class": "early_blight"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "treatment": {
+    "checkpoint_meta": {
+      "checkpoint": ".scratch/g2-leaf-v4-2-20261203/pilot-ep8/G2_v4_2_treat_bs_loss/last.pt",
+      "checkpoint_sha256": "797ad20dc292ec28adf14557bd8cc9e9968609455d70fc47291d64b05fed6091",
+      "epoch": 8,
+      "ema_updates": 900,
+      "variant": "ema_model",
+      "architecture": "convnext_tiny",
+      "input_size": 384,
+      "run": {
+        "hard_pairs": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "hard_pair_weights": [
+          0.12,
+          0.12,
+          0.2,
+          0.12,
+          0.12,
+          0.2,
+          0.12,
+          0.12,
+          0.12
+        ],
+        "hard_pair_reduction": "batch_mean",
+        "hard_pair_weight": 0.0,
+        "manifest_sha256": "b5f209abafe3a68403d5684fa777f2dc8fa90a365eb4c5aad1544dd2b6deaff6"
+      }
+    },
+    "val_select": {
+      "total_rows": 1493,
+      "nonlab_tomato_rows": 873,
+      "metrics": {
+        "s_select": 0.6825233550441281,
+        "source_macro_f1_nonlab": 0.6194743348102378,
+        "nonlab_class_macro_f1": 0.6339285803045868,
+        "tomato_macro_f1": 0.8075165278551891,
+        "recall_nonlab_healthy": 0.9702127659574468,
+        "precision_nonlab_bs": 0.23809523809523808,
+        "recall_nonlab_bs": 0.1724137931034483,
+        "f1_nonlab_bs": 0.2,
+        "support_nonlab_bs": 29,
+        "precision_nonlab_eb": 0.7142857142857143,
+        "recall_nonlab_eb": 0.6764705882352942,
+        "f1_nonlab_eb": 0.6948640483383686,
+        "support_nonlab_eb": 170,
+        "tp_nonlab_eb": 115,
+        "fp_nonlab_eb": 46,
+        "fn_nonlab_eb": 55,
+        "pred_nonlab_eb": 161,
+        "recall_negative": 0.9028571428571428
+      },
+      "nonlab_bs_confusion": {
+        "support": 29,
+        "pred_count": 21,
+        "tp": 5,
+        "fp": 16,
+        "fn": 24,
+        "precision": 0.23809523809523808,
+        "recall": 0.1724137931034483,
+        "f1": 0.2,
+        "pred_dist": {
+          "bacterial_spot": 5,
+          "septoria_leaf_spot": 7,
+          "healthy": 3,
+          "yellow_leaf_curl": 2,
+          "early_blight": 7,
+          "late_blight": 4,
+          "leaf_mold": 1
+        },
+        "per_source": {
+          "agmmu_v1_extension": {
+            "nonlab_tomato_rows": 21,
+            "support": 21,
+            "pred_count": 3,
+            "tp": 3,
+            "fp": 0,
+            "fn": 18,
+            "recall": 0.142857,
+            "precision": 1.0,
+            "pred_dist": {
+              "yellow_leaf_curl": 2,
+              "septoria_leaf_spot": 5,
+              "bacterial_spot": 3,
+              "early_blight": 6,
+              "late_blight": 4,
+              "healthy": 1
+            }
+          },
+          "agmmu_v1_sls": {
+            "nonlab_tomato_rows": 12,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "bapari_2025_v1": {
+            "nonlab_tomato_rows": 161,
+            "support": 0,
+            "pred_count": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "recall": null,
+            "precision": 0.0,
+            "pred_dist": {}
+          },
+          "fieldplant_v11": {
+            "nonlab_tomato_rows": 37,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "ghana_ccmt": {
+            "nonlab_tomato_rows": 217,
+            "support": 0,
+            "pred_count": 3,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "recall": null,
+            "precision": 0.0,
+            "pred_dist": {}
+          },
+          "imtiaz": {
+            "nonlab_tomato_rows": 40,
+            "support": 0,
+            "pred_count": 3,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "recall": null,
+            "precision": 0.0,
+            "pred_dist": {}
+          },
+          "inat_alternaria_eb": {
+            "nonlab_tomato_rows": 15,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "inat_sls_new": {
+            "nonlab_tomato_rows": 5,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "lb_inat_group_a": {
+            "nonlab_tomato_rows": 4,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "lb_wikimedia_expanded": {
+            "nonlab_tomato_rows": 2,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "plantcity": {
+            "nonlab_tomato_rows": 280,
+            "support": 0,
+            "pred_count": 6,
+            "tp": 0,
+            "fp": 6,
+            "fn": 0,
+            "recall": null,
+            "precision": 0.0,
+            "pred_dist": {}
+          },
+          "plantdoc": {
+            "nonlab_tomato_rows": 41,
+            "support": 4,
+            "pred_count": 3,
+            "tp": 1,
+            "fp": 2,
+            "fn": 3,
+            "recall": 0.25,
+            "precision": 0.333333,
+            "pred_dist": {
+              "bacterial_spot": 1,
+              "septoria_leaf_spot": 2,
+              "healthy": 1
+            }
+          },
+          "plantseg_v7": {
+            "nonlab_tomato_rows": 28,
+            "support": 0,
+            "pred_count": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "recall": null,
+            "precision": 0.0,
+            "pred_dist": {}
+          },
+          "sls_inat_ccbync": {
+            "nonlab_tomato_rows": 3,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "ucipm_tylcv_field": {
+            "nonlab_tomato_rows": 3,
+            "support": 0,
+            "pred_count": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "recall": null,
+            "precision": null,
+            "pred_dist": {}
+          },
+          "us_extension_bs_galleries": {
+            "nonlab_tomato_rows": 4,
+            "support": 4,
+            "pred_count": 1,
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "recall": 0.25,
+            "precision": 1.0,
+            "pred_dist": {
+              "healthy": 1,
+              "leaf_mold": 1,
+              "bacterial_spot": 1,
+              "early_blight": 1
+            }
+          }
+        }
+      },
+      "per_class_all": {
+        "bacterial_spot": {
+          "support": 84,
+          "pred_count": 90,
+          "tp": 60,
+          "fp": 30,
+          "fn": 24,
+          "accuracy": 0.7142857142857143,
+          "precision": 0.6666666666666666,
+          "recall": 0.7142857142857143,
+          "f1": 0.6896551724137931,
+          "pred_dist": {
+            "bacterial_spot": 60,
+            "septoria_leaf_spot": 7,
+            "healthy": 3,
+            "yellow_leaf_curl": 2,
+            "early_blight": 7,
+            "late_blight": 4,
+            "leaf_mold": 1
+          }
+        },
+        "early_blight": {
+          "support": 226,
+          "pred_count": 208,
+          "tp": 156,
+          "fp": 52,
+          "fn": 70,
+          "accuracy": 0.6902654867256637,
+          "precision": 0.75,
+          "recall": 0.6902654867256637,
+          "f1": 0.7188940092165899,
+          "pred_dist": {
+            "early_blight": 156,
+            "bacterial_spot": 13,
+            "late_blight": 34,
+            "leaf_mold": 8,
+            "septoria_leaf_spot": 13,
+            "not_tomato_leaf": 2
+          }
+        },
+        "late_blight": {
+          "support": 91,
+          "pred_count": 143,
+          "tp": 78,
+          "fp": 65,
+          "fn": 13,
+          "accuracy": 0.8571428571428571,
+          "precision": 0.5454545454545454,
+          "recall": 0.8571428571428571,
+          "f1": 0.6666666666666666,
+          "pred_dist": {
+            "yellow_leaf_curl": 4,
+            "early_blight": 7,
+            "late_blight": 78,
+            "leaf_mold": 2
+          }
+        },
+        "leaf_mold": {
+          "support": 220,
+          "pred_count": 237,
+          "tp": 216,
+          "fp": 21,
+          "fn": 4,
+          "accuracy": 0.9818181818181818,
+          "precision": 0.9113924050632911,
+          "recall": 0.9818181818181818,
+          "f1": 0.9452954048140044,
+          "pred_dist": {
+            "leaf_mold": 216,
+            "septoria_leaf_spot": 2,
+            "late_blight": 2
+          }
+        },
+        "septoria_leaf_spot": {
+          "support": 221,
+          "pred_count": 190,
+          "tp": 165,
+          "fp": 25,
+          "fn": 56,
+          "accuracy": 0.746606334841629,
+          "precision": 0.868421052631579,
+          "recall": 0.746606334841629,
+          "f1": 0.8029197080291971,
+          "pred_dist": {
+            "early_blight": 20,
+            "bacterial_spot": 9,
+            "late_blight": 11,
+            "leaf_mold": 9,
+            "septoria_leaf_spot": 165,
+            "healthy": 4,
+            "yellow_leaf_curl": 1,
+            "not_tomato_leaf": 2
+          }
+        },
+        "spider_mites": {
+          "support": 55,
+          "pred_count": 57,
+          "tp": 55,
+          "fp": 2,
+          "fn": 0,
+          "accuracy": 1.0,
+          "precision": 0.9649122807017544,
+          "recall": 1.0,
+          "f1": 0.9821428571428571,
+          "pred_dist": {
+            "spider_mites": 55
+          }
+        },
+        "yellow_leaf_curl": {
+          "support": 130,
+          "pred_count": 86,
+          "tp": 79,
+          "fp": 7,
+          "fn": 51,
+          "accuracy": 0.6076923076923076,
+          "precision": 0.9186046511627907,
+          "recall": 0.6076923076923076,
+          "f1": 0.7314814814814815,
+          "pred_dist": {
+            "yellow_leaf_curl": 79,
+            "spider_mites": 2,
+            "healthy": 29,
+            "early_blight": 14,
+            "late_blight": 6
+          }
+        },
+        "healthy": {
+          "support": 291,
+          "pred_count": 320,
+          "tp": 282,
+          "fp": 38,
+          "fn": 9,
+          "accuracy": 0.9690721649484536,
+          "precision": 0.88125,
+          "recall": 0.9690721649484536,
+          "f1": 0.9230769230769231,
+          "pred_dist": {
+            "healthy": 282,
+            "late_blight": 6,
+            "early_blight": 1,
+            "bacterial_spot": 2
+          }
+        },
+        "not_tomato_leaf": {
+          "support": 175,
+          "pred_count": 162,
+          "tp": 158,
+          "fp": 4,
+          "fn": 17,
+          "accuracy": 0.9028571428571428,
+          "precision": 0.9753086419753086,
+          "recall": 0.9028571428571428,
+          "f1": 0.9376854599406528,
+          "pred_dist": {
+            "not_tomato_leaf": 158,
+            "late_blight": 2,
+            "bacterial_spot": 6,
+            "septoria_leaf_spot": 3,
+            "early_blight": 3,
+            "leaf_mold": 1,
+            "healthy": 2
+          }
+        }
+      },
+      "per_class_nonlab": {
+        "bacterial_spot": {
+          "support": 29,
+          "pred_count": 21,
+          "tp": 5,
+          "fp": 16,
+          "fn": 24,
+          "accuracy": 0.1724137931034483,
+          "precision": 0.23809523809523808,
+          "recall": 0.1724137931034483,
+          "f1": 0.2,
+          "pred_dist": {
+            "bacterial_spot": 5,
+            "septoria_leaf_spot": 7,
+            "healthy": 3,
+            "yellow_leaf_curl": 2,
+            "early_blight": 7,
+            "late_blight": 4,
+            "leaf_mold": 1
+          }
+        },
+        "early_blight": {
+          "support": 170,
+          "pred_count": 161,
+          "tp": 115,
+          "fp": 46,
+          "fn": 55,
+          "accuracy": 0.6764705882352942,
+          "precision": 0.7142857142857143,
+          "recall": 0.6764705882352942,
+          "f1": 0.6948640483383686,
+          "pred_dist": {
+            "early_blight": 115,
+            "bacterial_spot": 9,
+            "late_blight": 33,
+            "leaf_mold": 8,
+            "septoria_leaf_spot": 3,
+            "not_tomato_leaf": 2
+          }
+        },
+        "late_blight": {
+          "support": 35,
+          "pred_count": 88,
+          "tp": 27,
+          "fp": 61,
+          "fn": 8,
+          "accuracy": 0.7714285714285715,
+          "precision": 0.3068181818181818,
+          "recall": 0.7714285714285715,
+          "f1": 0.43902439024390244,
+          "pred_dist": {
+            "yellow_leaf_curl": 4,
+            "early_blight": 4,
+            "late_blight": 27
+          }
+        },
+        "leaf_mold": {
+          "support": 164,
+          "pred_count": 179,
+          "tp": 161,
+          "fp": 18,
+          "fn": 3,
+          "accuracy": 0.9817073170731707,
+          "precision": 0.8994413407821229,
+          "recall": 0.9817073170731707,
+          "f1": 0.9387755102040817,
+          "pred_dist": {
+            "leaf_mold": 161,
+            "septoria_leaf_spot": 1,
+            "late_blight": 2
+          }
+        },
+        "septoria_leaf_spot": {
+          "support": 166,
+          "pred_count": 124,
+          "tp": 113,
+          "fp": 11,
+          "fn": 53,
+          "accuracy": 0.6807228915662651,
+          "precision": 0.9112903225806451,
+          "recall": 0.6807228915662651,
+          "f1": 0.7793103448275862,
+          "pred_dist": {
+            "early_blight": 20,
+            "bacterial_spot": 7,
+            "late_blight": 10,
+            "leaf_mold": 9,
+            "septoria_leaf_spot": 113,
+            "healthy": 4,
+            "yellow_leaf_curl": 1,
+            "not_tomato_leaf": 2
+          }
+        },
+        "spider_mites": {
+          "support": 0,
+          "pred_count": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "pred_dist": {}
+        },
+        "yellow_leaf_curl": {
+          "support": 74,
+          "pred_count": 32,
+          "tp": 25,
+          "fp": 7,
+          "fn": 49,
+          "accuracy": 0.33783783783783783,
+          "precision": 0.78125,
+          "recall": 0.33783783783783783,
+          "f1": 0.4716981132075472,
+          "pred_dist": {
+            "yellow_leaf_curl": 25,
+            "healthy": 29,
+            "early_blight": 14,
+            "late_blight": 6
+          }
+        },
+        "healthy": {
+          "support": 235,
+          "pred_count": 264,
+          "tp": 228,
+          "fp": 36,
+          "fn": 7,
+          "accuracy": 0.9702127659574468,
+          "precision": 0.8636363636363636,
+          "recall": 0.9702127659574468,
+          "f1": 0.9138276553106213,
+          "pred_dist": {
+            "healthy": 228,
+            "late_blight": 6,
+            "early_blight": 1
+          }
+        },
+        "not_tomato_leaf": {
+          "support": 0,
+          "pred_count": 4,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "pred_dist": {}
+        }
+      }
+    },
+    "eval_fresh_supp": {
+      "n": 342,
+      "all_accuracy": 0.6228070175438597,
+      "correct_all": 213,
+      "macro_f1": 0.37839945158168176,
+      "positive_n": 102,
+      "positive_correct": 51,
+      "positive_accuracy": 0.5,
+      "negative_n": 240,
+      "negative_raw_tp": 162,
+      "negative_raw_recall": 0.675,
+      "per_class": {
+        "bacterial_spot": {
+          "support": 16,
+          "pred_count": 19,
+          "tp": 1,
+          "fp": 18,
+          "fn": 15,
+          "accuracy": 0.0625,
+          "precision": 0.05263157894736842,
+          "recall": 0.0625,
+          "f1": 0.05714285714285714,
+          "pred_dist": {
+            "early_blight": 9,
+            "leaf_mold": 1,
+            "late_blight": 4,
+            "bacterial_spot": 1,
+            "septoria_leaf_spot": 1
+          }
+        },
+        "early_blight": {
+          "support": 14,
+          "pred_count": 29,
+          "tp": 4,
+          "fp": 25,
+          "fn": 10,
+          "accuracy": 0.2857142857142857,
+          "precision": 0.13793103448275862,
+          "recall": 0.2857142857142857,
+          "f1": 0.18604651162790697,
+          "pred_dist": {
+            "leaf_mold": 4,
+            "not_tomato_leaf": 3,
+            "early_blight": 4,
+            "septoria_leaf_spot": 2,
+            "yellow_leaf_curl": 1
+          }
+        },
+        "late_blight": {
+          "support": 8,
+          "pred_count": 24,
+          "tp": 4,
+          "fp": 20,
+          "fn": 4,
+          "accuracy": 0.5,
+          "precision": 0.16666666666666666,
+          "recall": 0.5,
+          "f1": 0.25,
+          "pred_dist": {
+            "late_blight": 4,
+            "not_tomato_leaf": 2,
+            "early_blight": 2
+          }
+        },
+        "leaf_mold": {
+          "support": 41,
+          "pred_count": 45,
+          "tp": 29,
+          "fp": 16,
+          "fn": 12,
+          "accuracy": 0.7073170731707317,
+          "precision": 0.6444444444444445,
+          "recall": 0.7073170731707317,
+          "f1": 0.6744186046511628,
+          "pred_dist": {
+            "early_blight": 4,
+            "late_blight": 5,
+            "leaf_mold": 29,
+            "not_tomato_leaf": 1,
+            "bacterial_spot": 2
+          }
+        },
+        "septoria_leaf_spot": {
+          "support": 6,
+          "pred_count": 16,
+          "tp": 1,
+          "fp": 15,
+          "fn": 5,
+          "accuracy": 0.16666666666666666,
+          "precision": 0.0625,
+          "recall": 0.16666666666666666,
+          "f1": 0.09090909090909091,
+          "pred_dist": {
+            "early_blight": 4,
+            "septoria_leaf_spot": 1,
+            "leaf_mold": 1
+          }
+        },
+        "spider_mites": {
+          "support": 1,
+          "pred_count": 2,
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "accuracy": 1.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "pred_dist": {
+            "spider_mites": 1
+          }
+        },
+        "yellow_leaf_curl": {
+          "support": 12,
+          "pred_count": 22,
+          "tp": 10,
+          "fp": 12,
+          "fn": 2,
+          "accuracy": 0.8333333333333334,
+          "precision": 0.45454545454545453,
+          "recall": 0.8333333333333334,
+          "f1": 0.5882352941176471,
+          "pred_dist": {
+            "not_tomato_leaf": 1,
+            "yellow_leaf_curl": 10,
+            "healthy": 1
+          }
+        },
+        "healthy": {
+          "support": 4,
+          "pred_count": 16,
+          "tp": 1,
+          "fp": 15,
+          "fn": 3,
+          "accuracy": 0.25,
+          "precision": 0.0625,
+          "recall": 0.25,
+          "f1": 0.1,
+          "pred_dist": {
+            "healthy": 1,
+            "yellow_leaf_curl": 3
+          }
+        },
+        "not_tomato_leaf": {
+          "support": 240,
+          "pred_count": 169,
+          "tp": 162,
+          "fp": 7,
+          "fn": 78,
+          "accuracy": 0.675,
+          "precision": 0.9585798816568047,
+          "recall": 0.675,
+          "f1": 0.7921760391198044,
+          "pred_dist": {
+            "not_tomato_leaf": 162,
+            "healthy": 14,
+            "late_blight": 11,
+            "yellow_leaf_curl": 8,
+            "leaf_mold": 10,
+            "bacterial_spot": 16,
+            "septoria_leaf_spot": 12,
+            "early_blight": 6,
+            "spider_mites": 1
+          }
+        }
+      },
+      "bacterial_spot_breakdown": {
+        "all_16": {
+          "n": 16,
+          "tp": 1,
+          "recall": 0.0625,
+          "mean_bs_rank": 4.25,
+          "mean_bs_margin": -3.636714,
+          "mean_bs_margin_exact": -3.636714046820998,
+          "by_source": {
+            "uc_ipm": 2,
+            "uf_ifas_edis": 4,
+            "bugwood_ipm": 10
+          },
+          "pred_dist": {
+            "early_blight": 9,
+            "bacterial_spot": 1,
+            "septoria_leaf_spot": 1,
+            "leaf_mold": 1,
+            "late_blight": 4
+          },
+          "per_image": [
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uc_ipm/bacterial_spot/01_bacterial_spot_D-TO-XCAM-FO_001.jpg",
+              "source": "uc_ipm",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 2,
+              "bs_margin": -0.03005,
+              "bs_logit": 2.618263,
+              "top1_logit": 2.648313,
+              "top2_class": "bacterial_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uc_ipm/bacterial_spot/02_bacterial_spot_D-TO-XCAM-FO_002.jpg",
+              "source": "uc_ipm",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 3,
+              "bs_margin": -1.47806,
+              "bs_logit": 1.307167,
+              "top1_logit": 2.785227,
+              "top2_class": "not_tomato_leaf"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/002_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "bacterial_spot",
+              "correct": true,
+              "bs_rank": 1,
+              "bs_margin": 1.274758,
+              "bs_logit": 3.790977,
+              "top1_logit": 3.790977,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/003_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 4,
+              "bs_margin": -2.785268,
+              "bs_logit": 0.452422,
+              "top1_logit": 3.23769,
+              "top2_class": "septoria_leaf_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/004_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 2,
+              "bs_margin": -2.180857,
+              "bs_logit": 1.546984,
+              "top1_logit": 3.727841,
+              "top2_class": "bacterial_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/005_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "septoria_leaf_spot",
+              "correct": false,
+              "bs_rank": 3,
+              "bs_margin": -1.712377,
+              "bs_logit": 1.848607,
+              "top1_logit": 3.560985,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/015_1568044.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 2,
+              "bs_margin": -2.961256,
+              "bs_logit": 1.341338,
+              "top1_logit": 4.302594,
+              "top2_class": "bacterial_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/027_5077054.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "leaf_mold",
+              "correct": false,
+              "bs_rank": 5,
+              "bs_margin": -4.120499,
+              "bs_logit": -0.082996,
+              "top1_logit": 4.037502,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/028_5077077.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 3,
+              "bs_margin": -2.769415,
+              "bs_logit": 1.251179,
+              "top1_logit": 4.020594,
+              "top2_class": "septoria_leaf_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/033_5260022.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 4,
+              "bs_margin": -4.772886,
+              "bs_logit": 0.315635,
+              "top1_logit": 5.088521,
+              "top2_class": "leaf_mold"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/034_5260023.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 4,
+              "bs_margin": -5.224682,
+              "bs_logit": -0.359326,
+              "top1_logit": 4.865356,
+              "top2_class": "late_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/035_5260024.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 6,
+              "bs_margin": -6.007983,
+              "bs_logit": -1.019646,
+              "top1_logit": 4.988338,
+              "top2_class": "late_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/038_5260027.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 9,
+              "bs_margin": -8.129099,
+              "bs_logit": -3.752954,
+              "top1_logit": 4.376144,
+              "top2_class": "leaf_mold"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/054_5360972.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 7,
+              "bs_margin": -5.257452,
+              "bs_logit": -1.898547,
+              "top1_logit": 3.358904,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/055_5360973.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 8,
+              "bs_margin": -6.396995,
+              "bs_logit": -2.082051,
+              "top1_logit": 4.314943,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/056_5360974.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 5,
+              "bs_margin": -5.635304,
+              "bs_logit": -0.723603,
+              "top1_logit": 4.911702,
+              "top2_class": "early_blight"
+            }
+          ]
+        },
+        "clean_zero_stamp": {
+          "n": 6,
+          "tp": 1,
+          "recall": 0.16666666666666666,
+          "mean_bs_rank": 2.5,
+          "mean_bs_margin": -1.151976,
+          "mean_bs_margin_exact": -1.1519756714502971,
+          "by_source": {
+            "uc_ipm": 2,
+            "uf_ifas_edis": 4
+          },
+          "pred_dist": {
+            "early_blight": 4,
+            "bacterial_spot": 1,
+            "septoria_leaf_spot": 1
+          },
+          "per_image": [
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uc_ipm/bacterial_spot/01_bacterial_spot_D-TO-XCAM-FO_001.jpg",
+              "source": "uc_ipm",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 2,
+              "bs_margin": -0.03005,
+              "bs_logit": 2.618263,
+              "top1_logit": 2.648313,
+              "top2_class": "bacterial_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uc_ipm/bacterial_spot/02_bacterial_spot_D-TO-XCAM-FO_002.jpg",
+              "source": "uc_ipm",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 3,
+              "bs_margin": -1.47806,
+              "bs_logit": 1.307167,
+              "top1_logit": 2.785227,
+              "top2_class": "not_tomato_leaf"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/002_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "bacterial_spot",
+              "correct": true,
+              "bs_rank": 1,
+              "bs_margin": 1.274758,
+              "bs_logit": 3.790977,
+              "top1_logit": 3.790977,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/003_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 4,
+              "bs_margin": -2.785268,
+              "bs_logit": 0.452422,
+              "top1_logit": 3.23769,
+              "top2_class": "septoria_leaf_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/004_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 2,
+              "bs_margin": -2.180857,
+              "bs_logit": 1.546984,
+              "top1_logit": 3.727841,
+              "top2_class": "bacterial_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/uf_ifas_edis/bacterial_spot/005_uf_edis_bacterial_spot.jpg",
+              "source": "uf_ifas_edis",
+              "stamp_group": "clean_zero_stamp",
+              "pred": "septoria_leaf_spot",
+              "correct": false,
+              "bs_rank": 3,
+              "bs_margin": -1.712377,
+              "bs_logit": 1.848607,
+              "top1_logit": 3.560985,
+              "top2_class": "early_blight"
+            }
+          ]
+        },
+        "corner_id_stamp": {
+          "n": 10,
+          "tp": 0,
+          "recall": 0.0,
+          "mean_bs_rank": 5.3,
+          "mean_bs_margin": -5.127557,
+          "mean_bs_margin_exact": -5.127557072043419,
+          "by_source": {
+            "bugwood_ipm": 10
+          },
+          "pred_dist": {
+            "early_blight": 5,
+            "leaf_mold": 1,
+            "late_blight": 4
+          },
+          "per_image": [
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/015_1568044.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 2,
+              "bs_margin": -2.961256,
+              "bs_logit": 1.341338,
+              "top1_logit": 4.302594,
+              "top2_class": "bacterial_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/027_5077054.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "leaf_mold",
+              "correct": false,
+              "bs_rank": 5,
+              "bs_margin": -4.120499,
+              "bs_logit": -0.082996,
+              "top1_logit": 4.037502,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/028_5077077.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 3,
+              "bs_margin": -2.769415,
+              "bs_logit": 1.251179,
+              "top1_logit": 4.020594,
+              "top2_class": "septoria_leaf_spot"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/033_5260022.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 4,
+              "bs_margin": -4.772886,
+              "bs_logit": 0.315635,
+              "top1_logit": 5.088521,
+              "top2_class": "leaf_mold"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/034_5260023.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 4,
+              "bs_margin": -5.224682,
+              "bs_logit": -0.359326,
+              "top1_logit": 4.865356,
+              "top2_class": "late_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/035_5260024.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "early_blight",
+              "correct": false,
+              "bs_rank": 6,
+              "bs_margin": -6.007983,
+              "bs_logit": -1.019646,
+              "top1_logit": 4.988338,
+              "top2_class": "late_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/038_5260027.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 9,
+              "bs_margin": -8.129099,
+              "bs_logit": -3.752954,
+              "top1_logit": 4.376144,
+              "top2_class": "leaf_mold"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/054_5360972.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 7,
+              "bs_margin": -5.257452,
+              "bs_logit": -1.898547,
+              "top1_logit": 3.358904,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/055_5360973.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 8,
+              "bs_margin": -6.396995,
+              "bs_logit": -2.082051,
+              "top1_logit": 4.314943,
+              "top2_class": "early_blight"
+            },
+            {
+              "path": ".scratch/g2-leaf-v4-2-20261203/accepted/ext/bugwood_ipm/bacterial_spot/056_5360974.jpg",
+              "source": "bugwood_ipm",
+              "stamp_group": "corner_id_stamp",
+              "pred": "late_blight",
+              "correct": false,
+              "bs_rank": 5,
+              "bs_margin": -5.635304,
+              "bs_logit": -0.723603,
+              "top1_logit": 4.911702,
+              "top2_class": "early_blight"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "gates": {
+    "verdict": "NO_GO",
+    "primary_gate_1": {
+      "passed": false,
+      "ctrl_f1": 0.19607843137254902,
+      "treat_f1": 0.2,
+      "delta_f1": 0.003921568627450994,
+      "f1_gain_passed": false,
+      "ctrl_tp": 5,
+      "treat_tp": 5,
+      "delta_tp": 0,
+      "ctrl_precision": 0.22727272727272727,
+      "treat_precision": 0.23809523809523808,
+      "delta_precision": 0.010822510822510817,
+      "tp_and_non_decreasing_precision_passed": false
+    },
+    "primary_gate_2": {
+      "passed": false,
+      "clean_zero_stamp_non_regression": {
+        "passed": false,
+        "veto": true,
+        "ctrl_n": 6,
+        "treat_n": 6,
+        "ctrl_tp": 2,
+        "treat_tp": 1,
+        "delta_tp": -1
+      },
+      "pooled_16_non_regression": {
+        "passed": false,
+        "ctrl_tp": 2,
+        "treat_tp": 1,
+        "delta_tp": -1
+      },
+      "gain_or_margin_tiebreaker": {
+        "passed": false,
+        "tp_gain_passed": false,
+        "margin_tiebreaker_passed": false,
+        "ctrl_mean_margin": -3.5598536268807948,
+        "treat_mean_margin": -3.636714046820998,
+        "delta_mean_margin": -0.07686041994020343
+      },
+      "fresh_bs_fp_cap": {
+        "passed": true,
+        "ctrl_fp": 16,
+        "treat_fp": 18,
+        "max_allowed_fp": 19,
+        "delta_fp": 2
+      }
+    },
+    "guardrails": {
+      "val_select_healthy_nonlab_recall": {
+        "passed": true,
+        "ctrl": 0.9702127659574468,
+        "treat": 0.9702127659574468,
+        "delta": 0.0,
+        "floor": 0.82,
+        "max_drop": 0.02
+      },
+      "val_select_negative_raw_recall": {
+        "passed": true,
+        "ctrl": 0.8971428571428571,
+        "treat": 0.9028571428571428,
+        "delta": 0.005714285714285672,
+        "max_drop": 0.015
+      },
+      "fresh_khetleaf_negative_raw_recall": {
+        "passed": false,
+        "ctrl": 0.6958333333333333,
+        "treat": 0.675,
+        "delta": -0.02083333333333326,
+        "max_drop": 0.02
+      },
+      "val_select_late_blight_recall": {
+        "passed": true,
+        "ctrl": 0.8461538461538461,
+        "treat": 0.8571428571428571,
+        "delta": 0.01098901098901095,
+        "max_drop": 0.02
+      },
+      "val_select_leaf_mold_recall": {
+        "passed": true,
+        "ctrl": 0.9818181818181818,
+        "treat": 0.9818181818181818,
+        "delta": 0.0,
+        "max_drop": 0.02
+      },
+      "fresh_leaf_mold_tp": {
+        "passed": true,
+        "ctrl_tp": 29,
+        "treat_tp": 29,
+        "delta_tp": 0,
+        "max_drop_tp": 2
+      },
+      "fresh_late_blight_tp": {
+        "passed": true,
+        "ctrl_tp": 4,
+        "treat_tp": 4,
+        "delta_tp": 0,
+        "max_drop_tp": 2
+      },
+      "val_select_eb_fp_cap": {
+        "passed": true,
+        "ctrl_fp": 51,
+        "treat_fp": 52,
+        "max_allowed_fp": 54,
+        "delta_fp": 1,
+        "ctrl_fp_nonlab_eb": 46,
+        "treat_fp_nonlab_eb": 46,
+        "delta_fp_nonlab_eb": 0
+      }
+    },
+    "failed_checks": [
+      "primary_gate_1.val_select_nonlab_bs",
+      "primary_gate_2.clean_zero_stamp_non_regression",
+      "primary_gate_2.pooled_16_non_regression",
+      "primary_gate_2.gain_or_margin_tiebreaker",
+      "guardrail.fresh_khetleaf_negative_raw_recall"
+    ]
+  },
+  "dual_calibration": {
+    "control": {
+      "original_1647": {
+        "n": 1647,
+        "in_domain_n": 1116,
+        "negative_n": 531,
+        "temperature": 1.2095554489460787,
+        "nll_before": 0.7706578530540182,
+        "nll_after": 0.750614931609915,
+        "tau_neg": 0.7128177536485846,
+        "tau_cov": 0.5654932373522472,
+        "gap": -0.14732451629633736,
+        "feasible": false,
+        "in_domain_coverage_at_tau_cov": 0.8745519713261649,
+        "weighted_nonlab_coverage_at_tau_cov": 0.8008078430174266,
+        "neg_raw_tp": 446,
+        "neg_raw_recall": 0.839924670433145,
+        "neg_rejected_at_tau_cov": 491,
+        "neg_rejection_at_tau_cov": 0.9246704331450094
+      },
+      "revised_1592": {
+        "n": 1592,
+        "in_domain_n": 1116,
+        "negative_n": 476,
+        "temperature": 1.2095554489460787,
+        "nll_before": 0.7706578530540182,
+        "nll_after": 0.750614931609915,
+        "tau_neg": 0.5807590513543377,
+        "tau_cov": 0.5654932373522472,
+        "gap": -0.015265814002090483,
+        "feasible": false,
+        "in_domain_coverage_at_tau_cov": 0.8745519713261649,
+        "weighted_nonlab_coverage_at_tau_cov": 0.8008078430174266,
+        "neg_raw_tp": 429,
+        "neg_raw_recall": 0.9012605042016807,
+        "neg_rejected_at_tau_cov": 456,
+        "neg_rejection_at_tau_cov": 0.957983193277311
+      },
+      "oos_stress_55": {
+        "all": {
+          "n": 55,
+          "raw_neg_tp": 17,
+          "raw_neg_recall": 0.3090909090909091,
+          "pred_dist": {
+            "leaf_mold": 9,
+            "early_blight": 9,
+            "not_tomato_leaf": 17,
+            "septoria_leaf_spot": 15,
+            "spider_mites": 1,
+            "late_blight": 3,
+            "yellow_leaf_curl": 1
+          },
+          "rejected_at_original_1647_tau_cov": 35,
+          "rejection_rate_at_original_1647_tau_cov": 0.6363636363636364,
+          "rejected_at_revised_1592_tau_cov": 35,
+          "rejection_rate_at_revised_1592_tau_cov": 0.6363636363636364,
+          "rejected_at_original_1647_tau_neg": 45,
+          "rejection_rate_at_original_1647_tau_neg": 0.8181818181818182,
+          "rejected_at_revised_1592_tau_neg": 36,
+          "rejection_rate_at_revised_1592_tau_neg": 0.6545454545454545
+        },
+        "by_species": {
+          "Pseudoperonospora cubensis": {
+            "n": 27,
+            "raw_neg_tp": 12,
+            "raw_neg_recall": 0.4444444444444444,
+            "pred_dist": {
+              "not_tomato_leaf": 12,
+              "yellow_leaf_curl": 1,
+              "early_blight": 3,
+              "leaf_mold": 8,
+              "late_blight": 1,
+              "septoria_leaf_spot": 2
+            },
+            "rejected_at_original_1647_tau_cov": 20,
+            "rejection_rate_at_original_1647_tau_cov": 0.7407407407407407,
+            "rejected_at_revised_1592_tau_cov": 20,
+            "rejection_rate_at_revised_1592_tau_cov": 0.7407407407407407,
+            "rejected_at_original_1647_tau_neg": 23,
+            "rejection_rate_at_original_1647_tau_neg": 0.8518518518518519,
+            "rejected_at_revised_1592_tau_neg": 20,
+            "rejection_rate_at_revised_1592_tau_neg": 0.7407407407407407
+          },
+          "Septoria apiicola": {
+            "n": 28,
+            "raw_neg_tp": 5,
+            "raw_neg_recall": 0.17857142857142858,
+            "pred_dist": {
+              "leaf_mold": 1,
+              "early_blight": 6,
+              "not_tomato_leaf": 5,
+              "septoria_leaf_spot": 13,
+              "spider_mites": 1,
+              "late_blight": 2
+            },
+            "rejected_at_original_1647_tau_cov": 15,
+            "rejection_rate_at_original_1647_tau_cov": 0.5357142857142857,
+            "rejected_at_revised_1592_tau_cov": 15,
+            "rejection_rate_at_revised_1592_tau_cov": 0.5357142857142857,
+            "rejected_at_original_1647_tau_neg": 22,
+            "rejection_rate_at_original_1647_tau_neg": 0.7857142857142857,
+            "rejected_at_revised_1592_tau_neg": 16,
+            "rejection_rate_at_revised_1592_tau_neg": 0.5714285714285714
+          }
+        }
+      }
+    },
+    "treatment": {
+      "original_1647": {
+        "n": 1647,
+        "in_domain_n": 1116,
+        "negative_n": 531,
+        "temperature": 1.2009624746162713,
+        "nll_before": 0.7626294055019107,
+        "nll_after": 0.7442050409855424,
+        "tau_neg": 0.6947781007818273,
+        "tau_cov": 0.569454165116854,
+        "gap": -0.12532393566497335,
+        "feasible": false,
+        "in_domain_coverage_at_tau_cov": 0.8799283154121864,
+        "weighted_nonlab_coverage_at_tau_cov": 0.8014390735458231,
+        "neg_raw_tp": 444,
+        "neg_raw_recall": 0.8361581920903954,
+        "neg_rejected_at_tau_cov": 490,
+        "neg_rejection_at_tau_cov": 0.9227871939736346
+      },
+      "revised_1592": {
+        "n": 1592,
+        "in_domain_n": 1116,
+        "negative_n": 476,
+        "temperature": 1.2009624746162713,
+        "nll_before": 0.7626294055019107,
+        "nll_after": 0.7442050409855424,
+        "tau_neg": 0.5549030470607178,
+        "tau_cov": 0.569454165116854,
+        "gap": 0.01455111805613618,
+        "feasible": true,
+        "in_domain_coverage_at_tau_cov": 0.8799283154121864,
+        "weighted_nonlab_coverage_at_tau_cov": 0.8014390735458231,
+        "neg_raw_tp": 427,
+        "neg_raw_recall": 0.8970588235294118,
+        "neg_rejected_at_tau_cov": 457,
+        "neg_rejection_at_tau_cov": 0.9600840336134454
+      },
+      "oos_stress_55": {
+        "all": {
+          "n": 55,
+          "raw_neg_tp": 17,
+          "raw_neg_recall": 0.3090909090909091,
+          "pred_dist": {
+            "leaf_mold": 9,
+            "early_blight": 8,
+            "not_tomato_leaf": 17,
+            "septoria_leaf_spot": 16,
+            "spider_mites": 1,
+            "late_blight": 3,
+            "yellow_leaf_curl": 1
+          },
+          "rejected_at_original_1647_tau_cov": 33,
+          "rejection_rate_at_original_1647_tau_cov": 0.6,
+          "rejected_at_revised_1592_tau_cov": 33,
+          "rejection_rate_at_revised_1592_tau_cov": 0.6,
+          "rejected_at_original_1647_tau_neg": 44,
+          "rejection_rate_at_original_1647_tau_neg": 0.8,
+          "rejected_at_revised_1592_tau_neg": 31,
+          "rejection_rate_at_revised_1592_tau_neg": 0.5636363636363636
+        },
+        "by_species": {
+          "Pseudoperonospora cubensis": {
+            "n": 27,
+            "raw_neg_tp": 12,
+            "raw_neg_recall": 0.4444444444444444,
+            "pred_dist": {
+              "not_tomato_leaf": 12,
+              "yellow_leaf_curl": 1,
+              "early_blight": 2,
+              "leaf_mold": 8,
+              "late_blight": 1,
+              "septoria_leaf_spot": 3
+            },
+            "rejected_at_original_1647_tau_cov": 17,
+            "rejection_rate_at_original_1647_tau_cov": 0.6296296296296297,
+            "rejected_at_revised_1592_tau_cov": 17,
+            "rejection_rate_at_revised_1592_tau_cov": 0.6296296296296297,
+            "rejected_at_original_1647_tau_neg": 23,
+            "rejection_rate_at_original_1647_tau_neg": 0.8518518518518519,
+            "rejected_at_revised_1592_tau_neg": 17,
+            "rejection_rate_at_revised_1592_tau_neg": 0.6296296296296297
+          },
+          "Septoria apiicola": {
+            "n": 28,
+            "raw_neg_tp": 5,
+            "raw_neg_recall": 0.17857142857142858,
+            "pred_dist": {
+              "leaf_mold": 1,
+              "early_blight": 6,
+              "not_tomato_leaf": 5,
+              "septoria_leaf_spot": 13,
+              "spider_mites": 1,
+              "late_blight": 2
+            },
+            "rejected_at_original_1647_tau_cov": 16,
+            "rejection_rate_at_original_1647_tau_cov": 0.5714285714285714,
+            "rejected_at_revised_1592_tau_cov": 16,
+            "rejection_rate_at_revised_1592_tau_cov": 0.5714285714285714,
+            "rejected_at_original_1647_tau_neg": 21,
+            "rejection_rate_at_original_1647_tau_neg": 0.75,
+            "rejected_at_revised_1592_tau_neg": 14,
+            "rejection_rate_at_revised_1592_tau_neg": 0.5
+          }
+        }
+      }
+    }
+  }
+}

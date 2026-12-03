@@ -1,0 +1,260 @@
+{
+  "schema_version": 2,
+  "run_id": "g2-leaf-v3-20261129",
+  "track": "Track A/B (v3-3way-9c)",
+  "seed": "g2-leaf-v3-20261129",
+  "ratios": [
+    0.74,
+    0.13,
+    0.13
+  ],
+  "license_scope": "group_b_academic",
+  "classes": [
+    "bacterial_spot",
+    "early_blight",
+    "late_blight",
+    "leaf_mold",
+    "septoria_leaf_spot",
+    "spider_mites",
+    "yellow_leaf_curl",
+    "healthy",
+    "not_tomato_leaf"
+  ],
+  "samples_per_epoch": 7200,
+  "batch_size": 32,
+  "steps_per_epoch": 225,
+  "verify_hashes": true,
+  "sampler": "cnn_bigru_weights_strict",
+  "sampler_caps": {
+    "field": 1.6,
+    "greenhouse": 0.55,
+    "other": 1.5,
+    "controlled": 0.85,
+    "negative": 1.05
+  },
+  "max_domain_shares": {
+    "greenhouse": 0.43
+  },
+  "max_class_ratio": 1.1,
+  "max_source_share": 0.5,
+  "s_select_version": "v3",
+  "min_bs_support": 25,
+  "guardrail_thresholds": {
+    "min_healthy_nonlab_recall": 0.82,
+    "min_negative_recall": 0.92,
+    "min_bs_nonlab_f1": 0.55
+  },
+  "temperature_fit_scope": "in_domain_9logits_weighted",
+  "calib_domain_weights": {
+    "nonlab": 0.85,
+    "controlled": 0.15
+  },
+  "threshold_scope": "nonlab_in_domain",
+  "target_coverage": 0.75,
+  "bg_pool_count": 557,
+  "counts": {
+    "G2_v3_A_cont": {
+      "train": 13703,
+      "val_calib": 1249,
+      "val_select": 1383
+    },
+    "G2_v3_B_recipe": {
+      "train": 13703,
+      "val_calib": 1249,
+      "val_select": 1383
+    }
+  },
+  "holdout_datasets": [
+    "legacy",
+    "external",
+    "plantdisease",
+    "new_unseen_holdout"
+  ],
+  "holdout_counts": {
+    "legacy": 2647,
+    "external": 460,
+    "plantdisease": 210,
+    "new_unseen_holdout": 211
+  },
+  "experiments": {
+    "G2_v3_A_cont": {
+      "architecture": "convnext_tiny",
+      "use_gru_head": true,
+      "license": "MIT",
+      "proj_dim": 512,
+      "hidden_dim": 256,
+      "samples_per_epoch": 7200,
+      "batch_size": 32,
+      "grad_accum": 1,
+      "steps_per_epoch": 225,
+      "weight_decay": 0.05,
+      "freeze_bn_eval": false,
+      "sampler_caps": {
+        "field": 1.6,
+        "greenhouse": 0.55,
+        "other": 1.5,
+        "controlled": 0.85,
+        "negative": 1.05
+      },
+      "max_domain_shares": {
+        "greenhouse": 0.43
+      },
+      "max_class_ratio": 1.1,
+      "max_source_share": 0.5,
+      "s_select_version": "v3",
+      "min_bs_support": 25,
+      "guardrail_thresholds": {
+        "min_healthy_nonlab_recall": 0.82,
+        "min_negative_recall": 0.92,
+        "min_bs_nonlab_f1": 0.55
+      },
+      "calib_domain_weights": {
+        "nonlab": 0.85,
+        "controlled": 0.15
+      },
+      "threshold_scope": "nonlab_in_domain",
+      "target_coverage": 0.75,
+      "verify_hashes": true,
+      "manifest_relpath": "manifests/train-val-calib-v3.csv",
+      "manifest_sha256_key": "train_val_calib_v3_csv",
+      "name": "convnext_tiny_axial_bigru_v3_a_cont",
+      "pretrained_source": "init_checkpoint",
+      "pretrained_url": null,
+      "pretrained_sha256": null,
+      "init_checkpoint_relpath": "init_checkpoints/g2_v2_full_model.safetensors",
+      "init_checkpoint_sha256_key": "g2_v2_full_init_ckpt",
+      "input_size": 288,
+      "epochs": 16,
+      "stage1_epochs": 1,
+      "cooldown_epochs": 3,
+      "total_steps": 3600,
+      "head_peak_lr": 0.00015,
+      "head_main_lr": 0.0001,
+      "backbone_lrs": {
+        "stage4": 2e-05,
+        "stage3": 8e-06,
+        "stage2": 3e-06
+      },
+      "stochastic_depth": 0.15,
+      "ema_start_epoch": 2,
+      "ema_max_decay": 0.992,
+      "mixstyle": true,
+      "mixstyle_p": 0.35,
+      "mixstyle_alpha": 0.1,
+      "mixstyle_cross_domain": false,
+      "aug_profile": "v2",
+      "cutmix_prob": 0.0,
+      "label_smoothing": 0.02,
+      "cooldown_label_smoothing": 0.01,
+      "hard_pairs": [],
+      "hard_pair_weight": 0.0
+    },
+    "G2_v3_B_recipe": {
+      "architecture": "convnext_tiny",
+      "use_gru_head": true,
+      "license": "MIT",
+      "proj_dim": 512,
+      "hidden_dim": 256,
+      "samples_per_epoch": 7200,
+      "batch_size": 32,
+      "grad_accum": 1,
+      "steps_per_epoch": 225,
+      "weight_decay": 0.05,
+      "freeze_bn_eval": false,
+      "sampler_caps": {
+        "field": 1.6,
+        "greenhouse": 0.55,
+        "other": 1.5,
+        "controlled": 0.85,
+        "negative": 1.05
+      },
+      "max_domain_shares": {
+        "greenhouse": 0.43
+      },
+      "max_class_ratio": 1.1,
+      "max_source_share": 0.5,
+      "s_select_version": "v3",
+      "min_bs_support": 25,
+      "guardrail_thresholds": {
+        "min_healthy_nonlab_recall": 0.82,
+        "min_negative_recall": 0.92,
+        "min_bs_nonlab_f1": 0.55
+      },
+      "calib_domain_weights": {
+        "nonlab": 0.85,
+        "controlled": 0.15
+      },
+      "threshold_scope": "nonlab_in_domain",
+      "target_coverage": 0.75,
+      "verify_hashes": true,
+      "manifest_relpath": "manifests/train-val-calib-v3.csv",
+      "manifest_sha256_key": "train_val_calib_v3_csv",
+      "name": "convnext_tiny_axial_bigru_v3_b_recipe",
+      "pretrained_source": "convnext_tiny_22k_1k_384",
+      "pretrained_url": "https://dl.fbaipublicfiles.com/convnext/convnext_tiny_22k_1k_384.pth",
+      "pretrained_sha256": "f22f8850dcded245f4ae3bc402bbde9c6f5e4e23e76dfaea3aadb75aa9d3705a",
+      "input_size": 384,
+      "epochs": 30,
+      "stage1_epochs": 2,
+      "cooldown_epochs": 4,
+      "total_steps": 6750,
+      "head_peak_lr": 0.0006,
+      "head_main_lr": 0.00025,
+      "backbone_lrs": {
+        "stage4": 4e-05,
+        "stage3": 1.6e-05,
+        "stage2": 6e-06
+      },
+      "stochastic_depth": 0.2,
+      "ema_start_epoch": 4,
+      "ema_max_decay": 0.994,
+      "mixstyle": true,
+      "mixstyle_p": 0.45,
+      "mixstyle_alpha": 0.15,
+      "mixstyle_cross_domain": true,
+      "aug_profile": "v3_field",
+      "bg_pool_relpath": "bg_pool",
+      "cutmix_prob": 0.2,
+      "label_smoothing": 0.04,
+      "cooldown_label_smoothing": 0.01,
+      "hard_pairs": [
+        [
+          "late_blight",
+          "early_blight"
+        ],
+        [
+          "early_blight",
+          "late_blight"
+        ],
+        [
+          "bacterial_spot",
+          "septoria_leaf_spot"
+        ],
+        [
+          "septoria_leaf_spot",
+          "bacterial_spot"
+        ],
+        [
+          "early_blight",
+          "bacterial_spot"
+        ],
+        [
+          "bacterial_spot",
+          "early_blight"
+        ]
+      ],
+      "hard_pair_weight": 0.08
+    }
+  },
+  "inputs_sha256": {
+    "train_val_calib_v3_csv": "ed0927ed6f865195eb68490ca73762bbce9e6895bc908675f58b9f2502bf2b3f",
+    "g2_v2_full_init_ckpt": "6ad532e6b4eaba992a436dbd92e5288c725be8ad05a96f5c4982146cdb279572",
+    "g2_leaf_v3_data_zip": "74e54695d0a88892565594ad101d1cd762de8b25ce02edfce9615d1ab0ce89eb",
+    "g2_leaf_v3_holdout_zip": "ec75fdd47a023a8f0cdc619a655ec584029fafa28aac08532e9fc8ea0eaa8f15",
+    "manifest_parts_json": "da4b59ac62484940a28cae0f610b6ca0aacb06a3e3a8d72357c8c9902a93fef9",
+    "legacy_test_csv": "721ab09d690a3ed12aaf06c1c8c3d55e06cef6e480211e003d750b1968bbbe47",
+    "external_test_csv": "09e46e7668f421a613ddc83b99c5d813da290b11c69ac406d59dd1ad786bb8a0",
+    "plantdisease_test_csv": "85557b04eebe07126a89c0bec58aec4795934c8e799115a51cb8ca25bb3d6650",
+    "new_unseen_holdout_test_csv": "d5239eca43dcafd736f1f88217e75135c486b8525fada806b1b05ec687260e37"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "experiment_id": "G2_v4_1_fresh384",
+  "manifest_sha256": "7980f789bee50857b8de7151fc8ba4272873f8ca03edc759f2480a271bdbbd38",
+  "last_pt_sha256": "e848078d72ed46d92399d9ea876dbce8b757ba0f17406c8f844dee253efe8893",
+  "epoch": 3,
+  "stage1": false,
+  "peak_cuda_allocated_mib": 4114.84,
+  "t_ep3_train_val": 253.546,
+  "t_save_ckpt": 0.8535,
+  "t_drive_mirror": 2.8741,
+  "projected_ep_seconds": 275.0586,
+  "projected_cu": 4.9511,
+  "max_projected_cu": 7.0
+}
