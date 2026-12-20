@@ -2,12 +2,30 @@
   "components": {
     "schemas": {
       "CareAction": {
+        "additionalProperties": false,
         "properties": {
           "applicability": {
             "minLength": 1,
             "pattern": "\\S",
             "title": "Applicability",
             "type": "string"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "enum": [
+                  "cultural",
+                  "nutrition",
+                  "ipm",
+                  "general"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
           },
           "source_ids": {
             "items": {
@@ -23,6 +41,19 @@
             "pattern": "\\S",
             "title": "Text",
             "type": "string"
+          },
+          "timing_stage": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timing Stage"
           }
         },
         "required": [
@@ -34,6 +65,7 @@
         "type": "object"
       },
       "CareResponse": {
+        "additionalProperties": false,
         "properties": {
           "actions": {
             "items": {
@@ -70,6 +102,19 @@
             "minItems": 1,
             "title": "Confusable Conditions",
             "type": "array"
+          },
+          "disease_overview": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disease Overview"
           },
           "expert_verified": {
             "const": false,
@@ -153,6 +198,13 @@
             "minItems": 1,
             "title": "Symptoms",
             "type": "array"
+          },
+          "vn_pesticide_reference": {
+            "items": {
+              "$ref": "#/components/schemas/VnPesticideRef"
+            },
+            "title": "Vn Pesticide Reference",
+            "type": "array"
           }
         },
         "required": [
@@ -177,6 +229,7 @@
         "type": "object"
       },
       "CareSource": {
+        "additionalProperties": false,
         "properties": {
           "checked_at": {
             "format": "date",
@@ -194,6 +247,21 @@
             "pattern": "\\S",
             "title": "Locator",
             "type": "string"
+          },
+          "origin_scope": {
+            "anyOf": [
+              {
+                "enum": [
+                  "vn",
+                  "intl"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Scope"
           },
           "rights_basis": {
             "minLength": 1,
@@ -287,6 +355,31 @@
           "error"
         ],
         "title": "ErrorResponse",
+        "type": "object"
+      },
+      "FracIracRef": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Code",
+            "type": "string"
+          },
+          "system": {
+            "enum": [
+              "FRAC",
+              "IRAC"
+            ],
+            "title": "System",
+            "type": "string"
+          }
+        },
+        "required": [
+          "system",
+          "code"
+        ],
+        "title": "FracIracRef",
         "type": "object"
       },
       "HealthResponse": {
@@ -436,6 +529,115 @@
           "score"
         ],
         "title": "ScoredClassSchema",
+        "type": "object"
+      },
+      "VnPesticideRef": {
+        "additionalProperties": false,
+        "properties": {
+          "active_ingredients": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Active Ingredients",
+            "type": "array"
+          },
+          "applicability": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Applicability",
+            "type": "string"
+          },
+          "checked_at": {
+            "format": "date",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "crop": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Crop",
+            "type": "string"
+          },
+          "frac_irac": {
+            "items": {
+              "$ref": "#/components/schemas/FracIracRef"
+            },
+            "title": "Frac Irac",
+            "type": "array"
+          },
+          "legal_basis": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Legal Basis",
+            "type": "string"
+          },
+          "phi_days": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phi Days"
+          },
+          "phi_status": {
+            "enum": [
+              "verified",
+              "conflicting",
+              "unverified",
+              "not_applicable"
+            ],
+            "title": "Phi Status",
+            "type": "string"
+          },
+          "product_or_active": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Product Or Active",
+            "type": "string"
+          },
+          "safety_note": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Safety Note",
+            "type": "string"
+          },
+          "source_ids": {
+            "items": {
+              "pattern": "^[a-z][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source Ids",
+            "type": "array"
+          },
+          "target_issue": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Target Issue",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_or_active",
+          "active_ingredients",
+          "crop",
+          "target_issue",
+          "phi_status",
+          "legal_basis",
+          "safety_note",
+          "applicability",
+          "checked_at",
+          "source_ids"
+        ],
+        "title": "VnPesticideRef",
         "type": "object"
       }
     }

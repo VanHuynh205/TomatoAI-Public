@@ -4,6 +4,7 @@
     "name_vi": "Lá khỏe theo nhãn dữ liệu",
     "name_en": "Synthetic fixture card",
     "category": "healthy",
+    "disease_overview": null,
     "symptoms": [
       "Fixture symptom text"
     ],
@@ -19,9 +20,12 @@
         "source_ids": [
           "fixture_source"
         ],
-        "applicability": "Synthetic fixture only"
+        "applicability": "Synthetic fixture only",
+        "category": null,
+        "timing_stage": null
       }
     ],
+    "vn_pesticide_reference": [],
     "limits": [
       "Synthetic fixture; no clinical or agronomic validity"
     ],
@@ -31,6 +35,7 @@
         "url": "https://example.com/fixture",
         "locator": "Fixture section 1",
         "geographic_scope": "Synthetic fixture only",
+        "origin_scope": null,
         "rights_status": "permitted",
         "rights_basis": "Synthetic test data authored for this test",
         "rights_evidence": "Fixture statement only; not a real source approval",

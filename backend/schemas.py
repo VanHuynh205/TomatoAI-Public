@@ -6,6 +6,7 @@ from typing import Annotated, Literal, Self
 from pydantic import (
     BaseModel,
     BeforeValidator,
+    ConfigDict,
     Field,
     HttpUrl,
     StringConstraints,
@@ -95,11 +96,51 @@ class ErrorResponse(BaseModel):
     error: ErrorDetail
 
 
+ActionCategory = Literal["cultural", "nutrition", "ipm", "general"]
+PhiStatus = Literal["verified", "conflicting", "unverified", "not_applicable"]
+OriginScope = Literal["vn", "intl"]
+
+
+class FracIracRef(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    system: Literal["FRAC", "IRAC"]
+    code: NonEmptyText
+
+
+class VnPesticideRef(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    product_or_active: NonEmptyText
+    active_ingredients: list[NonEmptyText] = Field(min_length=1)
+    frac_irac: list[FracIracRef] = Field(default_factory=list)
+    crop: NonEmptyText
+    target_issue: NonEmptyText
+    phi_status: PhiStatus
+    phi_days: int | None = Field(default=None, strict=True, ge=0, le=90)
+    legal_basis: NonEmptyText
+    safety_note: NonEmptyText
+    applicability: NonEmptyText
+    checked_at: IsoDate
+    source_ids: list[ClassId] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_phi_and_sources(self) -> Self:
+        if self.phi_status == "verified" and self.phi_days is None:
+            raise ValueError("verified PHI requires numeric phi_days")
+        if self.phi_status != "verified" and self.phi_days is not None:
+            raise ValueError("phi_days must be null unless phi_status is verified")
+        if len(self.source_ids) != len(set(self.source_ids)):
+            raise ValueError("pesticide source IDs must be unique")
+        return self
+
+
 class CareSource(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     source_id: ClassId
     url: HttpUrl
     locator: NonEmptyText
     geographic_scope: NonEmptyText
+    origin_scope: OriginScope | None = None
     rights_status: Literal["permitted"]
     rights_basis: NonEmptyText
     rights_evidence: NonEmptyText
@@ -114,9 +155,13 @@ class CareSource(BaseModel):
 
 
 class CareAction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     text: NonEmptyText
     source_ids: list[ClassId] = Field(min_length=1)
     applicability: NonEmptyText
+    category: ActionCategory | None = None
+    timing_stage: NonEmptyText | None = None
 
     @field_validator("source_ids")
     @classmethod
@@ -127,14 +172,18 @@ class CareAction(BaseModel):
 
 
 class CareCard(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     class_id: ClassId
     name_vi: NonEmptyText
     name_en: NonEmptyText
     category: Literal["disease", "pest", "healthy"]
+    disease_overview: NonEmptyText | None = None
     symptoms: list[NonEmptyText] = Field(min_length=1)
     confusable_conditions: list[NonEmptyText] = Field(min_length=1)
     observe_next: list[NonEmptyText] = Field(min_length=1)
     actions: list[CareAction]
+    vn_pesticide_reference: list[VnPesticideRef] = Field(default_factory=list)
     limits: list[NonEmptyText] = Field(min_length=1)
     sources: list[CareSource] = Field(min_length=1)
     reviewer: NonEmptyText
@@ -155,9 +204,13 @@ class CareCard(BaseModel):
         source_ids = {source.source_id for source in self.sources}
         if len(source_ids) != len(self.sources):
             raise ValueError("card source IDs must be unique")
-        for action in self.actions:
-            if not set(action.source_ids).issubset(source_ids):
-                raise ValueError("action references an unresolved source")
+        for kind, entries in (
+            ("action", self.actions),
+            ("pesticide", self.vn_pesticide_reference),
+        ):
+            for entry in entries:
+                if not source_ids.issuperset(entry.source_ids):
+                    raise ValueError(f"{kind} references an unresolved source")
         return self
 
 

@@ -1,18 +1,24 @@
-# Phát Hành TomatoDesktop G2-Leaf v4 (`v0.2.0-g2-leaf-v4-fresh384`)
+# Phát Hành TomatoDesktop v0.3.0 (`v0.3.0-g2-leaf-v4-care-v1.1`)
 
-Model mặc định là **`g2-leaf-v4-20261130-g2_v4_b_fresh384-diag-ep30-ema`** (`384 px`, epoch 30 EMA, ConvNeXt-Tiny + Axial-BiGRU) chạy CPU Windows x64 và kèm catalog `care-v1`. [Model card](MODEL_CARD.md) · [Tổng hợp benchmark](docs/experiments/g2-leaf-v4-benchmark-2026-12-03.md) · [Thông báo thành phần](desktop/notices/NOTICE.md)
+Model mặc định là **`g2-leaf-v4-20261130-g2_v4_b_fresh384-diag-ep30-ema`** (`384 px`, epoch 30 EMA, ConvNeXt-Tiny + Axial-BiGRU) chạy CPU Windows x64, đi kèm catalog **`care-v1.1`** và giao diện mới theo chủ đề thiên nhiên/nông nghiệp. [Model card](MODEL_CARD.md) · [Tổng hợp benchmark](docs/experiments/g2-leaf-v4-benchmark-2026-12-03.md) · [Thông báo thành phần](desktop/notices/NOTICE.md)
 
-| Asset | Đường dẫn sau giải nén |
-| --- | --- |
-| `TomatoDesktop-Windows-x64-g2-v4.zip` | `TomatoDesktop/TomatoDesktop.exe` (giữ nguyên `_internal/` và `release-manifest.json`) |
-| `TomatoDesktop-G2-v4-model.zip` | `ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/` (giải nén tại gốc repo) |
-| `SHA256SUMS.txt` | SHA-256 của cả hai tệp ZIP phát hành |
+| Asset | Đường dẫn sau giải nén | SHA-256 |
+| --- | --- | --- |
+| `TomatoDesktop-Windows-x64-g2-v4.zip` (`288.0 MiB`) | `TomatoDesktop/TomatoDesktop.exe` (giữ nguyên `_internal/` và `release-manifest.json`) | `d69d37c66132cf63909b248002d76b01bc023433480763f6a6dee3f9555e9e8d` |
+| `TomatoDesktop-G2-v4-model.zip` (`109.3 MiB`) | `ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/` (giải nén tại gốc repo) | `be34736c597c00f953adb23c37243e3b86879cefca49380dc2b68015b6433513` |
+| `SHA256SUMS.txt` | SHA-256 của cả hai tệp ZIP phát hành | đối chiếu trên trang Release |
 
-## Thay đổi so với bản `v0.1.0-g2-convnext-tiny-bigru`
+## Thay đổi so với bản `v0.2.0-g2-leaf-v4-fresh384`
 
-- Nâng cấp model gốc mặc định từ `G2` v1 (`288 px`, `6,762` ảnh train) lên `G2_v4_B_fresh384` (`384 px`, `14,658` ảnh train + `557` ảnh nền `bg_pool`).
-- Gói EXE mới `TomatoDesktop-Windows-x64-g2-v4.zip` giải nén gọn ngay ở `TomatoDesktop\TomatoDesktop.exe`, chạy trực tiếp `G2_v4_B_fresh384` không cần cài Python, và ghi tường minh `exploratory_hold: true` trong `release-manifest.json`.
-- Đường dẫn bundle khi chạy từ mã nguồn đổi sang `ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/`; `Start.ps1` và `desktop/server.py` tự động dùng bundle mới này.
-- Giao diện hiển thị nhãn model gọn `G2 · 30/11/2026`.
-- Đầy đủ mã nguồn, báo cáo, điểm benchmark, notebook Colab và bộ script đánh giá cho các thế hệ G2-Leaf (`v1`–`v4.2`) và nhánh G2-Fruit đã được đồng bộ vào kho mã nguồn.
-- Mốc phát hành trước: [v0.1.0-g2-convnext-tiny-bigru](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.1.0-g2-convnext-tiny-bigru).
+- **Tri thức chăm sóc `care-v1.1`:** Mở rộng schema và 8 thẻ chăm sóc với tổng quan bệnh, 36 hành động phân nhóm (`cultural`, `nutrition`, `ipm`, `general`) và 9 mục tham khảo hoạt chất/thuốc BVTV (giữ `phi_status: "unverified"` trung thực khi chưa xác minh nhãn gốc).
+- **Giao diện thiên nhiên/nông nghiệp:** Thiết kế lại `Diagnosis` và `CareCard`, phân nhóm hành động rõ ràng, dễ đọc, đáp ứng tốt màn hẹp và reduced motion.
+- **Hiển thị đủ 8 nhóm lá & chính sách 3 trạng thái trung thực:**
+  - Trả đủ điểm 8 lớp lá cà chua đã huấn luyện (`top_k=None`) cùng dòng điểm nhóm loại trừ **Không phải lá cà chua**.
+  - Vượt ngưỡng chuẩn (`>= 0.7506`): trả `ok` và tự động mở thẻ chăm sóc.
+  - Lá thắng nhưng dưới ngưỡng chuẩn: trả `uncertain`, hiện **"Gợi ý cần đối chiếu"** kèm huy hiệu **"Dưới ngưỡng"**, không tự mở thẻ chăm sóc; người dùng chủ động mở thẻ gợi ý hoặc từng nhóm trong 8 nhóm lá.
+  - Lớp âm thắng hoặc đồng điểm (kể cả toàn bộ logit bằng 0): trả `uncertain`, chặn mở thẻ chăm sóc.
+- **Mở rộng & gia cố giải mã ảnh:** Hỗ trợ ảnh tĩnh **JPEG, PNG, WebP, BMP** (kèm alias `image/jpg`, `image/x-ms-bmp`, `image/x-bmp` và suy MIME từ đuôi tệp khi `File.type` rỗng); kiểm header WebP (`VP8 `, `VP8X`, `VP8L`) vượt 20 MP trước `Image.open`, bắt `EOFError` (`422`), và ghép nền trắng cho ảnh alpha/PNG `tRNS` (`RGBA`, `LA`, `PA`, `P`, `RGB`, `L`).
+- **Tinh gọn mã nguồn & thêm CI:** Gỡ mã model cũ (`B0`/`ResNet50`/`DINO`/`YOLO`), tách `ai/bundle_io.py` không phụ thuộc `torch`, và đưa `.github/workflows/ci.yml` lên `main`.
+- **Quy ước phiên bản:** Phiên bản gói/manifest nội bộ `app_version` giữ `0.1.0` (khớp `pyproject.toml`, `frontend/package.json`, `desktop/release.py` và `release-manifest.json`), được quản lý độc lập với tag phân phối GitHub Release (`v0.3.0-g2-leaf-v4-care-v1.1`).
+- **Ghi nhận phản biện chéo:** Hoàn tất 3 vòng review độc lập với GPT 6.3 Astra High (`R1 -> R2 -> R3 CONSENSUS: YES`).
+- Mốc phát hành trước: [v0.2.0-g2-leaf-v4-fresh384](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.2.0-g2-leaf-v4-fresh384).

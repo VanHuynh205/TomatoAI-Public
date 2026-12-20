@@ -35,12 +35,15 @@ export function App() {
       <a className="skip-link" href="#main">Đến nội dung nhận diện</a>
       <header className="app-header">
         <div className="masthead">
-          <span className="masthead-name">Sổ tay cà chua</span>
-          <span className="local-label">Xử lý trên máy</span>
+          <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M17 12C6 7 1 18 6 26c3 5 8 6 12 5 4 1 9 0 12-5 5-8 0-19-11-14" stroke="var(--tomato)" />
+            <path d="M18 12c-1-4 1-7 5-9m-5 9c-1-4-6-6-10-5 1 4 5 6 10 5Zm0 0-6 5m6-5 6 5m-6-5 9-4" />
+          </svg>
+          <h1>Sổ tay <span>cà chua</span></h1>
         </div>
         <div className="intro">
-          <h1>Nhận diện lá <span>cà chua</span></h1>
-          <p>Đối chiếu ảnh lá và đọc hướng dẫn chăm sóc có nguồn.</p>
+          <p>Nhận diện lá và tra cứu cách chăm sóc</p>
+          <span className="local-label">Xử lý trên máy</span>
         </div>
       </header>
       <main id="main" tabIndex={-1}>

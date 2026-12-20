@@ -71,7 +71,7 @@ test('CNN-GRU bundle serves calibrated predictions and dynamic threshold in app'
     class_id: classId,
     care_card_id: classId,
   });
-  expect(acceptedPrediction.top_k).toHaveLength(3);
+  expect(acceptedPrediction.top_k).toHaveLength(8);
   expect(acceptedPrediction.top_k[0].class_id).toBe(classId);
   expect(acceptedPrediction.top_k[0].score).toBeGreaterThanOrEqual(manifest.threshold);
   const cardRes = await careGuard;
@@ -110,7 +110,40 @@ test('CNN-GRU runtime preserves malformed-image rejection', async ({ app, screen
   const payload = (await res.json()) as ErrorResponse;
   expect(payload.error.code).toBe('invalid_input');
   await expect(screen.getByRole('alert')).toHaveText(
-    'Không đọc được tệp ảnh. Hãy chọn một ảnh JPEG hoặc PNG khác.',
+    'Không đọc được tệp ảnh. Hãy chọn một ảnh JPEG, PNG, WebP hoặc BMP khác.',
   );
   await expect(screen.getByRole('region', 'Thông tin chăm sóc')).toHaveCount(0);
+});
+
+test('CNN-GRU shows below-threshold tomato leaf suggestion and opens care only on explicit click', async ({ app, browser, screen }) => {
+  const manifest = loadCnnGruManifest();
+  const lowLeaf = resolve(
+    fileURLToPath(new URL('../../infra/test/Late_blight/tomato-late-blight-tomato-1556463954.jpg', import.meta.url)),
+  );
+  await app.open('/');
+  await screen.getByLabel('Chọn ảnh lá', { exact: true }).setInputFiles(lowLeaf);
+  const predPromise = browser.waitForResponse('**/api/v1/predict');
+  await screen.getByRole('button', 'Nhận diện', { exact: true }).tap();
+  const predRes = await predPromise;
+  expect(predRes.status).toBe(200);
+  const prediction = (await predRes.json()) as PredictResponse;
+  expect(prediction).toMatchObject({
+    status: 'uncertain',
+    model_version: manifest.model_version,
+    class_id: null,
+    care_card_id: null,
+  });
+  expect(prediction.top_k).toHaveLength(8);
+  expect(prediction.top_k[0].class_id).toBe('late_blight');
+  expect(prediction.top_k[0].score).toBeLessThan(manifest.threshold);
+  expect(prediction.warnings.some((w) => w.includes('chưa đạt ngưỡng chuẩn của mô hình'))).toBe(true);
+  await expect(screen.getByRole('heading', 'Gợi ý cần đối chiếu: Mốc sương', { exact: true })).toBeVisible();
+  await expect(screen.getByText(/chưa đạt ngưỡng chuẩn của mô hình/)).toBeVisible();
+  await expect(screen.getByRole('region', /^Thông tin chăm sóc: /)).toHaveCount(0);
+
+  const carePromise = browser.waitForResponse('**/api/v1/care/late_blight');
+  await screen.getByRole('button', 'Xem thẻ chăm sóc gợi ý: Mốc sương', { exact: true }).tap();
+  const careRes = await carePromise;
+  expect(careRes.status).toBe(200);
+  await expect(screen.getByRole('region', 'Thông tin chăm sóc: Mốc sương', { exact: true })).toBeVisible();
 });

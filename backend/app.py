@@ -74,7 +74,7 @@ class Runtime:
                         care_card_id=prediction.class_id
                         if prediction.status == "ok"
                         else None,
-                        warnings=[],
+                        warnings=list(prediction.warnings),
                     )
                 except Exception as error:
                     # One bad inference fails only this request; the next image may succeed.

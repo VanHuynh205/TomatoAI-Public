@@ -4,7 +4,6 @@ import hashlib
 import json
 import subprocess
 import sys
-from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 from unittest.mock import Mock
@@ -12,19 +11,18 @@ from unittest.mock import Mock
 import pytest
 import torch
 from PIL import Image
-from safetensors.torch import save_file
 
 from ai.cnn_gru_inference import (
     CNN_GRU_FILES,
     CNN_GRU_MANIFEST,
-    EXPORT_LIMITS,
+    EXPLORATORY_HOLD_WARNING,
     MAX_WEIGHT_BYTES,
     CnnGruPredictor,
+    prediction_from_logits,
     validate_cnn_gru_export,
 )
-from ai.cnn_gru_model import IMAGENET_MEAN, IMAGENET_STD, build_cnn_gru_model
-from ai.dinov3_field import CLASSES
-from ai.dinov3_inference import prediction_from_logits
+from ai.contracts import CLASSES
+from tests.ai.cnn_gru_bundle import write_cnn_gru_bundle as _write_cnn_gru_bundle
 
 FRUIT: tuple[str, ...] = (
     "fruit_healthy",
@@ -32,68 +30,6 @@ FRUIT: tuple[str, ...] = (
     "fruit_cracking",
     "not_tomato_fruit",
 )
-
-
-def _write_cnn_gru_bundle(
-    target_dir: Path,
-    *,
-    architecture: str = "resnet50",
-    use_gru_head: bool = True,
-    artifact_kind: str = "trained",
-    temperature: float = 1.25,
-    threshold: float = 0.45,
-    model_version: str = "cnn-gru-test-v1",
-    class_ids: Sequence[str] = CLASSES,
-) -> Path:
-    target_dir.mkdir(parents=True, exist_ok=True)
-    model = build_cnn_gru_model(
-        architecture,
-        len(class_ids),
-        use_gru_head=use_gru_head,
-        hidden_dim=16,
-        proj_dim=32,
-    )
-    weights_path = target_dir / "model.safetensors"
-    save_file(
-        {k: v.detach().cpu().contiguous() for k, v in model.state_dict().items()},
-        weights_path,
-    )
-    meta = {
-        "schema_version": 1,
-        "architecture": architecture,
-        "use_gru_head": use_gru_head,
-        "hidden_dim": 16,
-        "proj_dim": 32,
-        "model_version": model_version,
-        "class_ids": list(class_ids),
-        "size": 288,
-        "mean": list(IMAGENET_MEAN),
-        "std": list(IMAGENET_STD),
-        "test_time_horizontal_flip": True,
-        "temperature": temperature,
-        "threshold": threshold,
-        "artifact_kind": artifact_kind,
-    }
-    meta_path = target_dir / "leaf-classifier.json"
-    meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    hashes = {
-        name: hashlib.sha256((target_dir / name).read_bytes()).hexdigest()
-        for name in EXPORT_LIMITS
-    }
-    manifest = {
-        "schema_version": 1,
-        "model_version": model_version,
-        "architecture": architecture,
-        "evaluation_size": 288,
-        "temperature": temperature,
-        "threshold": threshold,
-        "artifact_kind": artifact_kind,
-        "sha256": hashes,
-    }
-    (target_dir / CNN_GRU_MANIFEST).write_text(
-        json.dumps(manifest, indent=2), encoding="utf-8"
-    )
-    return target_dir
 
 
 def test_validate_export_rejects_bad_hash_oversize_symlink_and_fixture(
@@ -109,6 +45,7 @@ def test_validate_export_rejects_bad_hash_oversize_symlink_and_fixture(
     fixture_dir = _write_cnn_gru_bundle(tmp_path / "fixture", artifact_kind="fixture")
     validated = validate_cnn_gru_export(fixture_dir, require_trained=False)
     assert validated["artifact_kind"] == "fixture"
+    assert validated["exploratory_hold"] is False
     with pytest.raises(ValueError, match="fixture"):
         validate_cnn_gru_export(fixture_dir, require_trained=True)
 
@@ -199,6 +136,7 @@ def test_predictor_exposes_eight_care_classes_and_loads_safetensors_offline(
             setattr(predictor, field, "tampered")
     result = predictor.predict(Image.new("RGB", (64, 48), (30, 140, 40)))
     assert result.model_version == "cnn-gru-test-v1"
+    assert result.warnings == ()
     assert len(result.top_k) == 3
     assert all(item.class_id in CLASSES[:-1] for item in result.top_k)
     probe = subprocess.run(
@@ -211,7 +149,13 @@ def test_predictor_exposes_eight_care_classes_and_loads_safetensors_offline(
                 "    def find_spec(self, fullname, *args):\n"
                 "        if fullname.split('.')[0] in {'transformers', 'timm', 'ultralytics'}:\n"
                 "            raise RuntimeError('forbidden import: ' + fullname)\n"
+                "        if fullname.startswith(('ai.dinov2', 'ai.dinov3', 'ai.yolo')) or fullname in {\n"
+                "            'ai.artifacts', 'ai.inference', 'ai.models', 'ai.data',\n"
+                "        }:\n"
+                "            raise RuntimeError('legacy import: ' + fullname)\n"
                 "sys.meta_path.insert(0, Block())\n"
+                "import ai.contracts, ai.bundle_io\n"
+                "assert 'torch' not in sys.modules\n"
                 "from pathlib import Path\n"
                 "from PIL import Image\n"
                 "from ai.cnn_gru_inference import CnnGruPredictor\n"
@@ -225,6 +169,19 @@ def test_predictor_exposes_eight_care_classes_and_loads_safetensors_offline(
         timeout=60,
     )
     assert probe.returncode == 0, probe.stderr
+
+
+def test_exploratory_hold_warns_on_both_prediction_statuses(tmp_path: Path) -> None:
+    bundle = _write_cnn_gru_bundle(tmp_path, exploratory_hold=True)
+    assert validate_cnn_gru_export(bundle)["exploratory_hold"] is True
+    predictor = CnnGruPredictor(bundle)
+    for index, status in ((0, "ok"), (-1, "uncertain")):
+        logits = torch.zeros(1, len(CLASSES))
+        logits[0, index] = 10.0
+        predictor._model = Mock(return_value=logits)
+        result = predictor.predict(Image.new("RGB", (32, 32)))
+        assert result.status == status
+        assert result.warnings == (EXPLORATORY_HOLD_WARNING,)
 
 
 def test_high_temperature_tie_preserves_raw_logit_order() -> None:
@@ -301,6 +258,82 @@ def test_predictor_tta_and_threshold_boundary(tmp_path: Path) -> None:
     res_uncertain = predictor_strict.predict(image)
     assert res_uncertain.status == "uncertain"
     assert res_uncertain.class_id is None
+
+
+def test_tie_with_negative_class_is_uncertain() -> None:
+    # All logits equal -> negative class ties for highest score/logit -> uncertain.
+    all_zero = torch.zeros(1, len(CLASSES))
+    pred_zero = prediction_from_logits(
+        all_zero, "v1", temperature=1.0, threshold=0.0, top_k=None
+    )
+    assert pred_zero.status == "uncertain"
+    assert pred_zero.class_id is None
+    assert len(pred_zero.top_k) == len(CLASSES) - 1
+
+    # Positive leaf and not_tomato_leaf tied at 3.0 -> uncertain even at threshold=0.0.
+    tied = torch.zeros(1, len(CLASSES))
+    tied[0, 0] = 3.0
+    tied[0, -1] = 3.0
+    pred_tied = prediction_from_logits(
+        tied, "v1", temperature=1.0, threshold=0.0, top_k=None
+    )
+    assert pred_tied.status == "uncertain"
+    assert pred_tied.class_id is None
+    assert len(pred_tied.top_k) == len(CLASSES) - 1
+
+
+def test_predictor_explain_uncertain_and_full_top_k(tmp_path: Path) -> None:
+    threshold = 0.7506388588916617
+    bundle = _write_cnn_gru_bundle(
+        tmp_path / "bundle", temperature=1.0, threshold=threshold
+    )
+    for bad_top_k in (0, -1, True):
+        with pytest.raises(ValueError, match="top_k"):
+            CnnGruPredictor(bundle, top_k=bad_top_k)
+        with pytest.raises(ValueError, match="top_k"):
+            prediction_from_logits(torch.zeros(1, len(CLASSES)), "v1", top_k=bad_top_k)
+    with pytest.raises(ValueError, match="explain_uncertain"):
+        CnnGruPredictor(bundle, explain_uncertain=1)  # type: ignore[arg-type]
+
+    predictor = CnnGruPredictor(bundle, top_k=None, explain_uncertain=True)
+    image = Image.new("RGB", (32, 32), (30, 120, 40))
+
+    # Below real threshold (0.7501 < 0.7506388588916617) stays uncertain with no percentage rounding.
+    target_logit = float(torch.log(torch.tensor(0.7501 / (1.0 - 0.7501) * 8.0)))
+    near_leaf = torch.zeros(1, len(CLASSES))
+    near_leaf[0, 0] = target_logit
+    predictor._model = Mock(return_value=near_leaf)
+    low_res = predictor.predict(image)
+    assert len(low_res.top_k) == len(CLASSES) - 1
+    assert 0.75 < low_res.top_k[0].score < threshold
+    assert low_res.status == "uncertain"
+    assert low_res.class_id is None
+    assert any(
+        "chưa đạt ngưỡng chuẩn của mô hình" in warning for warning in low_res.warnings
+    )
+    assert not any("%" in warning for warning in low_res.warnings)
+
+    # Above threshold returns ok with all 8 scores and no uncertain warning.
+    high_leaf = torch.tensor([[8.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]])
+    predictor._model = Mock(return_value=high_leaf)
+    high_res = predictor.predict(image)
+    assert len(high_res.top_k) == len(CLASSES) - 1
+    assert high_res.top_k[0].score >= threshold
+    assert high_res.status == "ok"
+    assert high_res.class_id == "bacterial_spot"
+    assert high_res.warnings == ()
+
+    # Non-leaf winning or tying stays uncertain and explains non-leaf/tie.
+    for logits in (
+        torch.tensor([[0.0] * 8 + [2.0]]),
+        torch.tensor([[3.0] + [0.0] * 7 + [3.0]]),
+    ):
+        predictor._model = Mock(return_value=logits)
+        neg_res = predictor.predict(image)
+        assert len(neg_res.top_k) == len(CLASSES) - 1
+        assert neg_res.status == "uncertain"
+        assert neg_res.class_id is None
+        assert any("không phải lá cà chua" in w for w in neg_res.warnings)
 
 
 def test_leaf_default_still_rejects_fruit_bundle(tmp_path: Path) -> None:

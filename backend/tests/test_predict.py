@@ -37,7 +37,16 @@ def multipart(data: bytes, *, mime: str = "image/png", name: str = "image") -> b
     )
 
 
-@pytest.mark.parametrize("fmt,mime", [("PNG", "image/png"), ("JPEG", "image/jpeg")])
+@pytest.mark.parametrize(
+    "fmt,mime",
+    [
+        ("PNG", "image/png"),
+        ("JPEG", "image/jpeg"),
+        ("WEBP", "image/webp"),
+        ("BMP", "image/bmp"),
+        ("BMP", "image/x-ms-bmp"),
+    ],
+)
 def test_predict_maps_ids_and_versions(
     predictor: FakePredictor,
     care_catalog: CareCatalog,
@@ -68,6 +77,22 @@ def test_predict_maps_ids_and_versions(
         "warnings": [],
     }
     assert predictor.calls == 1
+
+
+def test_predict_forwards_model_warnings(
+    predictor: FakePredictor, care_catalog: CareCatalog, auth: dict[str, str]
+) -> None:
+    predictor.result.warnings = ("Cảnh báo thứ nhất", "Cảnh báo thứ hai")
+    with TestClient(
+        app_for(predictor, care_catalog), base_url="http://127.0.0.1:8765"
+    ) as client:
+        response = client.post(
+            "/api/v1/predict",
+            headers=auth,
+            files={"image": ("leaf.png", encoded(), "image/png")},
+        )
+    assert response.status_code == 200
+    assert response.json()["warnings"] == ["Cảnh báo thứ nhất", "Cảnh báo thứ hai"]
 
 
 def test_uncertain_never_selects_care(
@@ -154,6 +179,170 @@ def test_rejects_input_before_inference(
     assert response.status_code == status, response.text
     assert response.json()["error"]["code"] == code
     assert predictor.calls == 0
+
+
+def test_rejects_animated_webp_before_inference(
+    predictor: FakePredictor, care_catalog: CareCatalog, auth: dict[str, str]
+) -> None:
+    frame1 = Image.new("RGB", (16, 12), (45, 170, 60))
+    frame2 = Image.new("RGB", (16, 12), (170, 45, 60))
+    with io.BytesIO() as stream:
+        frame1.save(
+            stream,
+            "WEBP",
+            save_all=True,
+            append_images=[frame2],
+            duration=100,
+            loop=0,
+        )
+        data = stream.getvalue()
+    with TestClient(
+        app_for(predictor, care_catalog), base_url="http://127.0.0.1:8765"
+    ) as client:
+        response = client.post(
+            "/api/v1/predict",
+            headers=auth,
+            files={"image": ("anim.webp", data, "image/webp")},
+        )
+    assert response.status_code == 415, response.text
+    assert response.json()["error"]["code"] == "unsupported_image"
+    assert predictor.calls == 0
+
+
+def test_spoofed_png_with_bmp_alias_is_rejected(
+    predictor: FakePredictor, care_catalog: CareCatalog, auth: dict[str, str]
+) -> None:
+    with TestClient(
+        app_for(predictor, care_catalog), base_url="http://127.0.0.1:8765"
+    ) as client:
+        response = client.post(
+            "/api/v1/predict",
+            headers=auth,
+            files={"image": ("fake.bmp", encoded("PNG"), "image/x-ms-bmp")},
+        )
+    assert response.status_code == 415, response.text
+    assert response.json()["error"]["code"] == "unsupported_image"
+    assert predictor.calls == 0
+
+
+def test_webp_header_bomb_rejected_before_decoder_open(
+    predictor: FakePredictor,
+    care_catalog: CareCatalog,
+    auth: dict[str, str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Minimal 30-byte RIFF/WEBP VP8X header declaring 5000 x 4001 = 20,005,000 px.
+    width_minus_1 = (4999).to_bytes(3, "little")
+    height_minus_1 = (4000).to_bytes(3, "little")
+    header = (
+        b"RIFF"
+        + struct.pack("<I", 22)
+        + b"WEBP"
+        + b"VP8X"
+        + struct.pack("<I", 10)
+        + b"\x00\x00\x00\x00"
+        + width_minus_1
+        + height_minus_1
+    )
+    called = False
+
+    def forbidden_open(*args: Any, **kwargs: Any) -> Any:
+        nonlocal called
+        called = True
+        raise AssertionError("Image.open should not run for oversize WebP header")
+
+    monkeypatch.setattr(Image, "open", forbidden_open)
+    with TestClient(
+        app_for(predictor, care_catalog), base_url="http://127.0.0.1:8765"
+    ) as client:
+        response = client.post(
+            "/api/v1/predict",
+            headers=auth,
+            files={"image": ("bomb.webp", header, "image/webp")},
+        )
+    assert response.status_code == 413, response.text
+    assert response.json()["error"]["code"] == "image_too_large"
+    assert not called
+    assert predictor.calls == 0
+
+
+def test_eof_error_during_decode_returns_422(
+    predictor: FakePredictor,
+    care_catalog: CareCatalog,
+    auth: dict[str, str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    payload = encoded("WEBP")
+
+    def fail_load(self: Image.Image) -> Any:
+        raise EOFError("truncated WebP frame")
+
+    monkeypatch.setattr(Image.Image, "load", fail_load)
+    with TestClient(
+        app_for(predictor, care_catalog), base_url="http://127.0.0.1:8765"
+    ) as client:
+        response = client.post(
+            "/api/v1/predict",
+            headers=auth,
+            files={"image": ("broken.webp", payload, "image/webp")},
+        )
+    assert response.status_code == 422, response.text
+    assert response.json()["error"]["code"] == "invalid_input"
+    assert predictor.calls == 0
+
+
+@pytest.mark.parametrize("fmt,mime", [("WEBP", "image/webp"), ("BMP", "image/bmp")])
+def test_truncated_webp_and_bmp_return_422(
+    predictor: FakePredictor,
+    care_catalog: CareCatalog,
+    auth: dict[str, str],
+    fmt: str,
+    mime: str,
+) -> None:
+    data = encoded(fmt)[:20]
+    with TestClient(
+        app_for(predictor, care_catalog), base_url="http://127.0.0.1:8765"
+    ) as client:
+        response = client.post(
+            "/api/v1/predict",
+            headers=auth,
+            files={"image": (f"cut.{fmt.lower()}", data, mime)},
+        )
+    assert response.status_code == 422, response.text
+    assert response.json()["error"]["code"] == "invalid_input"
+    assert predictor.calls == 0
+
+
+@pytest.mark.parametrize("fmt", ["PNG", "WEBP"])
+def test_decode_composites_transparent_alpha_onto_white(fmt: str) -> None:
+    from backend.images import decode_image
+
+    with Image.new("RGBA", (8, 8), (12, 150, 39, 0)) as img, io.BytesIO() as buf:
+        if fmt == "WEBP":
+            img.save(buf, fmt, lossless=True)
+        else:
+            img.save(buf, fmt)
+        payload = buf.getvalue()
+    with decode_image(payload) as decoded:
+        assert decoded.mode == "RGB"
+        assert decoded.getpixel((0, 0)) == (255, 255, 255)
+
+
+@pytest.mark.parametrize(
+    "mode,color,trns",
+    [("RGB", (5, 70, 11), (5, 70, 11)), ("L", 12, 12)],
+)
+def test_decode_composites_png_trns_transparency_for_rgb_and_l(
+    mode: str, color: Any, trns: Any
+) -> None:
+    from backend.images import decode_image
+
+    with Image.new(mode, (8, 8), color) as img, io.BytesIO() as buf:
+        img.save(buf, "PNG", transparency=trns)
+        payload = buf.getvalue()
+    with decode_image(payload) as decoded:
+        assert decoded.mode == "RGB"
+        assert decoded.getpixel((0, 0)) == (255, 255, 255)
 
 
 @pytest.mark.parametrize("length,status", [(10_000_000, 200), (10_000_001, 413)])

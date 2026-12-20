@@ -19,10 +19,10 @@ colors:
 typography:
   headline:
     fontFamily: 'Cambria, "Times New Roman", serif'
-    fontSize: "clamp(2.4rem, 5vw, 4.45rem)"
+    fontSize: "clamp(2rem, 3.6vw, 3rem)"
     fontWeight: 400
     lineHeight: 1.08
-    letterSpacing: "-0.04em"
+    letterSpacing: "-0.03em"
   title:
     fontFamily: 'Cambria, "Times New Roman", serif'
     fontSize: "clamp(1.55rem, 2.6vw, 2rem)"
@@ -62,13 +62,19 @@ Giao diện đặt ảnh người dùng cạnh trang đối chiếu, theo cách 
 
 ## Bố cục
 
-Khung tối đa 74rem. Trên màn rộng, cột ảnh có nền xanh nhạt và cột đọc rộng hơn có nền giấy. Ở 760px trở xuống, hai cột xếp dọc theo thứ tự ảnh, kết quả, chăm sóc. Cả hai cột ngắt dòng với tên tệp và nội dung nguồn dài. Nút nhận diện cao tối thiểu 48px. Vùng đọc giới hạn đoạn văn và danh sách ở 69ch.
+Tiêu đề “Sổ tay cà chua” và lời giới thiệu nằm cùng hàng khi đủ chỗ. Khung rộng tối đa 74rem. Cột ảnh nền xanh xô thơm bám cách mép trên 1rem khi cửa sổ rộng từ 761px và cao từ 700px. Ở 760px trở xuống, cột đọc nằm dưới cột ảnh. Đoạn văn và danh sách rộng tối đa 69ch. Các nhóm nội dung cách nhau bằng khoảng trắng và đường kẻ mảnh. Biểu tượng SVG nội tuyến dùng nét tròn 1,75px.
 
 ## Chọn ảnh và đọc kết quả
 
-- Vùng nét đứt chọn ảnh có nhãn tiếng Việt và input file native. Sau khi chọn, ảnh xem trước nằm phía trên vùng chọn ảnh thu gọn. Ảnh giữ tỷ lệ gốc, tên tệp và dung lượng nằm ngay dưới vùng chọn.
-- Nút xanh đậm bắt đầu nhận diện. Dòng trạng thái công bố lúc ảnh sẵn sàng, đang xử lý và có kết quả. Thông báo lỗi giữ hướng xử lý và dùng vai trò alert.
-- Kết quả có tiêu đề cố định. Điểm mô hình nằm cạnh ghi chú về cách diễn giải. Chỉ kết quả được chấp nhận có thẻ chăm sóc tương ứng. Tại đó có mục lục ngắn, giới hạn áp dụng và thông tin đối chiếu nguồn. Các nút mở nguồn dùng trình duyệt hệ thống.
+- Chọn hoặc thả ảnh vào vùng nét đứt. Vùng này đổi nền và viền khi kéo ảnh vào. Nếu tệp bị từ chối, giao diện giữ ảnh và kết quả trước đó. Tab từ ô chọn ảnh đi thẳng tới nút Nhận diện cao tối thiểu 48px.
+- Huy hiệu bên cạnh tên kết quả cho biết nhóm bệnh, sâu hại, lá khỏe hoặc chưa rõ. Thanh xanh đơn sắc biểu thị điểm xếp hạng nhãn của mô hình. Cảnh báo của mô hình luôn hiện bên ngoài bảng điểm thu gọn.
+- Thẻ chăm sóc chỉ hiện khi mã lớp và phiên bản tri thức khớp với kết quả. Nếu lệch, giao diện báo lỗi và giữ kết quả nhận diện.
+
+## Thẻ chăm sóc
+
+Sáu liên kết dẫn tới dấu hiệu, ba nhóm việc chăm sóc, thuốc và nguồn. Nút Mở tất cả hoặc Thu gọn nằm ngoài thanh điều hướng và chỉ tác động tới ba nhóm việc. Cắt tỉa và vệ sinh mở sẵn, gồm cả hướng dẫn chung có nhãn riêng. Dinh dưỡng và IPM mở sẵn khi từng nhóm có đúng một việc. Chọn liên kết sẽ mở nhóm trước khi chuyển tiêu điểm và cuộn.
+
+Dấu hiệu, cảnh báo kiểm nhãn và thời gian cách ly (PHI), giới hạn và danh sách nguồn luôn hiện. Mỗi mục thuốc ghi trạng thái PHI. Chỉ mục đã đối chiếu nhãn mới hiện số ngày. Tab từ tiêu đề Nguồn tham khảo đi thẳng tới liên kết đầu tiên. Mỗi nguồn có phạm vi địa lý, huy hiệu VN hoặc Quốc tế khi có dữ liệu và phần quyền sử dụng mở riêng.
 
 ## Chuyển động và bàn phím
 

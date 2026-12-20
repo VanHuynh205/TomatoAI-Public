@@ -26,7 +26,7 @@ test('PNG and JPEG produce the exact fixture result and care', async ({ app, scr
     expect(await (await prediction).json()).toEqual(expected.prediction);
     expect(await (await care).json()).toEqual(expected.care);
     await expect(screen.getByRole('region', 'Kết quả nhận diện').getByRole('heading', 'Lá khỏe theo nhãn dữ liệu', { exact: true })).toBeVisible();
-    await expect(screen.getByRole('region', 'Thông tin chăm sóc')).toContainText('Thông tin tham khảo đã đối chiếu tài liệu');
+    await expect(screen.getByRole('region', /^Thông tin chăm sóc: /)).toContainText('Thông tin tham khảo đã đối chiếu tài liệu');
   }
   await app.screenshot('desktop-healthy');
 });
@@ -38,7 +38,7 @@ test('uncertain response has no selected care', async ({ app, screen, browser })
   await screen.getByRole('button', 'Nhận diện', { exact: true }).tap();
   expect(await (await response).json()).toEqual(expected.uncertain);
   await expect(screen.getByText('Chưa đủ cơ sở xác định', { exact: true })).toBeVisible();
-  await expect(screen.getByRole('region', 'Thông tin chăm sóc')).toHaveCount(0);
+  await expect(screen.getByRole('region', /^Thông tin chăm sóc: /)).toHaveCount(0);
 });
 
 test('fake PNG is rejected by the real API', async ({ app, screen, browser }) => {
@@ -47,8 +47,8 @@ test('fake PNG is rejected by the real API', async ({ app, screen, browser }) =>
   const response = browser.waitForResponse('**/api/v1/predict');
   await screen.getByRole('button', 'Nhận diện', { exact: true }).tap();
   expect((await response).status).toBe(422);
-  await expect(screen.getByRole('alert')).toHaveText('Không đọc được tệp ảnh. Hãy chọn một ảnh JPEG hoặc PNG khác.');
-  await expect(screen.getByRole('region', 'Thông tin chăm sóc')).toHaveCount(0);
+  await expect(screen.getByRole('alert')).toHaveText('Không đọc được tệp ảnh. Hãy chọn một ảnh JPEG, PNG, WebP hoặc BMP khác.');
+  await expect(screen.getByRole('region', /^Thông tin chăm sóc: /)).toHaveCount(0);
 });
 
 test('API failure is actionable and leaves retry available', async ({ app, screen, browser }) => {
@@ -56,7 +56,7 @@ test('API failure is actionable and leaves retry available', async ({ app, scree
   await app.open('/');
   await screen.getByLabel('Chọn ảnh lá').setInputFiles(`${fixtures}/healthy.png`);
   await screen.getByRole('button', 'Nhận diện', { exact: true }).tap();
-  await expect(screen.getByRole('alert')).toHaveText('Mô hình chưa sẵn sàng. Hãy khởi động lại ứng dụng.');
+  await expect(screen.getByRole('alert')).toHaveText('Mô hình chưa xử lý được ảnh này. Hãy bấm Nhận diện để thử lại hoặc chọn ảnh khác.');
   await expect(screen.getByRole('button', 'Nhận diện', { exact: true })).toBeEnabled();
   await app.screenshot('api-failure');
 });
@@ -78,11 +78,11 @@ test('a stalled prediction times out and lets the user retry', { timeout: 45_000
     await expect(screen.getByRole('status')).toHaveText('Đang nhận diện ảnh…');
     await expect(screen.getByRole('alert')).toHaveText('Không thể kết nối dịch vụ nhận diện trên máy. Hãy khởi động lại ứng dụng.', { timeout: 35_000 });
     await expect(screen.getByRole('button', 'Nhận diện', { exact: true })).toBeEnabled();
-    await expect(screen.getByRole('region', 'Thông tin chăm sóc')).toHaveCount(0);
+    await expect(screen.getByRole('region', /^Thông tin chăm sóc: /)).toHaveCount(0);
     await app.screenshot('request-timeout');
     release();
     await screen.getByRole('button', 'Nhận diện', { exact: true }).tap();
-    await expect(screen.getByRole('region', 'Thông tin chăm sóc')).toBeVisible();
+    await expect(screen.getByRole('region', /^Thông tin chăm sóc: /)).toBeVisible();
     await expect(screen.getByRole('heading', 'Lá khỏe theo nhãn dữ liệu', { exact: true })).toBeVisible();
   } finally { release(); }
 });
@@ -112,7 +112,7 @@ test('selecting a new image discards the pending old response', async ({ app, sc
   release();
   await screen.getByRole('button', 'Nhận diện', { exact: true }).tap();
   await expect(screen.getByText('Chưa đủ cơ sở xác định', { exact: true })).toBeVisible();
-  await expect(screen.getByRole('region', 'Thông tin chăm sóc')).toHaveCount(0);
+  await expect(screen.getByRole('region', /^Thông tin chăm sóc: /)).toHaveCount(0);
   await expect(screen.getByRole('heading', 'Lá khỏe theo nhãn dữ liệu', { exact: true })).toHaveCount(0);
 });
 
@@ -120,7 +120,7 @@ test('source link uses the bridge and keeps the privileged page', async ({ app, 
   await app.open('/');
   await screen.getByLabel('Chọn ảnh lá').setInputFiles(`${fixtures}/healthy.png`);
   await screen.getByRole('button', 'Nhận diện', { exact: true }).tap();
-  await screen.getByRole('link', 'example.com — Fixture section 1', { exact: true }).tap();
+  await screen.getByRole('link', 'Nguồn 1: example.com — Fixture section 1', { exact: true }).tap();
   expect(await browser.evaluate('window.__sourceUrls')).toEqual(['https://example.com/fixture']);
   await expect(browser).toHaveURL('/');
   expect(await browser.evaluate('localStorage.length + sessionStorage.length')).toBe(0);
@@ -150,7 +150,7 @@ test('care navigation moves keyboard focus to a source in either motion mode', a
       observer.observe(target);
     })`)).toBe(true);
     await heading.press('Tab');
-    await expect(screen.getByRole('link', 'example.com — Fixture section 1')).toBeFocused();
+    await expect(screen.getByRole('link', 'Nguồn 1: example.com — Fixture section 1')).toBeFocused();
     expect(await browser.evaluate('window.__sourceUrls')).toEqual([]);
   }
 });
@@ -163,7 +163,7 @@ test('small viewport supports keyboard recognition without horizontal overflow',
   await screen.getByLabel('Chọn ảnh lá').press('Tab');
   await expect(screen.getByRole('button', 'Nhận diện', { exact: true })).toBeFocused();
   await screen.getByRole('button', 'Nhận diện', { exact: true }).press('Enter');
-  await expect(screen.getByRole('region', 'Thông tin chăm sóc')).toBeVisible();
+  await expect(screen.getByRole('region', /^Thông tin chăm sóc: /)).toBeVisible();
   expect(await browser.evaluate('document.documentElement.scrollWidth <= innerWidth')).toBe(true);
   await app.screenshot('mobile-healthy');
   await screen.getByRole('region', 'Kết quả nhận diện').scrollIntoView();
@@ -187,4 +187,18 @@ test('640px layout, CSS 200 percent zoom and reduced motion keep controls usable
   expect(await browser.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth')).toBe(true);
   expect(await browser.evaluate("getComputedStyle(document.querySelector('.primary')).transitionDuration")).toBe('0s');
   await app.screenshot('css-zoom-200');
+});
+
+test('minimum window brings the result into view and a rejected file keeps it', async ({ app, screen, browser }) => {
+  await browser.setViewport({ width: 640, height: 480 });
+  await browser.emulateMedia({ reducedMotion: 'reduce' });
+  await app.open('/');
+  await screen.getByLabel('Chọn ảnh lá').setInputFiles(`${fixtures}/healthy.png`);
+  await screen.getByRole('button', 'Nhận diện', { exact: true }).tap();
+  await expect(screen.getByRole('status')).toHaveText('Đã có kết quả: Lá khỏe theo nhãn dữ liệu.');
+  expect(await browser.evaluate("(() => { const box = document.getElementById('result-heading').getBoundingClientRect(); return box.top >= 0 && box.bottom <= innerHeight; })()")).toBe(true);
+  await screen.getByLabel('Chọn ảnh lá').setInputFiles(`${fixtures}/README.md`);
+  await expect(screen.getByRole('alert')).toHaveText('Tệp “README.md” không phải ảnh JPEG, PNG, WebP hoặc BMP. Hãy chọn ảnh khác.');
+  await expect(screen.getByRole('region', 'Kết quả nhận diện').getByRole('heading', 'Lá khỏe theo nhãn dữ liệu', { exact: true })).toBeVisible();
+  await expect(screen.getByRole('region', /^Thông tin chăm sóc: /)).toBeVisible();
 });

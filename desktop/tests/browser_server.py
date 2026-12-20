@@ -11,16 +11,15 @@ import uvicorn
 from fastapi import FastAPI
 from PIL import Image
 
-from ai.artifacts import load_bundle
-from ai.cnn_gru_inference import CNN_GRU_MANIFEST, validate_cnn_gru_export
+from ai.cnn_gru_inference import validate_cnn_gru_export
 from ai.contracts import Prediction, ScoredClass
-from ai.dinov2_inference import DINO_V2_MANIFEST
 from backend.app import create_app
 from backend.care import CareCatalog
 from backend.security import validate_boundary
 from desktop.server import DEFAULT_MODEL_BUNDLE, add_frontend, create_desktop_app
 
 ROOT = Path(__file__).resolve().parents[2]
+MODES = ("fixture", "real", "fixture-bundle", "cnn-gru")
 
 
 class FixturePredictor:
@@ -50,42 +49,31 @@ def create_browser_app(mode: str, token: str, origin: str) -> FastAPI:
         )
         add_frontend(app, ROOT / "frontend/dist")
         return app
-    if mode not in ("real", "fixture-bundle", "dinov3", "cnn-gru"):
+    if mode not in MODES:
         raise ValueError("unknown browser harness mode")
-    if mode == "fixture-bundle" and not os.getenv("TOMATO_E2E_MODEL_DIR"):
-        from tests.ai.test_yolo import write_yolo_fixture
+    directory = os.getenv("TOMATO_E2E_MODEL_DIR")
+    if mode == "fixture-bundle" and not directory:
+        from tests.ai.cnn_gru_bundle import write_cnn_gru_bundle
 
-        with TemporaryDirectory(prefix="tomato-e2e-yolo-") as directory:
-            return _bundle_app(mode, write_yolo_fixture(Path(directory)), token, origin)
-    model_dir = (
-        Path(os.getenv("TOMATO_E2E_MODEL_DIR") or ROOT / DEFAULT_MODEL_BUNDLE)
-        if mode == "real"
-        else Path(os.environ["TOMATO_E2E_MODEL_DIR"])
-    )
+        with TemporaryDirectory(prefix="tomato-e2e-cnn-gru-") as temporary:
+            model_dir = write_cnn_gru_bundle(
+                Path(temporary), artifact_kind="fixture", use_gru_head=False
+            )
+            return _bundle_app(mode, model_dir, token, origin)
+    if not directory and mode != "real":
+        raise ValueError(f"{mode} mode requires TOMATO_E2E_MODEL_DIR")
+    model_dir = Path(directory) if directory else ROOT / DEFAULT_MODEL_BUNDLE
     return _bundle_app(mode, model_dir, token, origin)
 
 
 def _bundle_app(mode: str, model_dir: Path, token: str, origin: str) -> FastAPI:
-    if mode == "dinov3":
-        if (
-            not (model_dir / "leaf-classifier.json").is_file()
-            or (model_dir / DINO_V2_MANIFEST).is_file()
-            or (model_dir / CNN_GRU_MANIFEST).is_file()
-        ):
-            raise ValueError("dinov3 mode requires an explicit DINOv3 leaf export")
-    elif mode == "cnn-gru":
-        validate_cnn_gru_export(
-            model_dir,
-            require_trained=os.getenv("TOMATO_E2E_REQUIRE_TRAINED") == "1",
-        )
-    elif (model_dir / CNN_GRU_MANIFEST).is_file():
-        metadata = validate_cnn_gru_export(model_dir, require_trained=mode == "real")
-        if mode == "fixture-bundle" and metadata["artifact_kind"] != "fixture":
-            raise ValueError("fixture-bundle mode requires fixture weights")
-    elif mode == "fixture-bundle" or not (model_dir / DINO_V2_MANIFEST).is_file():
-        bundle = load_bundle(model_dir, require_trained=mode == "real")
-        if mode == "fixture-bundle" and bundle.metadata["artifact_kind"] != "fixture":
-            raise ValueError("fixture-bundle mode requires fixture weights")
+    metadata = validate_cnn_gru_export(
+        model_dir,
+        require_trained=mode == "real"
+        or (mode == "cnn-gru" and os.getenv("TOMATO_E2E_REQUIRE_TRAINED") == "1"),
+    )
+    if mode == "fixture-bundle" and metadata["artifact_kind"] != "fixture":
+        raise ValueError("fixture-bundle mode requires fixture weights")
     app = create_desktop_app(
         ROOT / "frontend/dist",
         model_dir,
@@ -103,7 +91,7 @@ def main() -> None:
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument(
         "--mode",
-        choices=("fixture", "real", "fixture-bundle", "dinov3", "cnn-gru"),
+        choices=MODES,
         required=True,
     )
     args = parser.parse_args()

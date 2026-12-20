@@ -7,10 +7,8 @@ from starlette.responses import Response
 from starlette.staticfiles import StaticFiles
 from starlette.types import Scope
 
-from ai.cnn_gru_inference import CNN_GRU_MANIFEST, CnnGruPredictor
-from ai.dinov2_inference import DINO_V2_MANIFEST, DinoV2Predictor
-from ai.inference import Predictor
-from backend.app import PredictorContract, create_app
+from ai.cnn_gru_inference import CnnGruPredictor
+from backend.app import create_app
 from backend.care import CareCatalog
 from backend.security import ApiError
 
@@ -33,17 +31,7 @@ def create_desktop_app(
     origin: str,
 ) -> FastAPI:
     assets = _asset_directory(asset_dir)
-    predictor: PredictorContract
-    if (model_dir / DINO_V2_MANIFEST).is_file():
-        predictor = DinoV2Predictor(model_dir)
-    elif (model_dir / CNN_GRU_MANIFEST).is_file():
-        predictor = CnnGruPredictor(model_dir)
-    elif (model_dir / "leaf-classifier.json").is_file():
-        from ai.dinov3_inference import DinoV3Predictor
-
-        predictor = DinoV3Predictor(model_dir)
-    else:
-        predictor = Predictor(model_dir, device="cpu")
+    predictor = CnnGruPredictor(model_dir, top_k=None, explain_uncertain=True)
     catalog = CareCatalog.load(care_path)
     app = create_app(
         predictor=predictor,

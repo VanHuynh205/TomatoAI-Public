@@ -18,3 +18,9 @@ desktop/notices/openssl-3.5.8/** -text
 desktop/notices/proxy-tools/** -text
 desktop/notices/torchvision-codecs/** -text
 desktop/notices/torchvision-codecs/libwebp-1.6.0/COPYING whitespace=-blank-at-eof
+# Frontend license SHA-256 hashes in components.json depend on exact line endings.
+desktop/notices/frontend/react-19.3.1/LICENSE text eol=lf
+desktop/notices/frontend/react-dom-19.3.1/LICENSE text eol=lf
+desktop/notices/frontend/scheduler-0.28.0/LICENSE text eol=lf
+desktop/notices/frontend/lenis-1.3.27/LICENSE text eol=lf
+desktop/notices/frontend/gsap-3.15.1/LICENSE.html text eol=crlf whitespace=cr-at-eol

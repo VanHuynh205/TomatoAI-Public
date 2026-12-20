@@ -3,38 +3,146 @@
   "name_vi": "Nhện hai chấm",
   "name_en": "Twospotted spider mites",
   "category": "pest",
+  "disease_overview": "Nhện thuộc chi Tetranychus (Tetranychus spp.) chích hút ở mặt dưới lá. Số lượng nhện tăng nhanh khi trời nóng, khô, nhất là trong nhà kính. Nhện còn sống trên cà dại và cây cùng họ với cà chua, có thể theo cọc hoặc dây buộc sang luống khác. Nguồn mô tả cả chi, nên ảnh chưa đủ để xác định loài nhện hai chấm.",
   "symptoms": [
-    "Mặt trên lá có nhiều chấm vàng nhạt; nhện thường ở mặt dưới và khó thấy bằng mắt thường. Mật độ cao có thể xuất hiện tơ mịn."
+    "Mặt trên lá lấm tấm nhiều chấm vàng nhạt, hơi bóng, nhất là quanh gân chính.",
+    "Mặt dưới có thể có nhện nhỏ màu cam nhạt đến đỏ, khó thấy bằng mắt thường.",
+    "Khi mật độ cao, tơ mịn giăng ở mặt dưới lá và dọc thân. Lá dần chuyển nâu, khô hoặc rụng."
   ],
   "confusable_conditions": [
-    "Mốc lá cũng làm lá vàng; cần tìm lớp mốc ở mặt dưới và đối chiếu với tơ hoặc nhện thực tế."
+    "Mốc lá cũng gây vàng lá nhưng mặt dưới có mảng mốc xám rồi nâu sẫm tại vị trí mảng vàng.",
+    "Vàng xoăn lá do TYLCV thường làm lá nhỏ, cuốn lên, vàng ở mép và giữa gân, kèm cây thấp và ít hoa."
   ],
   "observe_next": [
-    "Quan sát kỹ mặt dưới lá, tơ và cây ở bờ ruộng; ghi nhận điều kiện nóng, khô."
+    "Lật những lá có chấm vàng, tìm nhện và tơ dọc gân lá.",
+    "So sánh cây ở bờ ruộng với cây bên trong và xem cả cây họ Cà gần đó.",
+    "Ghi nhận thời tiết nóng khô, bụi trên lá và tình trạng thiếu nước."
   ],
   "actions": [
     {
-      "text": "Kiểm tra cây ở bờ ruộng để phát hiện các dấu hiệu nhện và theo dõi phạm vi ảnh hưởng.",
+      "text": "Kiểm tra bờ ruộng, lật mặt dưới lá có chấm vàng để tìm nhện và tơ mịn.",
       "source_ids": [
         "pw_mites"
       ],
-      "applicability": "Nguồn Kenya nói về Tetranychus spp.; ảnh này không xác định chắc loài nhện hai chấm hoặc mật độ cần xử lý."
+      "applicability": "Quan sát cả những cây bên cạnh để biết phạm vi ảnh hưởng.",
+      "category": "ipm",
+      "timing_stage": "Khi thời tiết nóng khô"
+    },
+    {
+      "text": "Tưới ổn định theo nhu cầu cây để hạn chế stress do thiếu nước.",
+      "source_ids": [
+        "pw_water"
+      ],
+      "applicability": "Điều chỉnh theo độ ẩm đất và thời tiết, nhất là trong mùa khô.",
+      "category": "nutrition",
+      "timing_stage": "Trong suốt vụ"
+    },
+    {
+      "text": "Rửa cọc và dây buộc bằng nước với xà phòng, sau đó phơi dưới nắng trực tiếp một tuần.",
+      "source_ids": [
+        "pw_mites"
+      ],
+      "applicability": "Áp dụng với cọc từ ruộng có nhện và dây buộc tái sử dụng trong nhà kính.",
+      "category": "cultural",
+      "timing_stage": "Trước khi chuyển vật tư sang luống khác"
+    },
+    {
+      "text": "Thu gom và xử lý tàn dư cây trồng vụ trước.",
+      "source_ids": [
+        "pw_mites"
+      ],
+      "applicability": "Không chuyển tàn dư có nhện sang luống sạch.",
+      "category": "cultural",
+      "timing_stage": "Trước khi trồng vụ mới"
+    },
+    {
+      "text": "Tránh trồng liên tục cà chua và cây cùng họ. Dọn cỏ ký chủ như cà dại quanh luống.",
+      "source_ids": [
+        "pw_mites"
+      ],
+      "applicability": "Kiểm tra đúng cây ký chủ tại bờ ruộng trước khi dọn.",
+      "category": "ipm",
+      "timing_stage": "Giữa các vụ"
+    }
+  ],
+  "vn_pesticide_reference": [
+    {
+      "product_or_active": "Abamectin",
+      "active_ingredients": [
+        "Abamectin"
+      ],
+      "frac_irac": [
+        {
+          "system": "IRAC",
+          "code": "6"
+        }
+      ],
+      "crop": "Cà chua",
+      "target_issue": "Nhện đỏ (Tetranychus spp.)",
+      "phi_status": "unverified",
+      "phi_days": null,
+      "legal_basis": "Tra cứu Thông tư 75/2025/TT-BNNMT, Thông tư 28/2026/TT-BNNMT và văn bản hiện hành. Chưa xác minh đăng ký cho cặp cây trồng và đối tượng này.",
+      "safety_note": "Tham khảo hoạt chất theo nguồn Plantwise nước ngoài; phải kiểm tra danh mục Thông tư 75/2025/TT-BNNMT, 28/2026/TT-BNNMT và nhãn thuốc đăng ký tại Việt Nam trước khi dùng. Đối chiếu thời gian cách ly (PHI) trên nhãn gốc.",
+      "applicability": "Tên hoạt chất trong tài liệu Kenya chỉ để tra cứu. Không suy ra sản phẩm được phép dùng tại Việt Nam hoặc tự phối trộn.",
+      "checked_at": "2026-12-20",
+      "source_ids": [
+        "pw_mites",
+        "vn_tt75",
+        "vn_tt28"
+      ]
+    },
+    {
+      "product_or_active": "Spiromesifen",
+      "active_ingredients": [
+        "Spiromesifen"
+      ],
+      "frac_irac": [
+        {
+          "system": "IRAC",
+          "code": "23"
+        }
+      ],
+      "crop": "Cà chua",
+      "target_issue": "Nhện đỏ (Tetranychus spp.)",
+      "phi_status": "unverified",
+      "phi_days": null,
+      "legal_basis": "Tra cứu Thông tư 75/2025/TT-BNNMT, Thông tư 28/2026/TT-BNNMT và văn bản hiện hành. Chưa xác minh đăng ký cho cặp cây trồng và đối tượng này.",
+      "safety_note": "Tham khảo hoạt chất theo nguồn Plantwise nước ngoài; phải kiểm tra danh mục Thông tư 75/2025/TT-BNNMT, 28/2026/TT-BNNMT và nhãn thuốc đăng ký tại Việt Nam trước khi dùng. Đối chiếu thời gian cách ly (PHI) trên nhãn gốc.",
+      "applicability": "Tên hoạt chất trong tài liệu Kenya chỉ để tra cứu. Không suy ra sản phẩm được phép dùng tại Việt Nam hoặc tự phối trộn.",
+      "checked_at": "2026-12-20",
+      "source_ids": [
+        "pw_mites",
+        "vn_tt75",
+        "vn_tt28"
+      ]
     }
   ],
   "limits": [
-    "Ảnh và điểm mô hình không xác nhận bệnh học. Nội dung tham khảo chưa được thẩm định chuyên môn tại địa phương.",
-    "Chỉ biên soạn phần quan sát và canh tác có nguồn; không áp liều thuốc, biện pháp đốt cây hoặc lịch mùa vụ từ tài liệu nước ngoài."
+    "Ảnh lá và điểm mô hình không đủ để kết luận về toàn cây hoặc xác nhận tác nhân. Nội dung chưa được thẩm định chuyên môn tại địa phương.",
+    "Không áp dụng liều thuốc từ tài liệu nước ngoài. Chưa xác minh thời gian cách ly (PHI) trên nhãn gốc tại Việt Nam. Không suy ra số ngày cách ly từ thẻ này."
   ],
   "sources": [
     {
       "source_id": "pw_mites",
       "url": "https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804187.pdf",
-      "locator": "Trang 1, Recognize the problem; Background; Management / Cultural",
+      "locator": "Trang 1, Recognize the problem; Background; Management / Cultural; Management / Chemical",
       "geographic_scope": "Kenya, 10/2012; cà chua ngoài đồng và nhà kính",
       "rights_status": "permitted",
-      "rights_basis": "Tomato red spider mite. Faith Toroitich, James Kimani; University of Nairobi; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản Việt do agent dịch/rút gọn, bỏ ảnh và phần thuốc; bản phái sinh áp dụng cùng giấy phép. Không có bảo đảm hoặc chứng thực của CABI/tác giả. Chủ dự án Công Văn chấp thuận bản biên soạn để tham khảo offline ngày 2026-11-05, giữ ghi công và CC BY-SA 4.0.",
+      "rights_basis": "Tomato red spider mite. Faith Toroitich, James Kimani; University of Nairobi; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
       "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804187.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
+    },
+    {
+      "source_id": "pw_water",
+      "url": "https://factsheetadmin.plantwise.org/Uploads/PDFs/20177800164.pdf",
+      "locator": "Trang 1, Recognize the problem (chấm và tơ), Background (tơ mịn), Management (Water stress)",
+      "geographic_scope": "Campuchia, 11/2014; phạm vi nhện Tetranychus spp. và cây trồng bị stress nước",
+      "rights_status": "permitted",
+      "rights_basis": "Spider mites on Tomato. General Directorate of Agriculture (GDA), Cambodia; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
+      "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20177800164.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
     },
     {
       "source_id": "pw_leaf_mold",
@@ -42,13 +150,47 @@
       "locator": "Trang 1, 问题识别 (nhận biết); 背景 (bối cảnh); 管理 / 1. 农业防治 (quản lý canh tác)",
       "geographic_scope": "Trung Quốc; tạo 2012, sửa 2020; phần canh tác mô tả nhà kính",
       "rights_status": "permitted",
-      "rights_basis": "番茄叶霉病 (Mốc lá cà chua). 赵世福, 北京市顺义区植保植检站; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản Việt do agent dịch/rút gọn, bỏ ảnh và phần thuốc; bản phái sinh áp dụng cùng giấy phép. Không có bảo đảm hoặc chứng thực của CABI/tác giả. Chủ dự án Công Văn chấp thuận bản biên soạn để tham khảo offline ngày 2026-11-05, giữ ghi công và CC BY-SA 4.0.",
+      "rights_basis": "番茄叶霉病 (Mốc lá cà chua). 赵世福, 北京市顺义区植保植检站; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
       "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804306.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
+    },
+    {
+      "source_id": "pw_yellow",
+      "url": "https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804221.pdf",
+      "locator": "Trang 1, Recognize the problem; Background; Management / Non-chemical control",
+      "geographic_scope": "Kenya, 12/2012; tài liệu ghi nhiều nước có vấn đề này, chưa là quy trình đã thẩm định tại Việt Nam",
+      "rights_status": "permitted",
+      "rights_basis": "Tomato Yellow Leaf Curl Virus on Tomato. KENGAP Horticulture, The Tomato Farming Handbook (2011); Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
+      "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804221.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
+    },
+    {
+      "source_id": "vn_tt75",
+      "url": "https://ppd.gov.vn/tin-moi-nhat-289/thong-tu-so-752025tt-bnnmt-ban-hanh-danh-muc-thuoc-bao-ve-thuc-vat-duoc-phep-su-dung-tai-viet-nam-va-danh-muc-thuoc-bao-ve-thuc-vat-cam-su-dung-tai-viet-nam.html",
+      "locator": "Thông tư 75/2025/TT-BNNMT và phụ lục về danh mục thuốc bảo vệ thực vật được phép và cấm sử dụng",
+      "geographic_scope": "Việt Nam. Chỉ dẫn tra cứu văn bản, chưa kiểm tra đăng ký từng sản phẩm.",
+      "origin_scope": "vn",
+      "rights_status": "permitted",
+      "rights_basis": "Khoản 2 Điều 15 Luật Sở hữu trí tuệ loại văn bản quy phạm pháp luật khỏi phạm vi bảo hộ quyền tác giả. Chỉ dẫn số hiệu và liên kết, không sao chép bài giới thiệu hoặc nhãn thuốc.",
+      "rights_evidence": "Luật Sở hữu trí tuệ, Điều 15 khoản 2, https://vanban.chinhphu.vn/?docid=219876&pageid=27160",
+      "checked_at": "2026-12-20"
+    },
+    {
+      "source_id": "vn_tt28",
+      "url": "https://www.ppd.gov.vn/van-ban-chinh-sach/thong-tu-282026tt-bnnmt-ngay-3062026-sua-doi--bo-sung-thong-tu-so-752025tt-bnnmt.html",
+      "locator": "Thông tư 28/2026/TT-BNNMT và phụ lục sửa đổi, bổ sung Thông tư 75/2025/TT-BNNMT",
+      "geographic_scope": "Việt Nam. Chỉ dẫn tra cứu văn bản, chưa kiểm tra đăng ký từng sản phẩm.",
+      "origin_scope": "vn",
+      "rights_status": "permitted",
+      "rights_basis": "Khoản 2 Điều 15 Luật Sở hữu trí tuệ loại văn bản quy phạm pháp luật khỏi phạm vi bảo hộ quyền tác giả. Chỉ dẫn số hiệu và liên kết, không sao chép bài giới thiệu hoặc nhãn thuốc.",
+      "rights_evidence": "Luật Sở hữu trí tuệ, Điều 15 khoản 2, https://vanban.chinhphu.vn/?docid=219876&pageid=27160",
+      "checked_at": "2026-12-20"
     }
   ],
   "reviewer": "Công Văn",
-  "checked_at": "2026-11-05",
+  "checked_at": "2026-12-20",
   "review_status": "source_checked",
   "reviewer_role": "project_author",
   "expert_verified": false

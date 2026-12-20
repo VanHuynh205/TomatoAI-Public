@@ -32,7 +32,7 @@ from torch import nn
 from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from torchvision import transforms as T  # type: ignore[import-untyped]
 
-from ai.artifacts import _name
+from ai.bundle_io import _name
 from ai.calibration import (
     acceptance_mask,
     fit_temperature,
@@ -56,9 +56,7 @@ from ai.cnn_gru_model import (
     build_cnn_gru_model,
     cnn_gru_eval_transform,
 )
-from ai.contracts import CLASS_ID_PATTERN
-from ai.data import MAX_PIXELS
-from ai.dinov3_field import CLASSES, save_atomic
+from ai.contracts import CLASS_ID_PATTERN, CLASSES, MAX_PIXELS
 
 DEFAULT_CAPS: dict[str, float] = {
     "field": 1.40,
@@ -2404,6 +2402,12 @@ def _update_ema(ema_model: nn.Module, model: nn.Module, decay: float) -> None:
                 )
             else:
                 ema_val.copy_(cur_val.detach().to(ema_val.device))
+
+
+def save_atomic(state: dict[str, Any], path: Path) -> None:
+    pending = path.with_suffix(".pending")
+    torch.save(state, pending)
+    os.replace(pending, path)
 
 
 def _save_two_phase_checkpoint(

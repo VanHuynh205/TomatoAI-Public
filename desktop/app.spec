@@ -80,8 +80,6 @@ a = Analysis(
     hiddenimports=[
         'webview.platforms.winforms', 'webview.platforms.edgechromium',
         'uvicorn.protocols.http.h11_impl', 'uvicorn.lifespan.on',
-        'transformers.models.dinov2.configuration_dinov2',
-        'transformers.models.dinov2.modeling_dinov2',
     ],
     hookspath=[],
     hooksconfig={},

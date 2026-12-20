@@ -15,15 +15,14 @@ import torch
 from PIL import Image
 from safetensors.torch import load_file
 
-from ai.artifacts import _json, _local, _name, _read, _threshold
+from ai.bundle_io import _json, _local, _name, _read, _threshold
+from ai.calibration import scaled_probabilities
 from ai.cnn_gru_model import (
     SUPPORTED_BACKBONES,
     build_cnn_gru_model,
     cnn_gru_eval_transform,
 )
-from ai.contracts import CLASS_ID_PATTERN, Prediction
-from ai.dinov3_field import CLASSES
-from ai.dinov3_inference import prediction_from_logits
+from ai.contracts import CLASS_ID_PATTERN, CLASSES, Prediction, ScoredClass
 
 CNN_GRU_MANIFEST = "cnn-gru-release.json"
 MAX_WEIGHT_BYTES = 256_000_000
@@ -32,6 +31,18 @@ EXPORT_LIMITS: dict[str, int] = {
     "model.safetensors": MAX_WEIGHT_BYTES,
 }
 CNN_GRU_FILES: tuple[str, ...] = (*EXPORT_LIMITS, CNN_GRU_MANIFEST)
+EXPLORATORY_HOLD_WARNING = (
+    "Mô hình G2 đang ở trạng thái thử nghiệm (exploratory hold); "
+    "nhận diện thực địa một số lớp như đốm vi khuẩn còn hạn chế, chỉ dùng tham khảo."
+)
+NON_LEAF_OR_TIE_WARNING = (
+    "Ảnh nghiêng về nhóm không phải lá cà chua hoặc điểm phân loại đang hòa; "
+    "chưa đủ cơ sở mở thẻ chăm sóc."
+)
+BELOW_THRESHOLD_WARNING = (
+    "Nhãn lá cao nhất chưa đạt ngưỡng chuẩn của mô hình; "
+    "hãy đối chiếu kỹ dấu hiệu trên lá trước khi mở thẻ chăm sóc tham khảo."
+)
 
 
 def _validate_norm_vector(values: Any, *, positive_only: bool) -> list[float]:
@@ -212,7 +223,98 @@ def validate_cnn_gru_export(
         "threshold": float(threshold),
         "artifact_kind": artifact_kind,
         "guardrail_passed": metadata.get("guardrail_passed") is True,
+        "exploratory_hold": metadata.get("exploratory_hold") is True,
     }
+
+
+def _score_logits(
+    logits: torch.Tensor,
+    *,
+    temperature: float,
+    classes: Sequence[str],
+) -> tuple[list[ScoredClass], bool]:
+    if isinstance(classes, (str, bytes, bytearray, memoryview)) or not isinstance(
+        classes, Sequence
+    ):
+        raise TypeError("classes must be a sequence of class IDs")
+    class_ids = tuple(classes)
+    if (
+        len(class_ids) < 2
+        or any(
+            not isinstance(item, str) or not item or item != item.strip()
+            for item in class_ids
+        )
+        or len(set(class_ids)) != len(class_ids)
+    ):
+        raise ValueError("classes must contain at least two unique nonempty strings")
+    if (
+        not isinstance(logits, torch.Tensor)
+        or logits.layout != torch.strided
+        or logits.is_meta
+        or logits.shape != (1, len(class_ids))
+        or not logits.is_floating_point()
+        or not bool(torch.isfinite(logits).all())
+    ):
+        raise ValueError("invalid classifier logits")
+    if (
+        isinstance(temperature, bool)
+        or not isinstance(temperature, (int, float))
+        or not math.isfinite(temperature)
+        or temperature <= 0
+    ):
+        raise ValueError("temperature must be positive and finite")
+    raw_logits = logits.detach().cpu().double()[0].tolist()
+    scores = scaled_probabilities(
+        logits.detach().cpu().double().numpy(), float(temperature)
+    )[0].tolist()
+    order = sorted(
+        range(len(class_ids)),
+        key=lambda index: (-scores[index], -raw_logits[index], index),
+    )
+    negative_index = len(class_ids) - 1
+    best_score = scores[order[0]]
+    best_logit = raw_logits[order[0]]
+    negative_won_or_tied = order[0] == negative_index or (
+        scores[negative_index] == best_score
+        and raw_logits[negative_index] == best_logit
+    )
+    ranked = [
+        ScoredClass(class_ids[index], scores[index])
+        for index in order
+        if index != negative_index
+    ]
+    return ranked, negative_won_or_tied
+
+
+def prediction_from_logits(
+    logits: torch.Tensor,
+    model_version: str,
+    *,
+    temperature: float = 1.0,
+    threshold: float = 0.5,
+    classes: Sequence[str] = CLASSES,
+    top_k: int | None = 3,
+) -> Prediction:
+    if (
+        isinstance(threshold, bool)
+        or not isinstance(threshold, (int, float))
+        or not math.isfinite(threshold)
+        or not 0 <= threshold <= 1
+    ):
+        raise ValueError("threshold must be finite and in [0, 1]")
+    if top_k is not None and (type(top_k) is not int or top_k < 1):
+        raise ValueError("top_k must be a positive integer or None")
+    ranked, negative_won_or_tied = _score_logits(
+        logits, temperature=temperature, classes=classes
+    )
+    top = ranked if top_k is None else ranked[:top_k]
+    accepted = not negative_won_or_tied and top[0].score >= float(threshold)
+    return Prediction(
+        top_k=top,
+        status="ok" if accepted else "uncertain",
+        class_id=top[0].class_id if accepted else None,
+        model_version=model_version,
+    )
 
 
 class CnnGruPredictor:
@@ -224,7 +326,13 @@ class CnnGruPredictor:
         *,
         require_trained: bool = False,
         class_ids: Sequence[str] | None = CLASSES,
+        explain_uncertain: bool = False,
+        top_k: int | None = 3,
     ) -> None:
+        if type(explain_uncertain) is not bool:
+            raise ValueError("explain_uncertain must be bool")
+        if top_k is not None and (type(top_k) is not int or top_k < 1):
+            raise ValueError("top_k must be a positive integer or None")
         meta = validate_cnn_gru_export(
             model_dir, require_trained=require_trained, class_ids=class_ids
         )
@@ -256,8 +364,11 @@ class CnnGruPredictor:
 
         self._model = model
         self._model_version: str = meta["model_version"]
+        self._exploratory_hold: bool = meta["exploratory_hold"]
         self._temperature: float = meta["temperature"]
         self._threshold: float = meta["threshold"]
+        self._explain_uncertain: bool = explain_uncertain
+        self._top_k: int | None = top_k
         self._transform = cnn_gru_eval_transform(
             meta["size"], meta["mean"], meta["std"]
         )
@@ -298,10 +409,22 @@ class CnnGruPredictor:
         logits = (
             self._model(pixels).float() + self._model(pixels.flip(-1)).float()
         ) / 2.0
-        return prediction_from_logits(
-            logits,
-            self._model_version,
-            temperature=self._temperature,
-            threshold=self._threshold,
-            classes=self._all_class_ids,
+        ranked, negative_won_or_tied = _score_logits(
+            logits, temperature=self._temperature, classes=self._all_class_ids
         )
+        top = ranked if self._top_k is None else ranked[: self._top_k]
+        accepted = not negative_won_or_tied and top[0].score >= self._threshold
+        prediction = Prediction(
+            top_k=top,
+            status="ok" if accepted else "uncertain",
+            class_id=top[0].class_id if accepted else None,
+            model_version=self._model_version,
+        )
+        if self._explain_uncertain and prediction.status == "uncertain":
+            if negative_won_or_tied:
+                prediction.warnings += (NON_LEAF_OR_TIE_WARNING,)
+            else:
+                prediction.warnings += (BELOW_THRESHOLD_WARNING,)
+        if self._exploratory_hold:
+            prediction.warnings += (EXPLORATORY_HOLD_WARNING,)
+        return prediction

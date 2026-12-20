@@ -3,38 +3,101 @@
   "name_vi": "Mốc lá",
   "name_en": "Leaf mold",
   "category": "disease",
+  "disease_overview": "Nấm Passalora fulva (tên trong tài liệu Plantwise là Fulvia fulva) gây mốc lá cà chua. Nấm có thể tồn tại trên tàn dư bệnh hoặc trong vỏ hạt và lan theo luồng không khí. Theo tài liệu Trung Quốc, nấm phát triển tốt nhất ở 20–25 °C. Độ ẩm tương đối từ 80% trở lên, tán dày và thông gió kém giúp vết bệnh lan rộng.",
   "symptoms": [
-    "Mặt trên lá có mảng vàng nhạt; mặt dưới xuất hiện lớp mốc ban đầu xám trắng rồi chuyển xám nâu hoặc nâu sẫm; thường bắt đầu ở lá thấp."
+    "Lá dưới thường bị trước, mặt trên xuất hiện mảng vàng nhạt.",
+    "Mặt dưới, ngay vị trí mảng vàng, có lớp mốc trắng xám rồi chuyển nâu xám đến nâu đen.",
+    "Khi ẩm cao, mốc sẫm màu có thể xuất hiện cả trên mặt lá. Lá bị nặng cuộn lại, vàng nâu rồi khô."
   ],
   "confusable_conditions": [
-    "Nhện cũng gây bạc hoặc vàng lá; cần phân biệt lớp mốc với tơ mịn và tìm nhện ở mặt dưới lá."
+    "Nhện gây nhiều chấm vàng li ti và có thể để lại tơ mịn ở mặt dưới lá. Tìm nhện giữa các sợi tơ.",
+    "Mốc sương thường có lớp trắng mịn ở rìa vết úng nước, khác với mảng mốc sẫm tương ứng vùng vàng."
   ],
   "observe_next": [
-    "Đối chiếu hai mặt cùng một lá và ghi nhận ẩm, đọng sương, mật độ tán và thông gió."
+    "Đối chiếu hai mặt cùng một lá, bắt đầu từ tầng lá thấp.",
+    "Kiểm tra xem mốc có lan từ lá dưới lên lá trên không.",
+    "Ghi nhận thời gian lá đọng sương, độ rậm của tán và khả năng thông gió trong nhà kính."
   ],
   "actions": [
     {
-      "text": "Trong nhà kính, điều chỉnh thông gió và cách tưới để giảm ẩm và thời gian đọng sương trên lá.",
+      "text": "Điều chỉnh cửa thông gió để giảm độ ẩm và rút ngắn thời gian lá đọng sương.",
       "source_ids": [
         "pw_leaf_mold"
       ],
-      "applicability": "Nguồn Trung Quốc mô tả quản lý nhà kính; không suy ra ngưỡng vận hành hoặc lịch tưới chung cho nhà màng Việt Nam."
+      "applicability": "Áp dụng trong nhà kính. Nhiệt độ và độ ẩm nêu trên mô tả điều kiện phát bệnh.",
+      "category": "general",
+      "timing_stage": "Khi nhà kính ẩm hoặc đọng sương"
+    },
+    {
+      "text": "Ưu tiên tưới nhỏ giọt hoặc tưới ngầm để hạn chế làm ướt lá.",
+      "source_ids": [
+        "pw_leaf_mold"
+      ],
+      "applicability": "Chọn hệ thống phù hợp với luống trồng trong nhà kính.",
+      "category": "nutrition",
+      "timing_stage": "Khi bố trí hệ thống tưới"
+    },
+    {
+      "text": "Tỉa cành, bấm chồi bên và bỏ lá già để tán thông thoáng, nhận đủ ánh sáng.",
+      "source_ids": [
+        "pw_leaf_mold"
+      ],
+      "applicability": "Điều chỉnh theo kiểu sinh trưởng của giống.",
+      "category": "cultural",
+      "timing_stage": "Khi tán bắt đầu dày"
+    },
+    {
+      "text": "Ưu tiên giống có thông tin kháng mốc lá.",
+      "source_ids": [
+        "pw_leaf_mold"
+      ],
+      "applicability": "Kiểm tra đúng bệnh mốc lá do Fulvia fulva khi chọn giống.",
+      "category": "ipm",
+      "timing_stage": "Trước vụ mới"
+    }
+  ],
+  "vn_pesticide_reference": [
+    {
+      "product_or_active": "Difenoconazole",
+      "active_ingredients": [
+        "Difenoconazole"
+      ],
+      "frac_irac": [
+        {
+          "system": "FRAC",
+          "code": "3"
+        }
+      ],
+      "crop": "Cà chua",
+      "target_issue": "Mốc lá",
+      "phi_status": "unverified",
+      "phi_days": null,
+      "legal_basis": "Tra cứu Thông tư 75/2025/TT-BNNMT, Thông tư 28/2026/TT-BNNMT và văn bản hiện hành. Chưa xác minh đăng ký cho cặp cây trồng và đối tượng này.",
+      "safety_note": "Tham khảo hoạt chất theo nguồn Plantwise nước ngoài; phải kiểm tra danh mục Thông tư 75/2025/TT-BNNMT, 28/2026/TT-BNNMT và nhãn thuốc đăng ký tại Việt Nam trước khi dùng. Đối chiếu thời gian cách ly (PHI) trên nhãn gốc.",
+      "applicability": "Tên hoạt chất trong tài liệu Trung Quốc chỉ để tra cứu. Không suy ra sản phẩm được phép dùng tại Việt Nam hoặc tự phối trộn.",
+      "checked_at": "2026-12-20",
+      "source_ids": [
+        "pw_leaf_mold",
+        "vn_tt75",
+        "vn_tt28"
+      ]
     }
   ],
   "limits": [
-    "Ảnh và điểm mô hình không xác nhận bệnh học. Nội dung tham khảo chưa được thẩm định chuyên môn tại địa phương.",
-    "Chỉ biên soạn phần quan sát và canh tác có nguồn; không áp liều thuốc, biện pháp đốt cây hoặc lịch mùa vụ từ tài liệu nước ngoài."
+    "Ảnh lá và điểm mô hình không đủ để kết luận về toàn cây hoặc xác nhận tác nhân. Nội dung chưa được thẩm định chuyên môn tại địa phương.",
+    "Không áp dụng liều thuốc từ tài liệu nước ngoài. Chưa xác minh thời gian cách ly (PHI) trên nhãn gốc tại Việt Nam. Không suy ra số ngày cách ly từ thẻ này."
   ],
   "sources": [
     {
       "source_id": "pw_leaf_mold",
       "url": "https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804306.pdf",
-      "locator": "Trang 1, 问题识别 (nhận biết); 背景 (bối cảnh); 管理 / 1. 农业防治 (quản lý canh tác)",
+      "locator": "Trang 1, 问题识别 (nhận biết); 背景 (bối cảnh); 管理 / 1. 农业防治 (quản lý canh tác); 管理 / 3. 化学防治 (苯醚甲环唑)",
       "geographic_scope": "Trung Quốc; tạo 2012, sửa 2020; phần canh tác mô tả nhà kính",
       "rights_status": "permitted",
-      "rights_basis": "番茄叶霉病 (Mốc lá cà chua). 赵世福, 北京市顺义区植保植检站; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản Việt do agent dịch/rút gọn, bỏ ảnh và phần thuốc; bản phái sinh áp dụng cùng giấy phép. Không có bảo đảm hoặc chứng thực của CABI/tác giả. Chủ dự án Công Văn chấp thuận bản biên soạn để tham khảo offline ngày 2026-11-05, giữ ghi công và CC BY-SA 4.0.",
+      "rights_basis": "番茄叶霉病 (Mốc lá cà chua). 赵世福, 北京市顺义区植保植检站; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
       "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804306.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
     },
     {
       "source_id": "pw_mites",
@@ -42,13 +105,47 @@
       "locator": "Trang 1, Recognize the problem; Background; Management / Cultural",
       "geographic_scope": "Kenya, 10/2012; cà chua ngoài đồng và nhà kính",
       "rights_status": "permitted",
-      "rights_basis": "Tomato red spider mite. Faith Toroitich, James Kimani; University of Nairobi; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản Việt do agent dịch/rút gọn, bỏ ảnh và phần thuốc; bản phái sinh áp dụng cùng giấy phép. Không có bảo đảm hoặc chứng thực của CABI/tác giả. Chủ dự án Công Văn chấp thuận bản biên soạn để tham khảo offline ngày 2026-11-05, giữ ghi công và CC BY-SA 4.0.",
+      "rights_basis": "Tomato red spider mite. Faith Toroitich, James Kimani; University of Nairobi; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
       "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804187.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
+    },
+    {
+      "source_id": "pw_late",
+      "url": "https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804214.pdf",
+      "locator": "Trang 1, Recognize the problem; Background; Management / Non-chemical control",
+      "geographic_scope": "Kenya, 12/2012; tài liệu ghi nhiều nước có vấn đề này, chưa là quy trình đã thẩm định tại Việt Nam",
+      "rights_status": "permitted",
+      "rights_basis": "Late blight on Tomato. KENGAP Horticulture, The Tomato Farming Handbook (2011); Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
+      "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804214.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
+    },
+    {
+      "source_id": "vn_tt75",
+      "url": "https://ppd.gov.vn/tin-moi-nhat-289/thong-tu-so-752025tt-bnnmt-ban-hanh-danh-muc-thuoc-bao-ve-thuc-vat-duoc-phep-su-dung-tai-viet-nam-va-danh-muc-thuoc-bao-ve-thuc-vat-cam-su-dung-tai-viet-nam.html",
+      "locator": "Thông tư 75/2025/TT-BNNMT và phụ lục về danh mục thuốc bảo vệ thực vật được phép và cấm sử dụng",
+      "geographic_scope": "Việt Nam. Chỉ dẫn tra cứu văn bản, chưa kiểm tra đăng ký từng sản phẩm.",
+      "origin_scope": "vn",
+      "rights_status": "permitted",
+      "rights_basis": "Khoản 2 Điều 15 Luật Sở hữu trí tuệ loại văn bản quy phạm pháp luật khỏi phạm vi bảo hộ quyền tác giả. Chỉ dẫn số hiệu và liên kết, không sao chép bài giới thiệu hoặc nhãn thuốc.",
+      "rights_evidence": "Luật Sở hữu trí tuệ, Điều 15 khoản 2, https://vanban.chinhphu.vn/?docid=219876&pageid=27160",
+      "checked_at": "2026-12-20"
+    },
+    {
+      "source_id": "vn_tt28",
+      "url": "https://www.ppd.gov.vn/van-ban-chinh-sach/thong-tu-282026tt-bnnmt-ngay-3062026-sua-doi--bo-sung-thong-tu-so-752025tt-bnnmt.html",
+      "locator": "Thông tư 28/2026/TT-BNNMT và phụ lục sửa đổi, bổ sung Thông tư 75/2025/TT-BNNMT",
+      "geographic_scope": "Việt Nam. Chỉ dẫn tra cứu văn bản, chưa kiểm tra đăng ký từng sản phẩm.",
+      "origin_scope": "vn",
+      "rights_status": "permitted",
+      "rights_basis": "Khoản 2 Điều 15 Luật Sở hữu trí tuệ loại văn bản quy phạm pháp luật khỏi phạm vi bảo hộ quyền tác giả. Chỉ dẫn số hiệu và liên kết, không sao chép bài giới thiệu hoặc nhãn thuốc.",
+      "rights_evidence": "Luật Sở hữu trí tuệ, Điều 15 khoản 2, https://vanban.chinhphu.vn/?docid=219876&pageid=27160",
+      "checked_at": "2026-12-20"
     }
   ],
   "reviewer": "Công Văn",
-  "checked_at": "2026-11-05",
+  "checked_at": "2026-12-20",
   "review_status": "source_checked",
   "reviewer_role": "project_author",
   "expert_verified": false

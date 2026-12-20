@@ -3,42 +3,71 @@
   "name_vi": "Lá khỏe theo nhãn dữ liệu",
   "name_en": "Healthy",
   "category": "healthy",
+  "disease_overview": "Healthy là nhãn mô hình gán cho ảnh lá trong phạm vi tám lớp chăm sóc. Kết quả này không xác nhận toàn cây khỏe. Ảnh có thể bỏ sót dấu hiệu ở mặt dưới lá, trên thân, quả hoặc rễ.",
   "symptoms": [
-    "Đây là nhãn của mô hình, không phải xác nhận toàn cây không có bệnh."
+    "Trong phần lá chụp được, mô hình chưa nhận ra dấu hiệu đủ rõ của bảy nhóm bệnh và dịch hại còn lại.",
+    "Mặt trên lá có thể trông bình thường dù mặt dưới hoặc các lá khác đã có dấu hiệu bất thường."
   ],
   "confusable_conditions": [
-    "Tình trạng nằm ngoài tám nhãn của mô hình hoặc dấu hiệu không thể hiện rõ trong ảnh."
+    "Nhện nhỏ khó thấy bằng mắt thường. Vài chấm vàng nhạt có thể bị bỏ qua nếu ảnh thiếu nét.",
+    "Bệnh ở giai đoạn sớm hoặc vấn đề ngoài tám nhãn vẫn có thể xuất hiện trên cây."
   ],
   "observe_next": [
-    "Quan sát thêm toàn cây; một ảnh lá không thể hiện đầy đủ tình trạng rễ, thân và quả."
+    "So sánh hai mặt của lá non và lá già, nhất là khi trời nóng khô.",
+    "Quan sát cả thân và quả. Nếu cây héo hoặc chậm lớn, kiểm tra thêm vùng rễ.",
+    "Chụp lại phần bất thường dưới ánh sáng rõ nếu xuất hiện đốm, tơ mịn hoặc lá đổi màu."
   ],
   "actions": [
     {
-      "text": "Duy trì tưới phù hợp để tránh cây bị thiếu nước.",
+      "text": "Duy trì tưới ổn định theo nhu cầu của cây, tránh để cây bị thiếu nước.",
       "source_ids": [
         "pw_water"
       ],
-      "applicability": "Nguồn Campuchia nêu stress nước trong bối cảnh nhện; lượng và lịch tưới phụ thuộc đất, thời tiết, giai đoạn cây tại nơi trồng."
+      "applicability": "Điều chỉnh theo đất, thời tiết và giai đoạn cây. Nguồn Campuchia đề cập thiếu nước trong bối cảnh nhện gây hại.",
+      "category": "nutrition",
+      "timing_stage": "Trong suốt vụ"
+    },
+    {
+      "text": "Kiểm tra cây ở bờ ruộng và lật lá tìm nhện nếu thấy chấm vàng.",
+      "source_ids": [
+        "pw_mites"
+      ],
+      "applicability": "Theo dõi dấu hiệu sớm tại ruộng hoặc nhà kính, kể cả khi ảnh được gán nhãn khỏe.",
+      "category": "ipm",
+      "timing_stage": "Khi trời nóng, khô"
     }
   ],
+  "vn_pesticide_reference": [],
   "limits": [
-    "Ảnh và điểm mô hình không xác nhận bệnh học. Nội dung tham khảo chưa được thẩm định chuyên môn tại địa phương.",
-    "Chỉ biên soạn phần quan sát và canh tác có nguồn; không áp liều thuốc, biện pháp đốt cây hoặc lịch mùa vụ từ tài liệu nước ngoài."
+    "Ảnh lá và điểm mô hình không đủ để kết luận về toàn cây hoặc xác nhận tác nhân. Nội dung chưa được thẩm định chuyên môn tại địa phương.",
+    "Không áp dụng liều thuốc từ tài liệu nước ngoài. Chưa xác minh thời gian cách ly (PHI) trên nhãn gốc tại Việt Nam. Không suy ra số ngày cách ly từ thẻ này."
   ],
   "sources": [
     {
       "source_id": "pw_water",
       "url": "https://factsheetadmin.plantwise.org/Uploads/PDFs/20177800164.pdf",
-      "locator": "Trang 1, Management / Water stress; không dùng các claim virus, thuốc hoặc tiêu hủy cây",
+      "locator": "Trang 1, Management (Water stress)",
       "geographic_scope": "Campuchia, 11/2014; phạm vi nhện Tetranychus spp. và cây trồng bị stress nước",
       "rights_status": "permitted",
-      "rights_basis": "Spider mites on Tomato. General Directorate of Agriculture (GDA), Cambodia; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản Việt do agent dịch/rút gọn, bỏ ảnh và phần thuốc; bản phái sinh áp dụng cùng giấy phép. Không có bảo đảm hoặc chứng thực của CABI/tác giả. Chủ dự án Công Văn chấp thuận bản biên soạn để tham khảo offline ngày 2026-11-05, giữ ghi công và CC BY-SA 4.0.",
+      "rights_basis": "Spider mites on Tomato. General Directorate of Agriculture (GDA), Cambodia; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
       "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20177800164.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
+    },
+    {
+      "source_id": "pw_mites",
+      "url": "https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804187.pdf",
+      "locator": "Trang 1, Recognize the problem; Background; Management / Cultural",
+      "geographic_scope": "Kenya, 10/2012; cà chua ngoài đồng và nhà kính",
+      "rights_status": "permitted",
+      "rights_basis": "Tomato red spider mite. Faith Toroitich, James Kimani; University of Nairobi; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
+      "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804187.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
     }
   ],
   "reviewer": "Công Văn",
-  "checked_at": "2026-11-05",
+  "checked_at": "2026-12-20",
   "review_status": "source_checked",
   "reviewer_role": "project_author",
   "expert_verified": false

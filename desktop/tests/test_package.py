@@ -15,7 +15,9 @@ from unittest.mock import Mock
 
 import pytest
 import torch
-from torch import nn
+
+from ai.contracts import CLASSES
+from tests.ai.cnn_gru_bundle import write_cnn_gru_bundle
 
 
 def write_json(path: Path, value: Any) -> None:
@@ -39,36 +41,14 @@ def release_dir(
     (internal / "notices/THIRD-PARTY.txt").write_text("Synthetic notices only")
 
     # Simulate a trained declaration with tiny CPU tensors; no real model is touched.
-    monkeypatch.setattr(
-        "ai.artifacts.build_model", lambda architecture, classes: nn.Linear(4, classes)
+    write_cnn_gru_bundle(
+        internal / "model",
+        model_version="unit-model-v1",
+        use_gru_head=False,
+        guardrail_passed=True,
+        state={"classifier.1.bias": torch.zeros(len(CLASSES))},
     )
-    torch.save(nn.Linear(4, 2).state_dict(), internal / "model/model.pth")
-    class_ids = ["healthy", "early_blight"]
-    config = json.loads(
-        (Path(__file__).resolve().parents[2] / "ai/configs/E01.json").read_text()
-    )
-    write_json(
-        internal / "model/metadata.json",
-        {
-            "schema_version": 1,
-            "architecture": "efficientnet_b0",
-            "model_version": "unit-model-v1",
-            "class_ids": class_ids,
-            "preprocessing": config["preprocessing"],
-            "dataset_version": "unit-data-v1",
-            "dataset_sha256": "a" * 64,
-            "split_hash": "b" * 64,
-            "weights_sha256": hashlib.sha256(
-                (internal / "model/model.pth").read_bytes()
-            ).hexdigest(),
-            "threshold": 0.5,
-            "class_map_sha256": hashlib.sha256(
-                json.dumps(class_ids, separators=(",", ":")).encode()
-            ).hexdigest(),
-            "validation_decision_sha256": "c" * 64,
-            "artifact_kind": "trained",
-        },
-    )
+    class_ids = CLASSES[:-1]
     cards = [{**care_payload, "class_id": label} for label in class_ids]
     sources = tmp_path / "care-sources"
     drafts = sources / "drafts"
@@ -107,6 +87,8 @@ def release_dir(
         "torch": "2.14.1+cpu",
         "torchvision": "0.29.1+cpu",
         "pywebview": "6.2.1",
+        "safetensors": "0.7.0",
+        "numpy": "2.5.4",
     }.items():
         metadata = internal / f"{name}-{version}.dist-info/METADATA"
         metadata.parent.mkdir()
@@ -257,8 +239,9 @@ def test_source_resource_root_ignores_working_directory(
         "TomatoDesktop.exe",
         "_internal/frontend/index.html",
         "_internal/frontend/assets/app.js",
-        "_internal/model/model.pth",
-        "_internal/model/metadata.json",
+        "_internal/model/model.safetensors",
+        "_internal/model/leaf-classifier.json",
+        "_internal/model/cnn-gru-release.json",
         "_internal/knowledge/care-v1.json",
         "_internal/knowledge/allowlist.json",
         "_internal/notices/THIRD-PARTY.txt",
@@ -304,7 +287,7 @@ def test_manifest_rejects_tampering(release_dir: Path, change: str) -> None:
         "../outside",
         "/absolute",
         "C:/outside",
-        "_internal\\model\\model.pth",
+        "_internal\\model\\model.safetensors",
         "_internal/../TomatoDesktop.exe",
         "release-manifest.json",
     ],
@@ -340,20 +323,21 @@ def test_builder_reuses_authoritative_validators(
     if change == "frontend_fixture":
         (internal / "frontend/index.html").write_text("<h1>Tomato fixture</h1>")
     elif change in {"model_fixture", "model_schema", "weights_hash", "head"}:
-        path = internal / "model/metadata.json"
-        metadata = json.loads(path.read_text())
+        path = internal / "model/leaf-classifier.json"
+        metadata = json.loads(path.read_bytes())
+        manifest_path = internal / "model/cnn-gru-release.json"
+        manifest = json.loads(manifest_path.read_bytes())
         if change == "model_fixture":
-            metadata["artifact_kind"] = "fixture"
+            metadata["artifact_kind"] = manifest["artifact_kind"] = "fixture"
         elif change == "model_schema":
             metadata["schema_version"] = 2
         elif change == "weights_hash":
-            metadata["weights_sha256"] = "0" * 64
+            manifest["sha256"]["model.safetensors"] = "0" * 64
         else:
             metadata["class_ids"].append("extra_class")
-            metadata["class_map_sha256"] = hashlib.sha256(
-                json.dumps(metadata["class_ids"], separators=(",", ":")).encode()
-            ).hexdigest()
         write_json(path, metadata)
+        manifest["sha256"][path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        write_json(manifest_path, manifest)
     else:
         path = internal / "knowledge/care-v1.json"
         care = json.loads(path.read_text())
@@ -516,9 +500,9 @@ def test_manifest_hash_precedes_weight_loading(
 ) -> None:
     release = importlib.import_module("desktop.release")
     seal(release_dir)
-    (release_dir / "_internal/model/model.pth").write_bytes(b"changed weights")
+    (release_dir / "_internal/model/model.safetensors").write_bytes(b"changed weights")
     loader = Mock(side_effect=AssertionError("unverified weights reached loader"))
-    monkeypatch.setattr(release, "load_bundle", loader)
+    monkeypatch.setattr(release, "validate_cnn_gru_export", loader)
     with pytest.raises(ValueError, match="hash"):
         release.validate_release(release_dir)
     loader.assert_not_called()
@@ -556,149 +540,33 @@ def test_duplicate_manifest_json_keys_rejected(release_dir: Path) -> None:
         release.validate_release(release_dir)
 
 
-def _build_cnn_gru_release_dir(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, care_payload: dict[str, Any]
-) -> Path:
-    from safetensors.torch import save_file
-
-    from ai.cnn_gru_inference import CNN_GRU_MANIFEST, EXPORT_LIMITS
-    from ai.cnn_gru_model import IMAGENET_MEAN, IMAGENET_STD, build_cnn_gru_model
-    from ai.dinov3_field import CLASSES
-
-    root = tmp_path / "TomatoCnnGru"
-    internal = root / "_internal"
-    for name in ("frontend/assets", "model", "knowledge", "notices"):
-        (internal / name).mkdir(parents=True)
-    (root / "TomatoDesktop.exe").write_bytes(b"synthetic executable contract")
-    (internal / "frontend/index.html").write_text(
-        '<html><script type="module" src="/assets/app.js"></script></html>',
-        encoding="utf-8",
-    )
-    (internal / "frontend/assets/app.js").write_text(
-        "console.log('Tomato')", encoding="utf-8"
-    )
-    (internal / "notices/THIRD-PARTY.txt").write_text(
-        "Synthetic notices only", encoding="utf-8"
-    )
-
-    model = build_cnn_gru_model(
-        "resnet50", len(CLASSES), use_gru_head=False, hidden_dim=16, proj_dim=32
-    )
-    save_file(
-        {k: v.detach().cpu().contiguous() for k, v in model.state_dict().items()},
-        internal / "model/model.safetensors",
-    )
-    write_json(
-        internal / "model/leaf-classifier.json",
-        {
-            "schema_version": 1,
-            "architecture": "resnet50",
-            "use_gru_head": False,
-            "hidden_dim": 16,
-            "proj_dim": 32,
-            "model_version": "cnn-gru-pkg-v1",
-            "class_ids": list(CLASSES),
-            "size": 288,
-            "mean": list(IMAGENET_MEAN),
-            "std": list(IMAGENET_STD),
-            "test_time_horizontal_flip": True,
-            "temperature": 1.1,
-            "threshold": 0.55,
-            "artifact_kind": "trained",
-            "guardrail_passed": True,
-        },
-    )
-    write_json(
-        internal / f"model/{CNN_GRU_MANIFEST}",
-        {
-            "schema_version": 1,
-            "model_version": "cnn-gru-pkg-v1",
-            "architecture": "resnet50",
-            "evaluation_size": 288,
-            "temperature": 1.1,
-            "threshold": 0.55,
-            "artifact_kind": "trained",
-            "sha256": {
-                name: hashlib.sha256(
-                    (internal / "model" / name).read_bytes()
-                ).hexdigest()
-                for name in EXPORT_LIMITS
-            },
-        },
-    )
-
-    care_classes = list(CLASSES[:-1])
-    sources = tmp_path / "care-sources-cnn-gru"
-    drafts = sources / "drafts"
-    drafts.mkdir(parents=True)
-    for label in care_classes:
-        write_json(drafts / f"{label}.json", {**care_payload, "class_id": label})
-    write_json(
-        sources / "allowlist.json",
-        {
-            "schema_version": 1,
-            "knowledge_version": "unit-care-v1",
-            "allowed_use": "offline_reference_vn",
-            "cards": [
-                {
-                    "class_id": label,
-                    "file": f"{label}.json",
-                    "sha256": hashlib.sha256(
-                        (drafts / f"{label}.json").read_bytes()
-                    ).hexdigest(),
-                }
-                for label in care_classes
-            ],
-        },
-    )
-    from desktop.build_care import export_care
-
-    export_care(drafts, sources / "allowlist.json", internal / "knowledge/care-v1.json")
-    shutil.copyfile(sources / "allowlist.json", internal / "knowledge/allowlist.json")
-    monkeypatch.setattr("desktop.release._CARE_SOURCES", sources, raising=False)
-    for name, version in {
-        "fastapi": "0.139.0",
-        "pydantic": "2.13.4",
-        "uvicorn": "0.54.0",
-        "httpx": "0.28.1",
-        "pillow": "13.0.0",
-        "torch": "2.14.1+cpu",
-        "torchvision": "0.29.1+cpu",
-        "pywebview": "6.2.1",
-        "safetensors": "0.7.0",
-        "numpy": "2.5.4",
-    }.items():
-        metadata = internal / f"{name}-{version}.dist-info/METADATA"
-        metadata.parent.mkdir()
-        metadata.write_text(
-            f"Metadata-Version: 2.1\nName: {name}\nVersion: {version}\n",
-            encoding="utf-8",
-        )
-    return root
-
-
 def test_cnn_gru_release_manifest_builds_and_validates(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, care_payload: dict[str, Any]
+    release_dir: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     release = importlib.import_module("desktop.release")
-    root = _build_cnn_gru_release_dir(tmp_path, monkeypatch, care_payload)
-    manifest = seal(root)
+    write_cnn_gru_bundle(
+        release_dir / "_internal/model",
+        model_version="cnn-gru-pkg-v1",
+        use_gru_head=False,
+        guardrail_passed=True,
+    )
+    validator = Mock(wraps=release.validate_cnn_gru_export)
+    monkeypatch.setattr(release, "validate_cnn_gru_export", validator)
+    manifest = seal(release_dir)
+    validator.assert_called_once_with(release_dir / "_internal/model", require_trained=True)
     assert manifest["model_version"] == "cnn-gru-pkg-v1"
     assert manifest["dependencies"]["safetensors"] == "0.7.0"
     assert manifest["dependencies"]["numpy"] == "2.5.4"
-    assert release.validate_release(root) is None
+    assert release.validate_release(release_dir) is None
 
 
 @pytest.mark.parametrize("passed", [False, None])
 def test_cnn_gru_release_requires_passing_selection(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    care_payload: dict[str, Any],
+    release_dir: Path,
     passed: bool | None,
 ) -> None:
     release = importlib.import_module("desktop.release")
-    root = _build_cnn_gru_release_dir(tmp_path, monkeypatch, care_payload)
-    model = root / "_internal/model"
+    model = release_dir / "_internal/model"
     metadata_path = model / "leaf-classifier.json"
     metadata = json.loads(metadata_path.read_bytes())
     if passed is None:
@@ -713,15 +581,14 @@ def test_cnn_gru_release_requires_passing_selection(
     ).hexdigest()
     write_json(manifest_path, manifest)
     with pytest.raises(ValueError, match="selection guardrail"):
-        release.build_manifest(root)
+        release.build_manifest(release_dir)
 
 
 def test_cnn_gru_release_exploratory_hold_opt_in_and_strict_enforcement(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, care_payload: dict[str, Any]
+    release_dir: Path
 ) -> None:
     release = importlib.import_module("desktop.release")
-    root = _build_cnn_gru_release_dir(tmp_path, monkeypatch, care_payload)
-    model = root / "_internal/model"
+    model = release_dir / "_internal/model"
     metadata_path = model / "leaf-classifier.json"
     manifest_path = model / "cnn-gru-release.json"
 
@@ -738,22 +605,22 @@ def test_cnn_gru_release_exploratory_hold_opt_in_and_strict_enforcement(
     # Without exploratory_hold=True, even explicit opt-in must reject.
     set_model_meta(guardrail_passed=False, exploratory_hold=False)
     with pytest.raises(ValueError, match="selection guardrail"):
-        release.build_manifest(root, allow_exploratory_hold=True)
+        release.build_manifest(release_dir, allow_exploratory_hold=True)
 
     # With exploratory_hold=True, default still rejects; opt-in seals and validates.
     set_model_meta(guardrail_passed=False, exploratory_hold=True)
     with pytest.raises(ValueError, match="selection guardrail"):
-        release.build_manifest(root)
-    manifest = release.build_manifest(root, allow_exploratory_hold=True)
+        release.build_manifest(release_dir)
+    manifest = release.build_manifest(release_dir, allow_exploratory_hold=True)
     assert manifest["exploratory_hold"] is True
-    write_json(root / release.MANIFEST_NAME, manifest)
-    assert release.validate_release(root) is None
+    write_json(release_dir / release.MANIFEST_NAME, manifest)
+    assert release.validate_release(release_dir) is None
 
     # Tampering manifest exploratory_hold to False must fail validation.
     manifest["exploratory_hold"] = False
-    write_json(root / release.MANIFEST_NAME, manifest)
+    write_json(release_dir / release.MANIFEST_NAME, manifest)
     with pytest.raises(ValueError, match="selection guardrail"):
-        release.validate_release(root)
+        release.validate_release(release_dir)
 
 
 @pytest.mark.parametrize(
@@ -767,14 +634,18 @@ def test_cnn_gru_release_exploratory_hold_opt_in_and_strict_enforcement(
     ],
 )
 def test_cnn_gru_release_rejects_missing_deps_fixture_and_mixed_formats(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    care_payload: dict[str, Any],
+    release_dir: Path,
     defect: str,
 ) -> None:
     release = importlib.import_module("desktop.release")
-    root = _build_cnn_gru_release_dir(tmp_path, monkeypatch, care_payload)
-    internal = root / "_internal"
+    internal = release_dir / "_internal"
+    error = {
+        "missing_safetensors": "bundled CNN-GRU runtime",
+        "missing_numpy": "bundled CNN-GRU runtime",
+        "fixture_model": "fixture CNN-GRU bundle forbidden",
+        "mixed_legacy": "extra weights",
+        "mixed_dinov2": "unexpected model file",
+    }[defect]
     if defect == "missing_safetensors":
         shutil.rmtree(internal / "safetensors-0.7.0.dist-info")
     elif defect == "missing_numpy":
@@ -796,5 +667,5 @@ def test_cnn_gru_release_rejects_missing_deps_fixture_and_mixed_formats(
     else:
         (internal / "model/dinov2-release.json").write_text("{}", encoding="utf-8")
 
-    with pytest.raises(ValueError):
-        release.build_manifest(root)
+    with pytest.raises(ValueError, match=error):
+        release.build_manifest(release_dir)

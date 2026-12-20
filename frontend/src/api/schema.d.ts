@@ -63,10 +63,14 @@ export interface components {
         CareAction: {
             /** Applicability */
             applicability: string;
+            /** Category */
+            category?: ("cultural" | "nutrition" | "ipm" | "general") | null;
             /** Source Ids */
             source_ids: string[];
             /** Text */
             text: string;
+            /** Timing Stage */
+            timing_stage?: string | null;
         };
         /** CareResponse */
         CareResponse: {
@@ -86,6 +90,8 @@ export interface components {
             class_id: string;
             /** Confusable Conditions */
             confusable_conditions: string[];
+            /** Disease Overview */
+            disease_overview?: string | null;
             /**
              * Expert Verified
              * @constant
@@ -123,6 +129,8 @@ export interface components {
             sources: components["schemas"]["CareSource"][];
             /** Symptoms */
             symptoms: string[];
+            /** Vn Pesticide Reference */
+            vn_pesticide_reference?: components["schemas"]["VnPesticideRef"][];
         };
         /** CareSource */
         CareSource: {
@@ -135,6 +143,8 @@ export interface components {
             geographic_scope: string;
             /** Locator */
             locator: string;
+            /** Origin Scope */
+            origin_scope?: ("vn" | "intl") | null;
             /** Rights Basis */
             rights_basis: string;
             /** Rights Evidence */
@@ -171,6 +181,16 @@ export interface components {
              * @constant
              */
             schema_version: "1";
+        };
+        /** FracIracRef */
+        FracIracRef: {
+            /** Code */
+            code: string;
+            /**
+             * System
+             * @enum {string}
+             */
+            system: "FRAC" | "IRAC";
         };
         /** HealthResponse */
         HealthResponse: {
@@ -221,6 +241,39 @@ export interface components {
             class_id: string;
             /** Score */
             score: number;
+        };
+        /** VnPesticideRef */
+        VnPesticideRef: {
+            /** Active Ingredients */
+            active_ingredients: string[];
+            /** Applicability */
+            applicability: string;
+            /**
+             * Checked At
+             * Format: date
+             */
+            checked_at: string;
+            /** Crop */
+            crop: string;
+            /** Frac Irac */
+            frac_irac?: components["schemas"]["FracIracRef"][];
+            /** Legal Basis */
+            legal_basis: string;
+            /** Phi Days */
+            phi_days?: number | null;
+            /**
+             * Phi Status
+             * @enum {string}
+             */
+            phi_status: "verified" | "conflicting" | "unverified" | "not_applicable";
+            /** Product Or Active */
+            product_or_active: string;
+            /** Safety Note */
+            safety_note: string;
+            /** Source Ids */
+            source_ids: string[];
+            /** Target Issue */
+            target_issue: string;
         };
     };
     responses: never;

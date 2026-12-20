@@ -3,27 +3,73 @@
   "name_vi": "Vàng xoăn lá",
   "name_en": "Tomato yellow leaf curl",
   "category": "disease",
+  "disease_overview": "Bọ phấn trắng truyền virus gây bệnh vàng xoăn lá cà chua (Tomato yellow leaf curl virus, TYLCV). Trời nóng, ít mưa thuận lợi cho bọ phấn phát triển và bệnh lan rộng. Một số cỏ dại như cà độc dược (Datura stramonium) có thể là ký chủ của virus.",
   "symptoms": [
-    "Cây có thể thấp, rậm; lá nhỏ, cuốn lên và vàng giữa gân hoặc ở mép, kèm giảm hoa và quả."
+    "Cây thấp, tán rậm, lá nhỏ và cuốn lên trên.",
+    "Phiến lá vàng giữa các gân và dọc mép lá.",
+    "Cây ít hoa, đậu ít quả hoặc không đậu quả. Plantwise mô tả quả không có triệu chứng nhìn thấy được."
   ],
   "confusable_conditions": [
-    "Nhện cũng có thể gây nhiều chấm vàng trên lá; kiểm tra mặt dưới và tơ để bổ sung quan sát, không tự xác nhận virus từ ảnh."
+    "Nhện cũng gây vàng lá, thường thành nhiều chấm nhỏ, có thể kèm tơ mịn và nhện ở mặt dưới.",
+    "Mốc lá thường bắt đầu ở lá thấp, với mảng vàng phía trên và lớp mốc xám nâu phía dưới."
   ],
   "observe_next": [
-    "Quan sát đọt, độ lớn lá, hoa và bọ phấn quanh cây; ghi nhận những cây khác có dấu hiệu tương tự."
+    "So sánh kích thước lá, hướng cuốn và màu giữa gân với cây cùng tuổi.",
+    "Tìm bọ phấn trắng trên cây và kiểm tra cỏ ký chủ quanh ruộng.",
+    "Quan sát số hoa, số quả và chiều cao cây. Không loại trừ TYLCV chỉ vì quả trông bình thường."
   ],
   "actions": [
     {
-      "text": "Khi chuẩn bị vụ mới, tìm giống có thông tin kháng hoặc chống chịu TYLCV phù hợp địa phương.",
+      "text": "Kiểm tra cả dáng cây, hoa và quả, đồng thời tìm bọ phấn trắng.",
       "source_ids": [
         "pw_yellow"
       ],
-      "applicability": "Nguyên tắc từ Kenya; cần đối chiếu giống và điều kiện canh tác tại Việt Nam, không tự chọn giống ngoại địa hoặc coi kháng là miễn nhiễm."
+      "applicability": "Một lá cuốn hoặc sự hiện diện của bọ phấn chưa đủ để xác nhận TYLCV.",
+      "category": "general",
+      "timing_stage": "Khi phát hiện lá cuốn vàng"
+    },
+    {
+      "text": "Loại bỏ cây bệnh khỏi ruộng và xử lý theo hướng dẫn tại địa phương.",
+      "source_ids": [
+        "pw_yellow"
+      ],
+      "applicability": "Xác nhận nguyên nhân trước khi nhổ cây, không dựa riêng vào dự đoán từ ảnh.",
+      "category": "cultural",
+      "timing_stage": "Khi đã xác định cây bệnh"
+    },
+    {
+      "text": "Nhận diện và dọn cỏ ký chủ như cà độc dược (Datura stramonium) quanh ruộng.",
+      "source_ids": [
+        "pw_yellow"
+      ],
+      "applicability": "Áp dụng khi xác định đúng loài cỏ ký chủ.",
+      "category": "ipm",
+      "timing_stage": "Trong vụ"
+    },
+    {
+      "text": "Cân nhắc trồng hàng ngô bao quanh ruộng cà chua để hạn chế bọ phấn tiếp cận cây.",
+      "source_ids": [
+        "pw_yellow"
+      ],
+      "applicability": "Nguồn Kenya mô tả hàng rào cây trồng, chưa đánh giá hiệu quả tại địa phương.",
+      "category": "ipm",
+      "timing_stage": "Khi bố trí ruộng"
+    },
+    {
+      "text": "Chọn giống kháng hoặc chống chịu TYLCV phù hợp với nơi trồng.",
+      "source_ids": [
+        "pw_yellow"
+      ],
+      "applicability": "Kiểm tra thông tin giống. Cây chống chịu vẫn cần được theo dõi.",
+      "category": "ipm",
+      "timing_stage": "Trước vụ mới"
     }
   ],
+  "vn_pesticide_reference": [],
   "limits": [
-    "Ảnh và điểm mô hình không xác nhận bệnh học. Nội dung tham khảo chưa được thẩm định chuyên môn tại địa phương.",
-    "Chỉ biên soạn phần quan sát và canh tác có nguồn; không áp liều thuốc, biện pháp đốt cây hoặc lịch mùa vụ từ tài liệu nước ngoài."
+    "Ảnh lá và điểm mô hình không đủ để kết luận về toàn cây hoặc xác nhận tác nhân. Nội dung chưa được thẩm định chuyên môn tại địa phương.",
+    "Không áp dụng liều thuốc từ tài liệu nước ngoài. Chưa xác minh thời gian cách ly (PHI) trên nhãn gốc tại Việt Nam. Không suy ra số ngày cách ly từ thẻ này.",
+    "Plantwise chỉ nêu nhóm thuốc kiểm soát bọ phấn, không nêu hoạt chất cụ thể. Không thể dựa vào vẻ ngoài của quả để kết luận cây sạch virus."
   ],
   "sources": [
     {
@@ -32,9 +78,10 @@
       "locator": "Trang 1, Recognize the problem; Background; Management / Non-chemical control",
       "geographic_scope": "Kenya, 12/2012; tài liệu ghi nhiều nước có vấn đề này, chưa là quy trình đã thẩm định tại Việt Nam",
       "rights_status": "permitted",
-      "rights_basis": "Tomato Yellow Leaf Curl Virus on Tomato. KENGAP Horticulture, The Tomato Farming Handbook (2011); Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản Việt do agent dịch/rút gọn, bỏ ảnh và phần thuốc; bản phái sinh áp dụng cùng giấy phép. Không có bảo đảm hoặc chứng thực của CABI/tác giả. Chủ dự án Công Văn chấp thuận bản biên soạn để tham khảo offline ngày 2026-11-05, giữ ghi công và CC BY-SA 4.0.",
+      "rights_basis": "Tomato Yellow Leaf Curl Virus on Tomato. KENGAP Horticulture, The Tomato Farming Handbook (2011); Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
       "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804221.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
     },
     {
       "source_id": "pw_mites",
@@ -42,13 +89,25 @@
       "locator": "Trang 1, Recognize the problem; Background; Management / Cultural",
       "geographic_scope": "Kenya, 10/2012; cà chua ngoài đồng và nhà kính",
       "rights_status": "permitted",
-      "rights_basis": "Tomato red spider mite. Faith Toroitich, James Kimani; University of Nairobi; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản Việt do agent dịch/rút gọn, bỏ ảnh và phần thuốc; bản phái sinh áp dụng cùng giấy phép. Không có bảo đảm hoặc chứng thực của CABI/tác giả. Chủ dự án Công Văn chấp thuận bản biên soạn để tham khảo offline ngày 2026-11-05, giữ ghi công và CC BY-SA 4.0.",
+      "rights_basis": "Tomato red spider mite. Faith Toroitich, James Kimani; University of Nairobi; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
       "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804187.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
+    },
+    {
+      "source_id": "pw_leaf_mold",
+      "url": "https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804306.pdf",
+      "locator": "Trang 1, 问题识别 (nhận biết); 背景 (bối cảnh); 管理 / 1. 农业防治 (quản lý canh tác)",
+      "geographic_scope": "Trung Quốc; tạo 2012, sửa 2020; phần canh tác mô tả nhà kính",
+      "rights_status": "permitted",
+      "rights_basis": "番茄叶霉病 (Mốc lá cà chua). 赵世福, 北京市顺义区植保植检站; Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
+      "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804306.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
     }
   ],
   "reviewer": "Công Văn",
-  "checked_at": "2026-11-05",
+  "checked_at": "2026-12-20",
   "review_status": "source_checked",
   "reviewer_role": "project_author",
   "expert_verified": false

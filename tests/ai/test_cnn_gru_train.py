@@ -18,7 +18,7 @@ import pytest
 import torch
 from PIL import Image
 
-from ai.artifacts import _name
+from ai.bundle_io import _name
 from ai.cnn_gru_inference import (
     CNN_GRU_FILES,
     MAX_WEIGHT_BYTES,
@@ -47,7 +47,7 @@ from ai.cnn_gru_train import (
 from ai.cnn_gru_train import (
     main as train_main,
 )
-from ai.dinov3_field import CLASSES
+from ai.contracts import CLASSES
 
 
 def _make_split_rows() -> list[dict[str, str]]:

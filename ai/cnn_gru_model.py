@@ -15,7 +15,7 @@ from torch import nn
 from torchvision import models  # type: ignore[import-untyped]
 from torchvision import transforms as T
 
-from ai.data import MAX_PIXELS
+from ai.contracts import MAX_PIXELS
 
 SUPPORTED_BACKBONES: tuple[str, ...] = (
     "resnet50",

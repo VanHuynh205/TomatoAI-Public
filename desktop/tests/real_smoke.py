@@ -19,9 +19,6 @@ from PIL import Image
 
 from ai.cnn_gru_inference import CNN_GRU_MANIFEST, CnnGruPredictor
 from ai.contracts import Prediction
-from ai.dinov2_inference import DINO_V2_MANIFEST, DinoV2Predictor
-from ai.inference import Predictor
-from backend.app import PredictorContract
 from backend.care import CareCatalog
 from backend.schemas import CareResponse, HealthResponse, PredictResponse
 from desktop.server import DEFAULT_MODEL_BUNDLE
@@ -40,6 +37,7 @@ def assert_parity(
     assert actual.class_id == expected.class_id
     assert actual.model_version == expected.model_version
     assert actual.knowledge_version == knowledge
+    assert tuple(actual.warnings) == expected.warnings
     assert actual.care_card_id == (
         expected.class_id if expected.status == "ok" else None
     )
@@ -65,13 +63,9 @@ def run(report_path: Path, port: int, bundle: Path | None = None) -> None:
         ROOT / "desktop/tests/fixtures" / name
         for name in ("healthy.png", "healthy.jpg", "uncertain.png")
     ]
-    is_dinov2 = (model_dir / DINO_V2_MANIFEST).is_file()
-    is_cnn_gru = (model_dir / CNN_GRU_MANIFEST).is_file()
-    model_inputs = (
-        sorted(p for p in model_dir.iterdir() if p.is_file())
-        if (is_dinov2 or is_cnn_gru)
-        else [model_dir / "metadata.json", model_dir / "model.pth"]
-    )
+    if not (model_dir / CNN_GRU_MANIFEST).is_file():
+        raise ValueError("Real smoke requires a CNN-GRU bundle")
+    model_inputs = sorted(p for p in model_dir.iterdir() if p.is_file())
     inputs = [*model_inputs, care_path, *images]
 
     def _label(path: Path) -> str:
@@ -84,12 +78,8 @@ def run(report_path: Path, port: int, bundle: Path | None = None) -> None:
     before = {
         _label(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs
     }
-    predictor: PredictorContract = (
-        DinoV2Predictor(model_dir)
-        if is_dinov2
-        else CnnGruPredictor(model_dir)
-        if is_cnn_gru
-        else Predictor(model_dir, device="cpu")
+    predictor = CnnGruPredictor(
+        model_dir, require_trained=True, top_k=None, explain_uncertain=True
     )
     catalog.validate_model_classes(predictor.class_ids)
     token = secrets.token_urlsafe(32)

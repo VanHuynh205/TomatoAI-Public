@@ -5,7 +5,7 @@
 ## Thay đổi setup so với bản `v0.1.0`
 
 - **Đường dẫn bundle mặc định mới:** `ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/` (thay cho `ai/artifacts/cnn-bigru-20261118-g2-convnext_tiny_axial_bigru/`).
-- **Tệp tải trọng số mới:** `TomatoDesktop-G2-v4-model.zip` tại [Release `v0.2.0-g2-leaf-v4-fresh384`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.2.0-g2-leaf-v4-fresh384).
+- **Tệp tải trọng số mới:** `TomatoDesktop-G2-v4-model.zip` tại [Release `v0.3.0-g2-leaf-v4-care-v1.1`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.3.0-g2-leaf-v4-care-v1.1).
 - **Nhãn hiển thị trên giao diện:** `G2 · 30/11/2026` (ảnh đầu vào `384 px`, ngưỡng `0.7506`, nhiệt độ `1.4411`).
 - Các yêu cầu nền tảng (`uv`, CPython `3.12.14` x64, Node.js `26+`, WebView2 Evergreen, `desktop/requirements-runtime-cpu.lock`) **giữ nguyên như trước**.
 
@@ -18,7 +18,7 @@ git clone https://github.com/VanHuynh205/TomatoAI-Public.git
 Set-Location TomatoAI-Public
 ```
 
-Tải `TomatoDesktop-G2-v4-model.zip` cùng `SHA256SUMS.txt` từ [Release `v0.2.0-g2-leaf-v4-fresh384`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.2.0-g2-leaf-v4-fresh384). Kiểm tra checksum bằng `Get-FileHash .\TomatoDesktop-G2-v4-model.zip -Algorithm SHA256`, sau đó giải nén ZIP vào **gốc repo** để đặt đủ ba tệp trong thư mục sau:
+Tải `TomatoDesktop-G2-v4-model.zip` cùng `SHA256SUMS.txt` từ [Release `v0.3.0-g2-leaf-v4-care-v1.1`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.3.0-g2-leaf-v4-care-v1.1). Kiểm tra checksum bằng `Get-FileHash .\TomatoDesktop-G2-v4-model.zip -Algorithm SHA256`, sau đó giải nén ZIP vào **gốc repo** để đặt đủ ba tệp trong thư mục sau:
 
 ```text
 ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/
@@ -45,10 +45,10 @@ Nếu báo thiếu bundle, kiểm tra đường dẫn `ai/artifacts/g2-leaf-v4-2
 
 ## Chạy app có sẵn
 
-1. Tải `TomatoDesktop-Windows-x64-g2-v4.zip` và `SHA256SUMS.txt` từ [Release `v0.2.0-g2-leaf-v4-fresh384`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.2.0-g2-leaf-v4-fresh384).
+1. Tải `TomatoDesktop-Windows-x64-g2-v4.zip` và `SHA256SUMS.txt` từ [Release `v0.3.0-g2-leaf-v4-care-v1.1`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.3.0-g2-leaf-v4-care-v1.1).
 2. Chạy `Get-FileHash .\TomatoDesktop-Windows-x64-g2-v4.zip -Algorithm SHA256`. Chuỗi băm phải trùng dòng mang cùng tên ZIP trong `SHA256SUMS.txt`.
 3. Giải nén toàn bộ ZIP và mở `TomatoDesktop\TomatoDesktop.exe`. Giữ `_internal/` và `release-manifest.json` cùng thư mục với EXE.
-4. Chọn ảnh PNG hoặc JPEG rồi bấm **Nhận diện**. Ứng dụng hiển thị nhãn mô hình `G2 · 30/11/2026` (`G2_v4_B_fresh384`, `384 px`) và tri thức `care-v1`.
+4. Chọn ảnh JPEG, PNG, WebP hoặc BMP rồi bấm **Nhận diện**. Ứng dụng hiển thị nhãn mô hình `G2 · 30/11/2026` (`G2_v4_B_fresh384`, `384 px`) và tri thức `care-v1.1`. Kết quả dưới ngưỡng hiển thị gợi ý cần đối chiếu (chỉ mở thẻ chăm sóc khi người dùng chủ động bấm).
 
 Windows có thể hiện cảnh báo nếu EXE chưa ký Authenticode. Đối chiếu nguồn tải và checksum trước khi quyết định chạy. Máy đã có WebView2 Evergreen có thể suy luận offline; các liên kết nguồn chăm sóc mở qua trình duyệt ngoài.
 
@@ -94,6 +94,8 @@ Pop-Location
 
 Kho mã nguồn chứa đầy đủ công cụ huấn luyện, hiệu chuẩn, đóng gói Colab và đánh giá độ chính xác cho G2-Leaf (`v1`–`v4.2`) và G2-Fruit. Dữ liệu ảnh gốc từ các bộ bên thứ ba không lưu trực tiếp trong Git (xem [DATASET_ATTRIBUTIONS.md](../DATASET_ATTRIBUTIONS.md) và `docs/progress/2026-12-01-g2-leaf-v4-1/wave2-accepted-datasets.md` để tải đúng nguồn).
 
+> **Lưu ý lưu trữ lịch sử (`v0.3.0`):** Từ `v0.3.0`, kho đã gỡ các module model cũ (`B0`/`ResNet50`/`DINO`/`YOLO`) khỏi `ai/`. Các script Colab, đánh giá và đóng gói lịch sử dưới `docs/progress/2026-11-30-g2-leaf-v4/`, `docs/progress/2026-12-01-g2-leaf-v4-1/` và `docs/progress/2026-12-03-g2-leaf-v4-2/` (cùng hàm băm `ai/data.py` cũ trong `ai/g2_leaf_geometry.py`) được giữ lại để tham chiếu và yêu cầu checkout commit trước khi dọn (`git checkout 701b220`, tag `v0.2.0-g2-leaf-v4-fresh384`) để chạy lại nguyên trạng. Luồng G2 đang hoạt động nằm tại `ai/cnn_gru_train.py`, `ai/cnn_gru_model.py`, `ai/cnn_gru_inference.py`, `ai/calibration.py`, `ai/g2_leaf_screen.py` và `ai/bundle_io.py`.
+
 1. **Cài thêm công cụ kiểm thử AI cục bộ** (trên `.venv-dev` đã cài ở trên):
    ```powershell
    & ./.venv-dev/Scripts/python.exe -m pytest tests/ai/test_cnn_gru_inference.py tests/ai/test_cnn_gru_model.py tests/ai/test_calibration.py
@@ -107,7 +109,7 @@ Kho mã nguồn chứa đầy đủ công cụ huấn luyện, hiệu chuẩn, �
 3. **Đo độ chính xác và benchmark model sau khi train:**
    - Tổng hợp chỉ số đối chiếu: [docs/experiments/g2-leaf-v4-benchmark-2026-12-03.md](experiments/g2-leaf-v4-benchmark-2026-12-03.md).
    - Bộ script đánh giá chuẩn:
-     - `ai/benchmark.py` và `ai/evaluate.py` (giao thức đánh giá chung).
+     - `ai/g2_leaf_screen.py` và `ai/g2_leaf_audit.py` (sàng lọc và kiểm định dữ liệu G2-Leaf).
      - `docs/progress/2026-11-30-g2-leaf-v4/eval_v4_diag_ep30.py` (đánh giá 7 tập holdout + đo độ trễ CPU).
      - `docs/progress/2026-12-01-g2-leaf-v4-1/eval_v4_1_benchmark.py` và `eval_v4_1_hold_diag.py` (chấm điểm guardrail và sàn tụt lùi cứng).
      - `docs/progress/2026-12-03-g2-leaf-v4-2/eval_v4_2_pilot_gate.py` và `eval_v4_2_fresh_baselines.py` (đánh giá 2-view FP32 trên `val_select`, `eval-fresh` và hiệu chuẩn kép).
@@ -115,6 +117,7 @@ Kho mã nguồn chứa đầy đủ công cụ huấn luyện, hiệu chuẩn, �
 ## Đóng gói Windows onedir
 
 ```powershell
+uv pip install --python .venv-runtime/Scripts/python.exe --no-deps --no-build-isolation .
 & ./.venv-runtime/Scripts/python.exe -m PyInstaller desktop/app.spec
 # Với model đạt guardrail_passed: true:
 & ./.venv-runtime/Scripts/python.exe -m desktop.release build-manifest --directory dist/TomatoDesktop

@@ -8,6 +8,7 @@ import json
 import re
 import stat
 import tarfile
+import warnings
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Iterator, Sequence
 from contextlib import ExitStack
@@ -21,9 +22,33 @@ from zipfile import ZipFile
 import cv2
 import numpy as np
 from numpy.typing import NDArray
-from PIL import Image
+from PIL import Image, ImageOps, UnidentifiedImageError
 
-from ai.data import _decode_rgb
+from ai.contracts import MAX_PIXELS
+
+
+def _decode_rgb(stream: BinaryIO) -> Image.Image:
+    """Return detached, oriented RGB pixels within the shared decode budget."""
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            with Image.open(stream) as image:
+                if image.width * image.height > MAX_PIXELS:
+                    raise Image.DecompressionBombError("pixel_limit")
+                image.load()
+                with ImageOps.exif_transpose(image) as oriented:
+                    return oriented.convert("RGB")
+    except (Image.DecompressionBombError, Image.DecompressionBombWarning) as error:
+        raise ValueError("pixel_limit") from error
+    except (
+        UnidentifiedImageError,
+        OSError,
+        SyntaxError,
+        ValueError,
+        EOFError,
+        NotImplementedError,
+    ) as error:
+        raise ValueError("decode_error") from error
 
 ORIENTATIONS = (
     ("identity", None),

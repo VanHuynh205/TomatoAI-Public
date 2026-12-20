@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 
 from backend.tests.test_contract import care_payload as care_payload  # noqa: PLC0414
+from backend.tests.test_contract import pesticide_payload as pesticide_payload  # noqa: PLC0414
 
 
 def write(path: Path, value: Any) -> None:
@@ -38,6 +39,11 @@ def test_catalog_lookup_coverage_and_readonly(
     assert catalog.artifact_kind == "fixture"
     card = catalog.get("healthy")
     assert card is not None and card.class_id == "healthy"
+    assert card.disease_overview is None
+    assert card.vn_pesticide_reference == []
+    assert card.actions[0].category is None
+    assert card.actions[0].timing_stage is None
+    assert card.sources[0].origin_scope is None
     assert catalog.get("../../secret") is None
     catalog.validate_model_classes(["healthy"])
     with pytest.raises(ValueError, match="missing care"):
@@ -168,16 +174,31 @@ def test_export_exact_allowlist_deterministic_atomic(
     assert output.read_bytes() == first
     value = json.loads(first)
     assert [card["class_id"] for card in value["cards"]] == ["healthy"]
+    assert value["cards"] == [json.loads(before[cards / "healthy.json"])]
     assert value["artifact_kind"] == "curated"
     assert CareCatalog.load(output).knowledge_version == "care-v1"
     assert all(p.read_bytes() == content for p, content in before.items())
 
 
 @pytest.mark.parametrize(
-    "mutation", ["hash", "path", "id", "duplicate", "rights", "scope", "use", "schema"]
+    "mutation",
+    [
+        "hash",
+        "path",
+        "id",
+        "duplicate",
+        "rights",
+        "scope",
+        "extra",
+        "phi",
+        "use",
+        "schema",
+    ],
 )
 def test_export_fails_without_touching_existing_output(
-    export_case: tuple[Path, Path, Path], mutation: str
+    export_case: tuple[Path, Path, Path],
+    pesticide_payload: dict[str, Any],
+    mutation: str,
 ) -> None:
     from desktop.build_care import export_care
 
@@ -193,10 +214,16 @@ def test_export_fails_without_touching_existing_output(
         row["class_id"] = "other"
     elif mutation == "duplicate":
         value["cards"].append(row.copy())
-    elif mutation in ("rights", "scope"):
-        card = json.loads((cards / "healthy.json").read_text())
-        key = "rights_status" if mutation == "rights" else "geographic_scope"
-        card["sources"][0][key] = "pending" if mutation == "rights" else "unknown"
+    elif mutation in ("rights", "scope", "extra", "phi"):
+        card = json.loads((cards / "healthy.json").read_bytes())
+        if mutation == "phi":
+            card["vn_pesticide_reference"] = [{**pesticide_payload, "phi_days": 7}]
+        elif mutation == "extra":
+            card["typo"] = True
+        elif mutation == "rights":
+            card["sources"][0]["rights_status"] = "pending"
+        else:
+            card["sources"][0]["geographic_scope"] = "unknown"
         write(cards / "healthy.json", card)
         row["sha256"] = hashlib.sha256(
             (cards / "healthy.json").read_bytes()
@@ -209,6 +236,23 @@ def test_export_fails_without_touching_existing_output(
     with pytest.raises(ValueError):
         export_care(cards, allowlist, output)
     assert output.read_text() == "old output"
+
+
+def test_export_preserves_explicit_null_phi(
+    export_case: tuple[Path, Path, Path], pesticide_payload: dict[str, Any]
+) -> None:
+    from desktop.build_care import export_care
+
+    cards, allowlist, output = export_case
+    draft = cards / "healthy.json"
+    card = json.loads(draft.read_bytes())
+    card["vn_pesticide_reference"] = [pesticide_payload]
+    write(draft, card)
+    allowed = json.loads(allowlist.read_bytes())
+    allowed["cards"][0]["sha256"] = hashlib.sha256(draft.read_bytes()).hexdigest()
+    write(allowlist, allowed)
+    export_care(cards, allowlist, output)
+    assert json.loads(output.read_bytes())["cards"] == [card]
 
 
 def test_export_cli(export_case: tuple[Path, Path, Path]) -> None:

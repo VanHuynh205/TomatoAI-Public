@@ -11,23 +11,34 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
+from ai.cnn_gru_inference import CnnGruPredictor
 from ai.contracts import Prediction, ScoredClass
 from backend.care import CareCatalog
 from backend.tests.conftest import FakePredictor
 from backend.tests.test_predict import encoded, multipart
 from backend.tests.test_security import app_for
-from tests.ai.test_yolo import yolo_bundle as yolo_bundle  # noqa: PLC0414
+from tests.ai.cnn_gru_bundle import write_cnn_gru_bundle
+
+
+@pytest.fixture(scope="module")
+def cnn_gru_predictor(tmp_path_factory: pytest.TempPathFactory) -> CnnGruPredictor:
+    bundle = write_cnn_gru_bundle(
+        tmp_path_factory.mktemp("cnn-gru-api"),
+        artifact_kind="fixture",
+        model_version="cnn-gru-fixture-v1",
+        use_gru_head=False,
+    )
+    return CnnGruPredictor(bundle)
 
 
 @pytest.mark.parametrize("mode", ["RGB", "L", "RGBA", "EXIF"])
-def test_yolo_bundle_predictor_api_tracer(
-    yolo_bundle: Path, mode: str, auth: dict[str, str]
+def test_cnn_gru_bundle_predictor_api_tracer(
+    cnn_gru_predictor: CnnGruPredictor, mode: str, auth: dict[str, str]
 ) -> None:
-    from ai.inference import Predictor
     from backend.app import create_app
     from backend.images import decode_image
 
-    predictor = Predictor(yolo_bundle)
+    predictor = cnn_gru_predictor
     root = Path(__file__).resolve().parents[2]
     catalog = CareCatalog.load(root / "infra/knowledge/care-v1.json")
     app = create_app(
@@ -50,7 +61,7 @@ def test_yolo_bundle_predictor_api_tracer(
     mime, suffix = ("image/jpeg", "jpg") if mode == "EXIF" else ("image/png", "png")
     with TestClient(app, base_url="http://127.0.0.1:8765") as client:
         health = client.get("/api/v1/health", headers=auth).json()
-        assert health["ready"] and health["model_version"] == "yolo-fixture-v1"
+        assert health["ready"] and health["model_version"] == "cnn-gru-fixture-v1"
         response = client.post(
             "/api/v1/predict",
             files={"image": (f"leaf.{suffix}", payload, mime)},

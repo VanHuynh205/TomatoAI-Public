@@ -60,7 +60,11 @@ def export_care(cards_dir: Path, allowlist_path: Path, output_path: Path) -> Non
     )
     content = (
         json.dumps(
-            bundle.model_dump(mode="json"), ensure_ascii=False, sort_keys=True, indent=2
+            # Keep older bundles byte-stable while preserving explicit nulls.
+            bundle.model_dump(mode="json", exclude_unset=True),
+            ensure_ascii=False,
+            sort_keys=True,
+            indent=2,
         )
         + "\n"
     ).encode("utf-8")

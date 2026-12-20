@@ -3,38 +3,106 @@
   "name_vi": "Đốm vi khuẩn",
   "name_en": "Bacterial spot",
   "category": "disease",
+  "disease_overview": "Đốm vi khuẩn có thể xuất hiện từ giai đoạn cây con đến khi cây trưởng thành. Plantwise ghi tên tác nhân là Xanthomonas campestris pv. vesicatoria. Hạt giống có thể mang mầm bệnh. Làm việc khi tán ướt hoặc tưới phun lên lá lúc chiều muộn dễ làm bệnh lan trong ruộng.",
   "symptoms": [
-    "Vết trên lá có thể trông úng nước, rồi chuyển từ vàng sang nâu sẫm; quả có thể xuất hiện đốm sần nâu."
+    "Lá có vết như thấm nước, sau đó chuyển từ vàng sang nâu sẫm.",
+    "Hoa bị bệnh có thể rụng.",
+    "Trên quả, vết tròn úng nước biến thành đốm nâu hơi gồ, sần như vảy, có thể nứt hoặc có quầng vàng."
   ],
   "confusable_conditions": [
-    "Đốm Septoria cũng tạo đốm nhỏ trên lá; màu đốm đơn lẻ không đủ phân biệt."
+    "Đốm Septoria cũng có thể úng nước lúc đầu. Về sau, giữa đốm nhỏ trên lá già thường có chấm sẫm màu.",
+    "Mốc sương thường tạo vết loang không đều. Khi trời ẩm, rìa vết có thể phủ lớp trắng mịn ở mặt dưới lá."
   ],
   "observe_next": [
-    "Quan sát thêm lá già, mặt dưới lá và quả; ghi nhận cây có bị thao tác khi tán còn ướt hay không."
+    "So sánh màu và bề mặt của các vết mới với vết cũ trên cùng cây.",
+    "Tìm đốm sần, vết nứt trên quả và kiểm tra xem hoa có rụng bất thường không.",
+    "Ghi lại thời điểm tưới phun, mưa hoặc chăm sóc khi lá còn ướt."
   ],
   "actions": [
     {
-      "text": "Tránh thao tác trên cây hoặc ruộng khi tán còn ướt để hạn chế phát tán.",
+      "text": "Chờ tán lá khô mới tỉa, buộc cây hoặc đi lại chăm sóc trong ruộng.",
       "source_ids": [
         "pw_bacterial"
       ],
-      "applicability": "Biện pháp trong factsheet Kenya; cần đối chiếu mưa, tưới và điều kiện lao động tại nơi trồng."
+      "applicability": "Đặc biệt sau mưa hoặc tưới phun.",
+      "category": "cultural",
+      "timing_stage": "Khi lá còn ướt"
+    },
+    {
+      "text": "Ưu tiên tưới rãnh. Nếu phải tưới phun, chọn lúc lá khô nhanh và tránh tưới lên tán vào chiều tối.",
+      "source_ids": [
+        "pw_bacterial"
+      ],
+      "applicability": "Chọn cách tưới phù hợp với khả năng thoát nước của luống.",
+      "category": "nutrition",
+      "timing_stage": "Buổi sáng"
+    },
+    {
+      "text": "Chọn hạt giống có chứng nhận sạch bệnh.",
+      "source_ids": [
+        "pw_bacterial"
+      ],
+      "applicability": "Kiểm tra chứng nhận của lô hạt.",
+      "category": "ipm",
+      "timing_stage": "Trước khi gieo"
+    },
+    {
+      "text": "Luân canh với cây ngoài họ Cà, tránh trồng tiếp ớt, cà tím hoặc khoai tây.",
+      "source_ids": [
+        "pw_bacterial"
+      ],
+      "applicability": "Áp dụng trên luống đã trồng cà chua.",
+      "category": "ipm",
+      "timing_stage": "Khi bố trí vụ sau"
+    }
+  ],
+  "vn_pesticide_reference": [
+    {
+      "product_or_active": "Đồng + mancozeb",
+      "active_ingredients": [
+        "Đồng",
+        "Mancozeb"
+      ],
+      "frac_irac": [
+        {
+          "system": "FRAC",
+          "code": "M01"
+        },
+        {
+          "system": "FRAC",
+          "code": "M03"
+        }
+      ],
+      "crop": "Cà chua",
+      "target_issue": "Đốm vi khuẩn",
+      "phi_status": "unverified",
+      "phi_days": null,
+      "legal_basis": "Tra cứu Thông tư 75/2025/TT-BNNMT, Thông tư 28/2026/TT-BNNMT và văn bản hiện hành. Chưa xác minh đăng ký cho cặp cây trồng và đối tượng này.",
+      "safety_note": "Tham khảo hoạt chất theo nguồn Plantwise nước ngoài; phải kiểm tra danh mục Thông tư 75/2025/TT-BNNMT, 28/2026/TT-BNNMT và nhãn thuốc đăng ký tại Việt Nam trước khi dùng. Đối chiếu thời gian cách ly (PHI) trên nhãn gốc.",
+      "applicability": "Tên hoạt chất trong tài liệu Kenya chỉ để tra cứu. Không suy ra sản phẩm được phép dùng tại Việt Nam hoặc tự phối trộn.",
+      "checked_at": "2026-12-20",
+      "source_ids": [
+        "pw_bacterial",
+        "vn_tt75",
+        "vn_tt28"
+      ]
     }
   ],
   "limits": [
-    "Ảnh và điểm mô hình không xác nhận bệnh học. Nội dung tham khảo chưa được thẩm định chuyên môn tại địa phương.",
-    "Chỉ biên soạn phần quan sát và canh tác có nguồn; không áp liều thuốc, biện pháp đốt cây hoặc lịch mùa vụ từ tài liệu nước ngoài."
+    "Ảnh lá và điểm mô hình không đủ để kết luận về toàn cây hoặc xác nhận tác nhân. Nội dung chưa được thẩm định chuyên môn tại địa phương.",
+    "Không áp dụng liều thuốc từ tài liệu nước ngoài. Chưa xác minh thời gian cách ly (PHI) trên nhãn gốc tại Việt Nam. Không suy ra số ngày cách ly từ thẻ này."
   ],
   "sources": [
     {
       "source_id": "pw_bacterial",
       "url": "https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804207.pdf",
-      "locator": "Trang 1, Recognize the problem; Background; Management / Non-chemical control",
+      "locator": "Trang 1, Recognize the problem; Background; Management / Non-chemical control; Management / Chemical control",
       "geographic_scope": "Kenya, 12/2012; tài liệu ghi nhiều nước có vấn đề này, chưa là quy trình đã thẩm định tại Việt Nam",
       "rights_status": "permitted",
-      "rights_basis": "Bacterial Spot on tomato. KENGAP Horticulture, The Tomato Farming Handbook (2011); Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản Việt do agent dịch/rút gọn, bỏ ảnh và phần thuốc; bản phái sinh áp dụng cùng giấy phép. Không có bảo đảm hoặc chứng thực của CABI/tác giả. Chủ dự án Công Văn chấp thuận bản biên soạn để tham khảo offline ngày 2026-11-05, giữ ghi công và CC BY-SA 4.0.",
+      "rights_basis": "Bacterial Spot on tomato. KENGAP Horticulture, The Tomato Farming Handbook (2011); Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
       "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804207.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
     },
     {
       "source_id": "pw_septoria",
@@ -42,13 +110,47 @@
       "locator": "Trang 1, Recognize the problem; Background; Management / Non-chemical control",
       "geographic_scope": "Kenya, 12/2012; nguồn ghi All Countries, không đồng nghĩa đã thẩm định tại Việt Nam",
       "rights_status": "permitted",
-      "rights_basis": "Septoria on Tomato. KENGAP Horticulture, The Tomato Farming Handbook (2011); Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản Việt do agent dịch/rút gọn, bỏ ảnh và phần thuốc; bản phái sinh áp dụng cùng giấy phép. Không có bảo đảm hoặc chứng thực của CABI/tác giả. Chủ dự án Công Văn chấp thuận bản biên soạn để tham khảo offline ngày 2026-11-05, giữ ghi công và CC BY-SA 4.0.",
+      "rights_basis": "Septoria on Tomato. KENGAP Horticulture, The Tomato Farming Handbook (2011); Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
       "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804217.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
+    },
+    {
+      "source_id": "pw_late",
+      "url": "https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804214.pdf",
+      "locator": "Trang 1, Recognize the problem; Background; Management / Non-chemical control",
+      "geographic_scope": "Kenya, 12/2012; tài liệu ghi nhiều nước có vấn đề này, chưa là quy trình đã thẩm định tại Việt Nam",
+      "rights_status": "permitted",
+      "rights_basis": "Late blight on Tomato. KENGAP Horticulture, The Tomato Farming Handbook (2011); Plantwise biên tập. ©CAB International. Văn bản nguồn ghi CC BY-SA 4.0. Bản tiếng Việt do trợ lý AI của dự án dịch, rút gọn và đối chiếu triệu chứng, bỏ ảnh và liều thuốc. Bản phái sinh áp dụng CC BY-SA 4.0. CABI và tác giả không bảo đảm hoặc chứng thực bản dịch. Công Văn chấp thuận bản biên soạn đầu tiên ngày 05/11/2026 để tham khảo offline và yêu cầu mở rộng ngày 20/12/2026.",
+      "rights_evidence": "Thông báo giấy phép ở cuối trang 1: https://factsheetadmin.plantwise.org/Uploads/PDFs/20137804214.pdf ; điều khoản: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "checked_at": "2026-12-20",
+      "origin_scope": "intl"
+    },
+    {
+      "source_id": "vn_tt75",
+      "url": "https://ppd.gov.vn/tin-moi-nhat-289/thong-tu-so-752025tt-bnnmt-ban-hanh-danh-muc-thuoc-bao-ve-thuc-vat-duoc-phep-su-dung-tai-viet-nam-va-danh-muc-thuoc-bao-ve-thuc-vat-cam-su-dung-tai-viet-nam.html",
+      "locator": "Thông tư 75/2025/TT-BNNMT và phụ lục về danh mục thuốc bảo vệ thực vật được phép và cấm sử dụng",
+      "geographic_scope": "Việt Nam. Chỉ dẫn tra cứu văn bản, chưa kiểm tra đăng ký từng sản phẩm.",
+      "origin_scope": "vn",
+      "rights_status": "permitted",
+      "rights_basis": "Khoản 2 Điều 15 Luật Sở hữu trí tuệ loại văn bản quy phạm pháp luật khỏi phạm vi bảo hộ quyền tác giả. Chỉ dẫn số hiệu và liên kết, không sao chép bài giới thiệu hoặc nhãn thuốc.",
+      "rights_evidence": "Luật Sở hữu trí tuệ, Điều 15 khoản 2, https://vanban.chinhphu.vn/?docid=219876&pageid=27160",
+      "checked_at": "2026-12-20"
+    },
+    {
+      "source_id": "vn_tt28",
+      "url": "https://www.ppd.gov.vn/van-ban-chinh-sach/thong-tu-282026tt-bnnmt-ngay-3062026-sua-doi--bo-sung-thong-tu-so-752025tt-bnnmt.html",
+      "locator": "Thông tư 28/2026/TT-BNNMT và phụ lục sửa đổi, bổ sung Thông tư 75/2025/TT-BNNMT",
+      "geographic_scope": "Việt Nam. Chỉ dẫn tra cứu văn bản, chưa kiểm tra đăng ký từng sản phẩm.",
+      "origin_scope": "vn",
+      "rights_status": "permitted",
+      "rights_basis": "Khoản 2 Điều 15 Luật Sở hữu trí tuệ loại văn bản quy phạm pháp luật khỏi phạm vi bảo hộ quyền tác giả. Chỉ dẫn số hiệu và liên kết, không sao chép bài giới thiệu hoặc nhãn thuốc.",
+      "rights_evidence": "Luật Sở hữu trí tuệ, Điều 15 khoản 2, https://vanban.chinhphu.vn/?docid=219876&pageid=27160",
+      "checked_at": "2026-12-20"
     }
   ],
   "reviewer": "Công Văn",
-  "checked_at": "2026-11-05",
+  "checked_at": "2026-12-20",
   "review_status": "source_checked",
   "reviewer_role": "project_author",
   "expert_verified": false

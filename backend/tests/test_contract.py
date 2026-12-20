@@ -76,6 +76,24 @@ def care_payload() -> dict[str, Any]:
     }
 
 
+@pytest.fixture
+def pesticide_payload() -> dict[str, Any]:
+    return {
+        "product_or_active": "Fixture product",
+        "active_ingredients": ["Fixture A", "Fixture B"],
+        "frac_irac": [{"system": "FRAC", "code": "A"}, {"system": "IRAC", "code": "B"}],
+        "crop": "Fixture crop",
+        "target_issue": "Fixture issue",
+        "phi_status": "unverified",
+        "phi_days": None,
+        "legal_basis": "Fixture only",
+        "safety_note": "Synthetic data, not advice",
+        "applicability": "Fixture only",
+        "checked_at": "2026-11-02",
+        "source_ids": ["fixture_source"],
+    }
+
+
 def test_ok_prediction_keeps_selected_class_and_scores(
     ok_payload: dict[str, Any],
 ) -> None:
@@ -256,7 +274,94 @@ def test_care_response_is_flat_and_json_dates_are_iso(
     assert body["checked_at"] == "2026-11-02"
     assert body["sources"][0]["checked_at"] == "2026-11-02"
     assert body["expert_verified"] is False
+    assert body["disease_overview"] is None
+    assert body["vn_pesticide_reference"] == []
+    assert body["actions"][0]["category"] is None
+    assert body["actions"][0]["timing_stage"] is None
+    assert body["sources"][0]["origin_scope"] is None
     assert CareResponse.model_validate_json(result.model_dump_json()) == result
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        (),
+        ("sources", 0),
+        ("actions", 0),
+        ("vn_pesticide_reference", 0),
+        ("vn_pesticide_reference", 0, "frac_irac", 0),
+    ],
+)
+def test_care_rejects_unknown_keys(
+    care_payload: dict[str, Any],
+    pesticide_payload: dict[str, Any],
+    path: tuple[str | int, ...],
+) -> None:
+    care_payload["vn_pesticide_reference"] = [pesticide_payload]
+    target: Any = care_payload
+    for key in path:
+        target = target[key]
+    target["typo"] = True
+    with pytest.raises(ValidationError) as exc:
+        CareCard.model_validate(care_payload)
+    assert [(e["loc"], e["type"]) for e in exc.value.errors()] == [
+        ((*path, "typo"), "extra_forbidden")
+    ]
+
+
+@pytest.mark.parametrize(
+    "status,days",
+    [
+        ("verified", 0),
+        ("verified", 90),
+        ("conflicting", None),
+        ("unverified", None),
+        ("not_applicable", None),
+    ],
+)
+def test_extended_care_round_trip(
+    care_payload: dict[str, Any],
+    pesticide_payload: dict[str, Any],
+    status: str,
+    days: int | None,
+) -> None:
+    pesticide_payload.update(phi_status=status, phi_days=days)
+    care_payload["vn_pesticide_reference"] = [pesticide_payload]
+    care_payload["disease_overview"] = "Fixture overview"
+    care_payload["sources"][0]["origin_scope"] = "vn"
+    care_payload["actions"][0].update(category="ipm", timing_stage="Fixture stage")
+    assert CareCard.model_validate(care_payload).model_dump(mode="json") == care_payload
+
+
+@pytest.mark.parametrize(
+    "updates",
+    [
+        {"phi_status": "verified"},
+        *[
+            {"phi_status": "verified", "phi_days": d}
+            for d in (None, -1, 91, True, 1.0, "7")
+        ],
+        *[
+            {"phi_status": s, "phi_days": 0}
+            for s in ("conflicting", "unverified", "not_applicable")
+        ],
+        {"phi_status": "unknown"},
+        {"source_ids": []},
+        {"source_ids": ["fixture_source", "fixture_source"]},
+        {"source_ids": ["fixture_source", "missing_source"]},
+        {"active_ingredients": []},
+        {"frac_irac": [{"system": "other", "code": "A"}]},
+    ],
+)
+def test_care_rejects_invalid_pesticide_reference(
+    care_payload: dict[str, Any],
+    pesticide_payload: dict[str, Any],
+    updates: dict[str, Any],
+) -> None:
+    del pesticide_payload["phi_days"]
+    care_payload["vn_pesticide_reference"] = [{**pesticide_payload, **updates}]
+    with pytest.raises(ValidationError):
+        CareCard.model_validate(care_payload)
 
 
 @pytest.mark.parametrize(
@@ -291,6 +396,10 @@ def test_care_required_fields_cannot_be_omitted(
     "path,value",
     [
         (("name_vi",), "  "),
+        (("disease_overview",), " "),
+        (("sources", 0, "origin_scope"), "unknown"),
+        (("actions", 0, "category"), "other"),
+        (("actions", 0, "timing_stage"), ""),
         (("class_id",), "Bad-ID"),
         (("category",), "unknown"),
         (("symptoms",), [" "]),

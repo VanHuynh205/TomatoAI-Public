@@ -1,47 +1,47 @@
 {
   "schema_version": 1,
-  "knowledge_version": "care-v1",
+  "knowledge_version": "care-v1.1",
   "allowed_use": "offline_reference_vn",
   "cards": [
     {
       "class_id": "bacterial_spot",
       "file": "bacterial_spot.json",
-      "sha256": "4664ce972067d6e9bf4a539139440aa1f60654956578d200f03ab2b2b8be4ae6"
+      "sha256": "579e47dcf10f3c634c4056e66387778515201f2747184909fa9e6e7b4a586f59"
     },
     {
       "class_id": "early_blight",
       "file": "early_blight.json",
-      "sha256": "f25719bb530dc3a42acf0a6bf8abf0892604251ec0b7d0a753345a4a1bfad833"
+      "sha256": "b5305530dd29cfddcb39a3ff9bdf9fec957b353544d6c974858a215f34b5f707"
     },
     {
       "class_id": "healthy",
       "file": "healthy.json",
-      "sha256": "f4aa257a08c1d25ff5d6de75b6d92a1bdb84161e96862d2377e419bb1db9177a"
+      "sha256": "1b6ed88b9fc89fed7ba76ccd11cb0f3072783ae5d4a3bbd3814dc655d8d8266a"
     },
     {
       "class_id": "late_blight",
       "file": "late_blight.json",
-      "sha256": "fe8987041c45a4bed2200bdcb8221d37b546f4d20d358897bd3b96be884249ac"
+      "sha256": "d2a7dfd8b7935d9fff20f1dff956a3c1eaba4c962b0d7e8afdbdbea0f893136b"
     },
     {
       "class_id": "leaf_mold",
       "file": "leaf_mold.json",
-      "sha256": "cd0e01c16051ec66f881af20187fbecccb777325e9009181ad63bccb789cee35"
+      "sha256": "298d62203e62eb1a999ab41c2071dec4c085a6f076fde2c27ddd60c7c5a598b0"
     },
     {
       "class_id": "septoria_leaf_spot",
       "file": "septoria_leaf_spot.json",
-      "sha256": "90f3bcd00599d4868ad99926b09006d16602c1ac9f700bc1b6244285c4a1dccf"
+      "sha256": "d5e90634137e0d2fb2706d840ebd31c0f2a4d1179cf9bcc07090f51648b7d268"
     },
     {
       "class_id": "spider_mites",
       "file": "spider_mites.json",
-      "sha256": "edf0d8d47f6036ceb3d0b484b1ef815f2877fde7386c2c7eae28bf025f01985a"
+      "sha256": "9c6e369ac8a53c4f3bb6eabe20e78c831d7e51816c4e19d020a4322cff473771"
     },
     {
       "class_id": "yellow_leaf_curl",
       "file": "yellow_leaf_curl.json",
-      "sha256": "11dc5aa81cfa1b32d938f667aaa6a327477b0532396e8fb9fb5aa7d78a4c7048"
+      "sha256": "78dc2132d182a0582051bdd5453e097a48936c4b5ba5fbff6f261b926b8fb54c"
     }
   ]
 }
