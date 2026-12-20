@@ -57,7 +57,7 @@ def create_browser_app(mode: str, token: str, origin: str) -> FastAPI:
 
         with TemporaryDirectory(prefix="tomato-e2e-cnn-gru-") as temporary:
             model_dir = write_cnn_gru_bundle(
-                Path(temporary), artifact_kind="fixture", use_gru_head=False
+                Path(temporary).resolve(), artifact_kind="fixture", use_gru_head=False
             )
             return _bundle_app(mode, model_dir, token, origin)
     if not directory and mode != "real":
