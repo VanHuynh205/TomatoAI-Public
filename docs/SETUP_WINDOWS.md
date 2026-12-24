@@ -59,7 +59,7 @@ Dùng Node.js 26 trở lên cho frontend. Duy trì môi trường phát triển 
 ```powershell
 uv venv .venv-dev --python 3.12.14
 uv pip sync --python .venv-dev/Scripts/python.exe --torch-backend cpu desktop/requirements-runtime-cpu.lock
-uv pip install --python .venv-dev/Scripts/python.exe pytest ruff mypy opencv-python==5.0.0.93
+uv pip install --python .venv-dev/Scripts/python.exe pytest ruff mypy opencv-python==5.0.0.93 transformers==4.57.6
 npm --prefix frontend ci
 npm --prefix frontend run typecheck
 npm --prefix frontend run api:check

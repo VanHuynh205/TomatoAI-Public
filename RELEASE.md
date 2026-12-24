@@ -14,7 +14,7 @@ Các tệp ZIP trong bảng trên vẫn là bản `v0.3.0`, chưa có những th
 
 - Hiện cửa sổ chờ trong lúc ứng dụng khởi động.
 - Khi xử lý quá 30 giây, ứng dụng báo đúng là quá thời gian chờ và cho thử lại, không còn báo mất kết nối.
-- Dựng ConvNeXt-Tiny bằng PyTorch thuần khi suy luận và tính mã băm của gói theo nhiều luồng. Danh sách thư viện chạy ứng dụng bỏ Ultralytics, Transformers, OpenCV và Matplotlib; OpenCV chỉ còn cần cho công cụ sàng lọc dữ liệu.
+- Dựng ConvNeXt-Tiny bằng PyTorch thuần khi suy luận và tính mã băm của gói theo nhiều luồng. Danh sách thư viện chạy ứng dụng bỏ Ultralytics, Transformers, OpenCV và Matplotlib; OpenCV và Transformers chỉ còn cần khi phát triển và kiểm thử.
 - Thêm kiểm thử so `docs/contracts/openapi-v1.json` với API đang chạy.
 - Sửa chỉ số nhện hai chấm ngoài vườn trong script đánh giá v4: 14/19, không phải 29/34 ([đính chính](docs/progress/2026-11-30-g2-leaf-v4/errata-2026-12-24.md)). Trọng số, nhiệt độ và ngưỡng của mô hình không đổi.
 
