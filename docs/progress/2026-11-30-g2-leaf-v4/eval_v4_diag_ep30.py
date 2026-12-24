@@ -398,8 +398,6 @@ def eval_test_rar(
     tag_l_unexp = [r for r in tag_l if r["rar_member"] in tag_l_unexposed_ids]
     tag_l_clean_unexp = [r for r in tag_l if r["rar_member"] in tag_l_clean_unexposed_ids]
     field_sm_19 = [r for r in tag_l if r["class_id"] == "spider_mites" and r["rar_member"] in tag_l_clean_unexposed_ids]
-    # Also match eval_v3_benchmark definition of field_spider_mites_L_19: tag=='L' and class=='spider_mites' (all 19)
-    all_sm_l = [r for r in tag_l if r["class_id"] == "spider_mites"]
 
     eb_fp = sum(r["class_id"] != "early_blight" and r["raw_top1"] == "early_blight" for r in tag_l)
     oos_rej = sum(r["status"] != "ok" for r in oos_56)
@@ -428,9 +426,9 @@ def eval_test_rar(
         "tag_L_unexposed": _sub(tag_l_unexp),
         "tag_L_clean_unexposed": _sub(tag_l_clean_unexp),
         "field_spider_mites_L_19": {
-            "n": len(all_sm_l),
-            "raw_correct": sum(r["raw_top1"] == "spider_mites" for r in all_sm_l),
-            "raw_recall": sum(r["raw_top1"] == "spider_mites" for r in all_sm_l) / max(len(all_sm_l), 1),
+            "n": len(field_sm_19),
+            "raw_correct": sum(r["raw_top1"] == "spider_mites" for r in field_sm_19),
+            "raw_recall": sum(r["raw_top1"] == "spider_mites" for r in field_sm_19) / max(len(field_sm_19), 1),
         },
         "tag_L_eb_fp": eb_fp,
         "out_of_scope_56": {
@@ -456,7 +454,7 @@ def main() -> None:
     exp_cfg = reg["experiments"]["G2_v4_B_fresh384"]
     colab_cells = _load_module("colab_cells_v4", THIS_DIR / "colab_cells_v4.py")
 
-    ckpt = torch.load(LAST_PT, map_location="cpu", weights_only=False)
+    ckpt = torch.load(LAST_PT, map_location="cpu", weights_only=True)
     assert int(ckpt["epoch"]) == 30, ckpt["epoch"]
     run_cfg = ckpt["run"]
     size = int(run_cfg["size"])
@@ -742,7 +740,7 @@ def main() -> None:
         "holdouts": holdout_results,
         "baselines": baselines,
     }
-    out_json = THIS_DIR / "diag-ep30-ema-benchmark.json"
+    out_json = DIAG_OUT / "diag-ep30-ema-benchmark.json"  # The THIS_DIR copy is hash-locked evidence.
     out_json.write_text(json.dumps(out_payload, indent=2) + "\n", encoding="utf-8")
     print(f"\nDONE in {out_payload['elapsed_sec']}s -> {out_json}", flush=True)
 

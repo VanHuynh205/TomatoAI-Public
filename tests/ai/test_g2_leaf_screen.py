@@ -1,23 +1,29 @@
+import ast
 import csv
 import io
 import tarfile
+from collections import Counter
 from hashlib import sha256
 from importlib import import_module, util
 from io import BytesIO
 from pathlib import Path
+from types import ModuleType
+from typing import Any
 from zipfile import ZipFile
 
 import numpy as np
 import pytest
 from PIL import Image, ImageDraw, ImageOps
 
+from ai.contracts import CLASSES
 
-def _screen():
+
+def _screen() -> ModuleType:
     assert util.find_spec("ai.g2_leaf_screen"), "G2 leaf screen is not implemented"
     return import_module("ai.g2_leaf_screen")
 
 
-def _encode(image: Image.Image, **metadata) -> bytes:
+def _encode(image: Image.Image, **metadata: Any) -> bytes:
     out = BytesIO()
     image.save(out, "PNG", **metadata)
     return out.getvalue()
@@ -35,7 +41,7 @@ def _scene(seed: int) -> Image.Image:
     return image
 
 
-def test_hashes_distinguish_bytes_pixels_and_mirrored_rotated_candidates():
+def test_hashes_distinguish_bytes_pixels_and_mirrored_rotated_candidates() -> None:
     audit = _screen()
     image = _scene(24)
     exif = Image.Exif()
@@ -57,7 +63,7 @@ def test_hashes_distinguish_bytes_pixels_and_mirrored_rotated_candidates():
     assert hit[1]["byte"] is False
 
 
-def test_geometry_finds_mirrored_recrop_but_not_an_independent_scene():
+def test_geometry_finds_mirrored_recrop_but_not_an_independent_scene() -> None:
     pytest.importorskip("cv2")
     audit = _screen()
     image = _scene(38)
@@ -70,7 +76,7 @@ def test_geometry_finds_mirrored_recrop_but_not_an_independent_scene():
     assert audit.crop_evidence(query, other) is None
 
 
-def test_quarantine_propagates_across_groups_and_marks_label_conflicts():
+def test_quarantine_propagates_across_groups_and_marks_label_conflicts() -> None:
     audit = _screen()
     rows = [
         {"source": "demo", "group": "p01", "class_id": "healthy"},
@@ -85,7 +91,7 @@ def test_quarantine_propagates_across_groups_and_marks_label_conflicts():
     assert all(v["label_conflict"] for v in decisions.values())
 
 
-def test_archive_rejects_unsafe_member_names(tmp_path: Path):
+def test_archive_rejects_unsafe_member_names(tmp_path: Path) -> None:
     audit = _screen()
     archive = tmp_path / "test.zip"
     with ZipFile(archive, "w") as z:
@@ -95,7 +101,7 @@ def test_archive_rejects_unsafe_member_names(tmp_path: Path):
     assert not (tmp_path.parent / "escape.png").exists()
 
 
-def test_audit_records_original_byte_match_and_does_not_mistake_it_for_staged_bytes(tmp_path: Path):
+def test_audit_records_original_byte_match_and_does_not_mistake_it_for_staged_bytes(tmp_path: Path) -> None:
     audit = _screen()
     image = _scene(24)
     source = _encode(image)
@@ -123,7 +129,7 @@ def test_audit_records_original_byte_match_and_does_not_mistake_it_for_staged_by
         audit.run_hash_screen([left, right], reference_count=1, output=out, root=tmp_path)
 
 
-def test_tar_reader_keeps_duplicate_basenames_separate_and_refuses_links():
+def test_tar_reader_keeps_duplicate_basenames_separate_and_refuses_links() -> None:
     audit = _screen()
     stream = io.BytesIO()
     with tarfile.open(fileobj=stream, mode="w") as archive:
@@ -143,7 +149,7 @@ def test_tar_reader_keeps_duplicate_basenames_separate_and_refuses_links():
         next(images)
 
 
-def test_same_split_edge_preserves_the_quarantine_chain(tmp_path: Path):
+def test_same_split_edge_preserves_the_quarantine_chain(tmp_path: Path) -> None:
     audit = _screen()
     corpus = tmp_path / "historical.zip"
     rows = [
@@ -163,7 +169,7 @@ def test_same_split_edge_preserves_the_quarantine_chain(tmp_path: Path):
     }
 
 
-def test_sheikh_zip_late_blight_join_uses_casefold_but_skips_fruit(tmp_path: Path):
+def test_sheikh_zip_late_blight_join_uses_casefold_but_skips_fruit(tmp_path: Path) -> None:
     audit = import_module("ai.g2_leaf_audit")
     source = tmp_path / "source.zip"
     with ZipFile(source, "w") as archive:
@@ -176,7 +182,7 @@ def test_sheikh_zip_late_blight_join_uses_casefold_but_skips_fruit(tmp_path: Pat
     assert row.class_id == "late_blight" and row.group == "object7"
 
 
-def test_matching_reverse_orientation_keeps_the_correct_side_and_distance(tmp_path: Path):
+def test_matching_reverse_orientation_keeps_the_correct_side_and_distance(tmp_path: Path) -> None:
     audit = _screen()
     rows = [audit.ImageRow("fixture", tmp_path / "source.zip", f"{i}.png", "candidate", "demo", "", "") for i in range(2)]
     fp = [
@@ -188,7 +194,7 @@ def test_matching_reverse_orientation_keeps_the_correct_side_and_distance(tmp_pa
     assert pair["orientation"] in {"right:flip_lr", "right:flip_tb"}
 
 
-def test_multilabel_capture_block_does_not_create_a_duplicate_label_conflict():
+def test_multilabel_capture_block_does_not_create_a_duplicate_label_conflict() -> None:
     audit = _screen()
     rows = [
         {"source": "demo", "split_block": "site", "class_id": "healthy"},
@@ -201,7 +207,7 @@ def test_multilabel_capture_block_does_not_create_a_duplicate_label_conflict():
     assert all(not v["label_conflict"] for v in decisions.values())
 
 
-def test_local_intake_catalog_keeps_source_pins_and_capture_hints(tmp_path: Path):
+def test_local_intake_catalog_keeps_source_pins_and_capture_hints(tmp_path: Path) -> None:
     audit = import_module("ai.g2_leaf_audit")
     fixtures = {
         "hossain_session_hints": "path,sha256,session_hint\nh.png,bbb,session-1\n",
@@ -222,7 +228,7 @@ def test_local_intake_catalog_keeps_source_pins_and_capture_hints(tmp_path: Path
     assert rows["inat"].group == "observation-1"
 
 
-def test_bounded_geometry_keeps_hash_quarantine_and_records_unselected_rows(tmp_path: Path):
+def test_bounded_geometry_keeps_hash_quarantine_and_records_unselected_rows(tmp_path: Path) -> None:
     screen = _screen()
     geometry = import_module("ai.g2_leaf_geometry")
     image = _scene(38)
@@ -249,3 +255,40 @@ def test_bounded_geometry_keeps_hash_quarantine_and_records_unselected_rows(tmp_
     assert pair_rows[1]["geometry_status"] == "feature_unavailable"
     assert image_rows[2]["decision"] == "quarantine_connected_match"
     assert image_rows[3]["geometry_status"] == "not_selected"
+
+
+def test_v4_evaluator_reports_garden_mites_without_plantvillage() -> None:
+    # The archived script imports removed modules, so only its two pure functions are loaded.
+    path = Path(__file__).resolve().parents[2] / (
+        "docs/progress/2026-11-30-g2-leaf-v4/eval_v4_diag_ep30.py"
+    )
+    wanted = {"compute_macro_f1", "eval_test_rar"}
+    body: list[ast.stmt] = [
+        node
+        for node in ast.parse(path.read_text(encoding="utf-8")).body
+        if (isinstance(node, ast.FunctionDef) and node.name in wanted)
+        or (isinstance(node, ast.ImportFrom) and node.module == "__future__")
+    ]
+    scope: dict[str, Any] = {
+        "Any": Any,
+        "CLASSES": CLASSES,
+        "TOMATO_CLASSES": CLASSES[:-1],
+        "Counter": Counter,
+    }
+    exec(compile(ast.Module(body, type_ignores=[]), str(path), "exec"), scope)  # noqa: S102
+    rows = [
+        {
+            "rar_member": f"mite-{index}",
+            "tag": "L",
+            "class_id": "spider_mites",
+            "raw_top1": "leaf_mold" if 14 <= index < 19 else "spider_mites",
+            "status": "ok",
+            "served": "spider_mites",
+        }
+        for index in range(34)
+    ]
+    garden = {f"mite-{index}" for index in range(19)}
+    result = scope["eval_test_rar"](rows, garden, garden)
+    assert result["field_spider_mites_L_19"]["n"] == 19
+    assert result["field_spider_mites_L_19"]["raw_correct"] == 14
+    assert result["tag_L_per_class"]["spider_mites"]["raw_correct"] == 29

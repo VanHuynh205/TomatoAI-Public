@@ -44,9 +44,7 @@ for source, _ in datas:
 # Preserve the exact wheel's full license tree, including bundled native libraries.
 for name in pins:
     dist = distribution(name)
-    # Ultralytics declares NVML even though CPU inference never uses it.
-    if name != 'nvidia-ml-py':
-        datas += copy_metadata(name)
+    datas += copy_metadata(name)
     for entry in dist.files or ():
         relative = PurePosixPath(str(entry).replace('\\', '/'))
         if re.fullmatch(r'(licen[cs]e|copying|notice|authors|copyright)(\..*)?', relative.name, re.IGNORECASE):
@@ -95,6 +93,16 @@ a = Analysis(
         'IPython', 'notebook', 'scipy', 'pandas', 'tensorboard', 'pynvml',
         'tkinter', 'PyQt5', 'PyQt6', 'PySide2', 'PySide6',
     ],
+    # PyTorch config modules call inspect.getsource() via _config_module on import.
+    module_collection_mode={
+        'torch': 'pyz',
+        'torch.nn.functional': 'pyz+py',
+        'torch.distributed.config': 'pyz+py',
+        'torch.fx.experimental._config': 'pyz+py',
+        'torch._export.config': 'pyz+py',
+        'torch.compiler.config': 'pyz+py',
+        'torchvision': 'pyz',
+    },
     noarchive=False,
     optimize=0,
 )
@@ -108,10 +116,10 @@ for module, filename in (
     a.pure.append((module, str(Path(torch_path) / 'testing/_internal' / filename), 'PYMODULE'))
 
 # Keep all WebView2 architecture directories: edgechromium resolves them on import.
-a.datas = [item for item in a.datas if not item[0].replace('\\', '/').startswith(('torch/fx/passes/tests/', 'ultralytics/assets/')) and not any(part in item[0] for part in (
+a.datas = [item for item in a.datas if not item[0].replace('\\', '/').startswith(('torch/fx/passes/tests/',)) and not any(part in item[0] for part in (
     'pywebview-android.jar', 'WebBrowserInterop',
 ))]
-a.binaries = [item for item in a.binaries if 'WebBrowserInterop' not in item[0]]
+a.binaries = [item for item in a.binaries if 'WebBrowserInterop' not in item[0] and item[0].replace('\\', '/') != 'torch/bin/protoc.exe']
 pyz = PYZ(a.pure)
 exe = EXE(
     pyz, a.scripts, [], exclude_binaries=True, name='TomatoDesktop',

@@ -542,9 +542,8 @@ def test_model_failure_is_sanitized_and_recovers(
         return working(image)
 
     monkeypatch.setattr(predictor, "predict", fail_once)
-    with TestClient(
-        app_for(predictor, care_catalog), base_url="http://127.0.0.1:8765"
-    ) as client:
+    app = app_for(predictor, care_catalog)
+    with TestClient(app, base_url="http://127.0.0.1:8765") as client:
         failed = client.post(
             "/api/v1/predict",
             headers=auth,
@@ -562,7 +561,7 @@ def test_model_failure_is_sanitized_and_recovers(
     assert "secret-token" not in failed.text + health.text
     assert health.status_code == 200 and health.json()["ready"] is True
     assert retried.status_code == 200, retried.text
-    assert not client.app.state.runtime.slot.locked()
+    assert not app.state.runtime.slot.locked()
 
 
 def test_multipart_header_limit_is_preserved(

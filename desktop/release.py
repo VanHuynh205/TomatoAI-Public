@@ -10,6 +10,7 @@ import stat
 import struct
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from importlib.metadata import distributions
 from pathlib import Path, PurePosixPath, PureWindowsPath
@@ -125,30 +126,47 @@ def _safe_name(name: str) -> None:
         raise ValueError("unsafe manifest path")
 
 
+_REPARSE_ATTR = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+_HASH_WORKERS = min(4, os.cpu_count() or 1)
+_HASH_PARALLEL_THRESHOLD = 16
+
+
 def _files(root: Path) -> dict[str, Path]:
     files: dict[str, Path] = {}
     seen: set[str] = set()
-    pending = [root]
+    pending: list[tuple[Path, str]] = [(root, "")]
     total_bytes = 0
     while pending:
-        for path in sorted(pending.pop().iterdir()):
-            name = path.relative_to(root).as_posix()
+        directory, prefix = pending.pop()
+        if directory is not root and directory.resolve(strict=True) != directory:
+            raise ValueError(
+                "release contains a symlink, junction or reparse point"
+            )
+        with os.scandir(directory) as scanner:
+            entries = sorted(scanner, key=lambda item: item.name)
+        for entry in entries:
+            entry_name = entry.name
+            name = f"{prefix}/{entry_name}" if prefix else entry_name
             _safe_name(name)
-            if name.casefold() in seen:
+            folded = name.casefold()
+            if folded in seen:
                 raise ValueError("duplicate case-insensitive release path")
-            seen.add(name.casefold())
-            info = path.lstat()
+            seen.add(folded)
+            info = entry.stat(follow_symlinks=False)
             if (
-                path.is_symlink()
-                or path.is_junction()
-                or getattr(info, "st_file_attributes", 0) & 0x400
-                or path.resolve(strict=True) != path
+                stat.S_ISLNK(info.st_mode)
+                or bool(getattr(info, "st_file_attributes", 0) & _REPARSE_ATTR)
             ):
                 raise ValueError(
                     "release contains a symlink, junction or reparse point"
                 )
+            path = Path(entry.path)
             if stat.S_ISDIR(info.st_mode):
-                pending.append(path)
+                if path.is_junction() or path.resolve(strict=True) != path:
+                    raise ValueError(
+                        "release contains a symlink, junction or reparse point"
+                    )
+                pending.append((path, name))
                 continue
             if not stat.S_ISREG(info.st_mode):
                 raise ValueError("release contains a non-regular file")
@@ -156,8 +174,8 @@ def _files(root: Path) -> dict[str, Path]:
                 continue
             if name != "TomatoDesktop.exe" and not name.startswith("_internal/"):
                 raise ValueError(f"unexpected release file: {name}")
-            parts = {part.casefold() for part in path.relative_to(root).parts}
-            relative = path.relative_to(root).parts
+            relative = name.split("/")
+            parts = {part.casefold() for part in relative}
             license_tree = name.startswith("_internal/notices/") or (
                 len(relative) > 3
                 and relative[1].endswith(".dist-info")
@@ -172,18 +190,19 @@ def _files(root: Path) -> dict[str, Path]:
                 )
             ):
                 raise ValueError(f"test/fixture asset forbidden in release: {name}")
+            ext = os.path.splitext(entry_name)[1].lower()
             if (
-                path.suffix.lower() in {".dll", ".pyd", ".so"}
+                ext in {".dll", ".pyd", ".so"}
                 and re.match(
                     r"(?:torch_cuda|c10_cuda|cudnn|cublas|cudart|cusparse|cufft|curand|nvrtc|nvjitlink|nvjpeg|cusolver|cupti|nvcuda)",
-                    path.name,
+                    entry_name,
                     re.IGNORECASE,
                 )
                 or "nvidia" in parts
             ):
                 raise ValueError(f"CUDA runtime forbidden in CPU release: {name}")
             if (
-                path.suffix.lower() in {".pth", ".pt", ".ckpt", ".safetensors"}
+                ext in {".pth", ".pt", ".ckpt", ".safetensors"}
                 and name not in _CNN_GRU_MODEL_FILES
             ):
                 raise ValueError(f"extra weights forbidden in release: {name}")
@@ -319,6 +338,13 @@ def _release_metadata(
 
 
 def _hash(path: Path) -> str:
+    linfo = path.lstat()
+    if (
+        stat.S_ISLNK(linfo.st_mode)
+        or bool(getattr(linfo, "st_file_attributes", 0) & _REPARSE_ATTR)
+        or not stat.S_ISREG(linfo.st_mode)
+    ):
+        raise ValueError("release contains a symlink, junction or reparse point")
     with path.open("rb") as stream:
         before = os.fstat(stream.fileno())
         if not stat.S_ISREG(before.st_mode) or before.st_size > _MAX_FILE_BYTES:
@@ -328,6 +354,13 @@ def _hash(path: Path) -> str:
     if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
         raise ValueError("release changed during hashing")
     return value
+
+
+def _hash_files(ordered_paths: list[Path]) -> list[str]:
+    if len(ordered_paths) <= _HASH_PARALLEL_THRESHOLD or _HASH_WORKERS <= 1:
+        return [_hash(path) for path in ordered_paths]
+    with ThreadPoolExecutor(max_workers=_HASH_WORKERS) as executor:
+        return list(executor.map(_hash, ordered_paths))
 
 
 def validate_care_export(knowledge_dir: Path, sources_dir: Path) -> None:
@@ -367,7 +400,7 @@ def build_manifest(
             "architecture": "x64",
             "python_version": platform.python_version(),
             "webview2": _WEBVIEW2,
-            "files": {name: _hash(path) for name, path in files.items()},
+            "files": dict(zip(files, _hash_files(list(files.values())), strict=True)),
         }
     ).model_dump()
 
@@ -400,9 +433,20 @@ def validate_release(release_dir: Path) -> None:
         _safe_name(name)
     if set(manifest.files) != set(files):
         raise ValueError("manifest file inventory mismatch")
-    for name, expected in manifest.files.items():
-        if _hash(files[name]) != expected:
-            raise ValueError(f"manifest hash mismatch: {name}")
+    ordered_names = sorted(manifest.files)
+    if _HASH_WORKERS <= 1 or len(ordered_names) <= _HASH_PARALLEL_THRESHOLD:
+        for name in ordered_names:
+            if _hash(files[name]) != manifest.files[name]:
+                raise ValueError(f"manifest hash mismatch: {name}")
+    else:
+        executor = ThreadPoolExecutor(max_workers=_HASH_WORKERS)
+        try:
+            digests = executor.map(_hash, [files[name] for name in ordered_names])
+            for name, digest in zip(ordered_names, digests, strict=True):
+                if digest != manifest.files[name]:
+                    raise ValueError(f"manifest hash mismatch: {name}")
+        finally:
+            executor.shutdown(wait=True, cancel_futures=True)
     metadata = _release_metadata(
         root, files, allow_exploratory_hold=manifest.exploratory_hold
     )

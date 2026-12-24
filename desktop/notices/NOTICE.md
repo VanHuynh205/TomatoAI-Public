@@ -4,7 +4,7 @@ Bản Windows CPU mặc định dùng G2-Leaf v4 ConvNeXt-Tiny + BiGRU (`g2-leaf
 
 `python/` chứa nguyên văn LICENSE, COPYING, NOTICE, AUTHORS và METADATA từ các wheel đúng phiên bản trong `requirements-runtime-cpu.lock`. Spec lấy trực tiếp từ môi trường build, giữ đường dẫn tương đối để các thông báo cùng tên không ghi đè nhau. License của PyTorch gồm `third_party/`; license tổng hợp của NumPy gồm OpenBLAS/LAPACK/GCC runtime; license tổng hợp của Pillow gồm các thư viện codec và FreeType. PyInstaller và hooks có giấy phép cùng ngoại lệ riêng trong bản gốc. CPython có thông báo tại `cpython/LICENSE.txt`.
 
-`frontend/` giữ giấy phép của React, React DOM, Scheduler, GSAP và Lenis. Tệp `components.json` ghi phiên bản, nguồn và SHA-256 của từng bản giấy phép. Giao diện dùng Cambria và Segoe UI từ Windows. Matplotlib mang theo phông riêng trong gói Python.
+`frontend/` giữ giấy phép của React, React DOM, Scheduler, GSAP và Lenis. Tệp `components.json` ghi phiên bản, nguồn và SHA-256 của từng bản giấy phép. Giao diện dùng Cambria và Segoe UI từ Windows.
 
 `dinov2/LICENSE` chứa giấy phép Apache 2.0 cho tùy chọn DINOv2-base của các bản trước. [Model card tại revision nguồn](https://huggingface.co/facebook/dinov2-base/blob/f9e44c814b77203eaa57a6bdbbd535f21ede1415/README.md) · [Giấy phép gốc](https://github.com/facebookresearch/dinov2/blob/main/LICENSE).
 

@@ -8,6 +8,16 @@ Model mặc định là **`g2-leaf-v4-20261130-g2_v4_b_fresh384-diag-ep30-ema`**
 | `TomatoDesktop-G2-v4-model.zip` (`109.3 MiB`) | `ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/` (giải nén tại gốc repo) | `be34736c597c00f953adb23c37243e3b86879cefca49380dc2b68015b6433513` |
 | `SHA256SUMS.txt` | SHA-256 của cả hai tệp ZIP phát hành | đối chiếu trên trang Release |
 
+## Thay đổi trên `main` sau `v0.3.0` (24/12/2026)
+
+Các tệp ZIP trong bảng trên vẫn là bản `v0.3.0`, chưa có những thay đổi này. Muốn dùng ngay, đóng gói từ `main` theo [hướng dẫn](docs/SETUP_WINDOWS.md#đóng-gói-windows-onedir).
+
+- Hiện cửa sổ chờ trong lúc ứng dụng khởi động.
+- Khi xử lý quá 30 giây, ứng dụng báo đúng là quá thời gian chờ và cho thử lại, không còn báo mất kết nối.
+- Dựng ConvNeXt-Tiny bằng PyTorch thuần khi suy luận và tính mã băm của gói theo nhiều luồng. Danh sách thư viện chạy ứng dụng bỏ Ultralytics, Transformers, OpenCV và Matplotlib; OpenCV chỉ còn cần cho công cụ sàng lọc dữ liệu.
+- Thêm kiểm thử so `docs/contracts/openapi-v1.json` với API đang chạy.
+- Sửa chỉ số nhện hai chấm ngoài vườn trong script đánh giá v4: 14/19, không phải 29/34 ([đính chính](docs/progress/2026-11-30-g2-leaf-v4/errata-2026-12-24.md)). Trọng số, nhiệt độ và ngưỡng của mô hình không đổi.
+
 ## Thay đổi so với bản `v0.2.0-g2-leaf-v4-fresh384`
 
 - **Tri thức chăm sóc `care-v1.1`:** Mở rộng schema và 8 thẻ chăm sóc với tổng quan bệnh, 36 hành động phân nhóm (`cultural`, `nutrition`, `ipm`, `general`) và 9 mục tham khảo hoạt chất/thuốc BVTV (giữ `phi_status: "unverified"` trung thực khi chưa xác minh nhãn gốc).

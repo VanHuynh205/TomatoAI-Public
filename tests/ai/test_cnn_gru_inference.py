@@ -394,3 +394,87 @@ def test_cnn_gru_embed_is_unit_norm_and_flip_invariant(tmp_path: Path) -> None:
     assert abs(float(emb.norm()) - 1.0) < 1e-5
     flipped = p.embed(img.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
     assert float(torch.dot(emb, flipped)) > 0.999
+
+
+def test_one_view_bundle_skips_horizontal_flip_and_rejects_non_bool(
+    tmp_path: Path,
+) -> None:
+    bundle_1v = _write_cnn_gru_bundle(
+        tmp_path / "one_view",
+        class_ids=FRUIT,
+        test_time_horizontal_flip=False,
+    )
+    meta = validate_cnn_gru_export(bundle_1v, class_ids=None)
+    assert meta["test_time_horizontal_flip"] is False
+
+    p = CnnGruPredictor(bundle_1v, class_ids=None)
+    img = Image.new("RGB", (64, 48), (180, 50, 40))
+    call_count = 0
+    orig_model = p._model
+
+    def _counting_forward(x: torch.Tensor) -> torch.Tensor:
+        nonlocal call_count
+        call_count += 1
+        logits: torch.Tensor = orig_model(x)
+        return logits
+
+    p._model = Mock(side_effect=_counting_forward)
+    p._model.encode_image = Mock(
+        side_effect=lambda x: orig_model.encode_image(x)
+    )
+    _ = p.predict(img)
+    assert call_count == 1
+    _ = p.embed(img)
+    assert p._model.encode_image.call_count == 1
+
+    # Non-bool test_time_horizontal_flip must still fail closed.
+    for bad_val in (0, 1, "false", None):
+        bad_dir = _write_cnn_gru_bundle(
+            tmp_path / f"bad_hflip_{bad_val}",
+            class_ids=FRUIT,
+            test_time_horizontal_flip=False,
+        )
+        meta_path = bad_dir / "leaf-classifier.json"
+        raw = json.loads(meta_path.read_text(encoding="utf-8"))
+        raw["test_time_horizontal_flip"] = bad_val
+        meta_path.write_text(json.dumps(raw, indent=2), encoding="utf-8")
+        man_path = bad_dir / CNN_GRU_MANIFEST
+        man = json.loads(man_path.read_text(encoding="utf-8"))
+        man["sha256"]["leaf-classifier.json"] = hashlib.sha256(
+            meta_path.read_bytes()
+        ).hexdigest()
+        man_path.write_text(json.dumps(man, indent=2), encoding="utf-8")
+        with pytest.raises(ValueError, match="metadata"):
+            validate_cnn_gru_export(bad_dir, class_ids=None)
+
+
+def test_convnext_tiny_predictor_skips_torchvision_and_dynamo(tmp_path: Path) -> None:
+    bundle = _write_cnn_gru_bundle(
+        tmp_path / "cx_tiny",
+        architecture="convnext_tiny",
+        use_gru_head=False,
+        class_ids=FRUIT,
+    )
+    script = """
+import sys
+from pathlib import Path
+from PIL import Image
+import desktop.launcher  # noqa: F401
+from ai.cnn_gru_inference import CnnGruPredictor
+
+pred = CnnGruPredictor(Path(sys.argv[1]), class_ids=None)
+pred.predict(Image.new("RGB", (64, 64), (20, 120, 40)))
+for mod in ("torchvision", "torch._dynamo", "torch.onnx"):
+    assert mod not in sys.modules, f"unexpected import: {mod}"
+print("ok")
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", script, str(bundle)],
+        cwd=Path(__file__).resolve().parents[2],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=60,
+    )
+    assert result.stdout.strip() == "ok"
+

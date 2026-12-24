@@ -1324,8 +1324,10 @@ def collect_tta_logits(
     model: nn.Module,
     loader: DataLoader[Any],
     device: torch.device,
+    *,
+    horizontal_flip: bool = True,
 ) -> tuple[NDArray[np.float64], NDArray[np.int64]]:
-    """Collect 2-view horizontal-flip TTA logits strictly in FP32 (TF32 disabled)."""
+    """Collect 1-view or 2-view horizontal-flip TTA logits strictly in FP32 (TF32 disabled)."""
     model.eval()
     prev_matmul_tf32 = bool(torch.backends.cuda.matmul.allow_tf32)
     prev_cudnn_tf32 = bool(torch.backends.cudnn.allow_tf32)
@@ -1339,8 +1341,11 @@ def collect_tta_logits(
             for pixels, targets in loader:
                 x = pixels.to(device=device, dtype=torch.float32, non_blocking=True)
                 logits_orig = model(x).float()
-                logits_flip = model(x.flip(-1)).float()
-                logits = (logits_orig + logits_flip) * 0.5
+                if horizontal_flip:
+                    logits_flip = model(x.flip(-1)).float()
+                    logits = (logits_orig + logits_flip) * 0.5
+                else:
+                    logits = logits_orig
                 if not bool(torch.isfinite(logits).all()):
                     raise ValueError("Non-finite logits encountered during evaluation")
                 all_logits.append(logits.cpu().numpy().astype(np.float64))
@@ -1422,6 +1427,7 @@ def calibrate_and_export(
     calib_domain_weights: dict[str, float] | None = None,
     threshold_scope: str = "all_in_domain",
     min_neg_rejection: float | None = None,
+    test_time_horizontal_flip: bool = True,
     risk_coverage_thresholds: Sequence[float] = (
         0.65,
         0.70,
@@ -1798,7 +1804,7 @@ def calibrate_and_export(
             "size": int(eval_size),
             "mean": [float(v) for v in mean],
             "std": [float(v) for v in std],
-            "test_time_horizontal_flip": True,
+            "test_time_horizontal_flip": bool(test_time_horizontal_flip),
             "selected_epoch": int(selected_epoch),
             "selected_variant": selected_variant,
             "temperature": float(temp_fit.temperature),
@@ -2749,6 +2755,11 @@ def _resolve_registration_experiment(
         "ema_start_epoch": int(exp["ema_start_epoch"]),
         "ema_max_decay": float(exp["ema_max_decay"]),
         "target_coverage": float(exp.get("target_coverage", reg["target_coverage"])),
+        **(
+            {"test_time_horizontal_flip": bool(exp["test_time_horizontal_flip"])}
+            if "test_time_horizontal_flip" in exp
+            else {}
+        ),
         "sampler_caps": (
             {str(k): float(v) for k, v in exp["sampler_caps"].items()}
             if exp.get("sampler_caps") is not None
@@ -2849,6 +2860,7 @@ def train_cnn_gru(
     pretrained_sha256: str | None = None,
     convnext_checkpoint: Path | None = None,
     init_checkpoint: Path | None = None,
+    init_checkpoint_sha256: str | None = None,
     stochastic_depth_prob: float | None = None,
     freeze_bn_eval: bool = True,
     mixstyle: bool = False,
@@ -2899,6 +2911,7 @@ def train_cnn_gru(
     calib_domain_weights: dict[str, float] | None = None,
     threshold_scope: str = "all_in_domain",
     min_neg_rejection: float | None = None,
+    test_time_horizontal_flip: bool = True,
     artifact_kind: str = "trained",
     device_name: str | None = None,
     verify_hashes: bool = False,
@@ -2920,18 +2933,37 @@ def train_cnn_gru(
         if pretrained_sha256 is not None
         else None
     )
+    normalized_init_sha = (
+        _normalize_sha256(init_checkpoint_sha256, "init_checkpoint_sha256")
+        if init_checkpoint_sha256 is not None
+        else None
+    )
+    if (init_checkpoint is not None or normalized_init_sha is not None) and (
+        pretrained_url is not None
+        or pretrained_sha256 is not None
+        or pretrained_weights is not None
+        or convnext_checkpoint is not None
+    ):
+        raise ValueError(
+            "init_checkpoint cannot be combined with pretrained_weights, pretrained_url, pretrained_sha256, or convnext_checkpoint"
+        )
     if init_checkpoint is not None:
-        if (
-            pretrained_url is not None
-            or pretrained_sha256 is not None
-            or pretrained_weights is not None
-            or convnext_checkpoint is not None
-        ):
-            raise ValueError(
-                "init_checkpoint cannot be combined with pretrained_weights, pretrained_url, pretrained_sha256, or convnext_checkpoint"
-            )
         if not init_checkpoint.is_file():
             raise ValueError(f"init_checkpoint does not exist: {init_checkpoint}")
+        actual_init_sha = _file_sha256(init_checkpoint)
+        if normalized_init_sha is not None and actual_init_sha != normalized_init_sha:
+            raise ValueError(
+                f"init_checkpoint SHA-256 mismatch: expected {normalized_init_sha}, got {actual_init_sha}"
+            )
+        resolved_init_sha: str | None = actual_init_sha
+    elif normalized_init_sha is not None:
+        if not (output_dir / "last.pt").is_file():
+            raise ValueError(
+                "init_checkpoint_sha256 without init_checkpoint is only valid when resuming from last.pt"
+            )
+        resolved_init_sha = normalized_init_sha
+    else:
+        resolved_init_sha = None
     if stage1_epochs is not None and (
         type(stage1_epochs) is not int or stage1_epochs < 1
     ):
@@ -3065,9 +3097,7 @@ def train_cnn_gru(
         "hidden_dim": hidden_dim,
         "proj_dim": proj_dim,
         "model_version": model_version,
-        "init_checkpoint_sha256": (
-            _file_sha256(init_checkpoint) if init_checkpoint is not None else None
-        ),
+        "init_checkpoint_sha256": resolved_init_sha,
         "pretrained_sha256": normalized_pretrained_sha,
         "stochastic_depth_prob": (
             float(stochastic_depth_prob) if stochastic_depth_prob is not None else None
@@ -3163,6 +3193,8 @@ def train_cnn_gru(
         run_config["bg_composite_prob_by_class"] = norm_bg_prob_by_class
     if norm_class_desat_prob:
         run_config["class_desat_prob"] = norm_class_desat_prob
+    if not test_time_horizontal_flip:
+        run_config["test_time_horizontal_flip"] = False
 
     last_path = output_dir / "last.pt"
     resume_state: dict[str, Any] | None = None
@@ -3238,6 +3270,7 @@ def train_cnn_gru(
         mixstyle_p=mixstyle_p,
         mixstyle_alpha=mixstyle_alpha,
         mixstyle_cross_domain=mixstyle_cross_domain,
+        mixstyle_exclude_domain_ids=(DOMAIN_TO_ID["negative"],) if mixstyle else (),
     ).to(device)
     ema_model = copy.deepcopy(model).cpu().eval().requires_grad_(False)
 
@@ -3408,12 +3441,13 @@ def train_cnn_gru(
             bg_composite_prob_by_class=norm_bg_prob_by_class,
             class_desat_prob=norm_class_desat_prob,
         )
+        pass_domain_ids = mixstyle
         train_ds = CnnGruImageDataset(
             data_root,
             train_rows,
             train_tf,
             classes=active_classes,
-            return_domain_id=mixstyle_cross_domain,
+            return_domain_id=pass_domain_ids,
             return_aug_flags=True,
         )
         sampler = WeightedRandomSampler(
@@ -3443,7 +3477,7 @@ def train_cnn_gru(
         aug_totals = [0, 0, 0, 0, 0]
 
         for batch_idx, batch in enumerate(train_loader, start=1):
-            if mixstyle_cross_domain:
+            if pass_domain_ids:
                 pixels, targets, domain_ids, aug_flags = batch
                 d_ids: torch.Tensor | None = domain_ids.to(
                     device=device, dtype=torch.long, non_blocking=True
@@ -3538,8 +3572,14 @@ def train_cnn_gru(
                         _update_ema(ema_model, model, decay)
                         ema_updates += 1
 
-        # Evaluate raw and (when active) ema on val_select using 2-view TTA FP32.
-        raw_logits, _ = collect_tta_logits(model, val_select_loader, device)
+        # Evaluate raw and (when active) ema on val_select in FP32.
+        raw_logits, _ = (
+            collect_tta_logits(model, val_select_loader, device)
+            if test_time_horizontal_flip
+            else collect_tta_logits(
+                model, val_select_loader, device, horizontal_flip=False
+            )
+        )
         raw_preds = [active_classes[idx] for idx in raw_logits.argmax(axis=1).tolist()]
         raw_metrics = _compute_val_select_metrics(
             val_select_rows,
@@ -3559,8 +3599,12 @@ def train_cnn_gru(
         if ema_updates > 0:
             ema_eval_model = ema_model.to(device)
             try:
-                ema_logits, _ = collect_tta_logits(
-                    ema_eval_model, val_select_loader, device
+                ema_logits, _ = (
+                    collect_tta_logits(ema_eval_model, val_select_loader, device)
+                    if test_time_horizontal_flip
+                    else collect_tta_logits(
+                        ema_eval_model, val_select_loader, device, horizontal_flip=False
+                    )
                 )
             finally:
                 ema_model.cpu()
@@ -3763,7 +3807,11 @@ def train_cnn_gru(
     if int(selected_ckpt.get("epoch", -1)) != best_epoch:
         raise ValueError("Selected checkpoint epoch disagrees with history")
     model.load_state_dict(selected_ckpt["model"])
-    calib_logits, calib_targets = collect_tta_logits(model, val_calib_loader, device)
+    calib_logits, calib_targets = (
+        collect_tta_logits(model, val_calib_loader, device)
+        if test_time_horizontal_flip
+        else collect_tta_logits(model, val_calib_loader, device, horizontal_flip=False)
+    )
     guardrail_passed = bool(best_key[0]) if best_key is not None else False
     val_select_best = (
         history[best_epoch - 1].get(selected_variant)
@@ -3796,6 +3844,7 @@ def train_cnn_gru(
         calib_domain_weights=calib_domain_weights,
         threshold_scope=threshold_scope,
         min_neg_rejection=min_neg_rejection,
+        test_time_horizontal_flip=test_time_horizontal_flip,
     )
     if calibration.get("calibration_status") == "INFEASIBLE_BOTH":
         if drive_dir is not None:

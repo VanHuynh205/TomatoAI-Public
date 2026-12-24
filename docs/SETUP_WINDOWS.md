@@ -59,7 +59,7 @@ Dùng Node.js 26 trở lên cho frontend. Duy trì môi trường phát triển 
 ```powershell
 uv venv .venv-dev --python 3.12.14
 uv pip sync --python .venv-dev/Scripts/python.exe --torch-backend cpu desktop/requirements-runtime-cpu.lock
-uv pip install --python .venv-dev/Scripts/python.exe pytest ruff mypy
+uv pip install --python .venv-dev/Scripts/python.exe pytest ruff mypy opencv-python==5.0.0.93
 npm --prefix frontend ci
 npm --prefix frontend run typecheck
 npm --prefix frontend run api:check
@@ -74,6 +74,7 @@ E2E Chromium dùng fixture cục bộ và khởi động máy chủ ở `127.0.0
 $env:TOMATO_E2E_SESSION_TOKEN = [guid]::NewGuid().ToString('N')
 $env:TOMATO_E2E_PYTHON = (Resolve-Path .venv-dev/Scripts/python.exe).Path
 Push-Location frontend
+npx --no-install @e2e-dev/web install chromium
 npx --no-install e2e run
 Pop-Location
 ```
@@ -85,10 +86,20 @@ $env:TOMATO_E2E_SESSION_TOKEN = [guid]::NewGuid().ToString('N')
 $env:TOMATO_E2E_PYTHON = (Resolve-Path .venv-dev/Scripts/python.exe).Path
 $env:TOMATO_E2E_MODEL_DIR = (Resolve-Path ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384).Path
 $env:TOMATO_E2E_REQUIRE_TRAINED = "1"
+$env:TOMATO_E2E_LEAF_IMAGE = 'D:\anh-kiem-thu\la-khoe.jpg'
+$env:TOMATO_E2E_LEAF_CLASS_ID = 'healthy'
+$env:TOMATO_E2E_NON_LEAF_IMAGE = 'D:\anh-kiem-thu\khong-phai-la.jpg'
+$env:TOMATO_E2E_LOW_LEAF_IMAGE = 'D:\anh-kiem-thu\moc-suong-diem-thap.jpg'
 Push-Location frontend
 npx --no-install e2e run --config e2e.cnn-gru.config.ts
 Pop-Location
 ```
+
+Repo không kèm ảnh kiểm thử thật vì chưa có quyền phân phối lại, nên cần tự chuẩn bị ba ảnh JPEG, PNG, WebP hoặc BMP:
+
+- `TOMATO_E2E_LEAF_IMAGE`: ảnh lá mà model trả nhãn vượt ngưỡng; `TOMATO_E2E_LEAF_CLASS_ID` là mã lớp của ảnh này.
+- `TOMATO_E2E_NON_LEAF_IMAGE`: ảnh mà model xếp `not_tomato_leaf` cao nhất, tức ứng dụng hiện "Chưa đủ cơ sở xác định".
+- `TOMATO_E2E_LOW_LEAF_IMAGE`: ảnh lá mốc sương mà model xếp `late_blight` cao nhất nhưng dưới ngưỡng `0.7506`.
 
 ## Huấn luyện thêm và chạy benchmark trên máy mới
 
@@ -108,7 +119,15 @@ Kho mã nguồn chứa đầy đủ công cụ huấn luyện, hiệu chuẩn, �
      - G2-Leaf v4.2 pilot: `docs/progress/2026-12-03-g2-leaf-v4-2/g2-leaf-v4-2-pilot-colab.ipynb`, `registration-v4-2.json`.
 3. **Đo độ chính xác và benchmark model sau khi train:**
    - Tổng hợp chỉ số đối chiếu: [docs/experiments/g2-leaf-v4-benchmark-2026-12-03.md](experiments/g2-leaf-v4-benchmark-2026-12-03.md).
-   - Bộ script đánh giá chuẩn:
+   - Các script dưới `docs/progress/` import những module đã gỡ khỏi `main` (`ai/dinov3_field.py`, `ai/dinov3_inference.py`, `ai/evaluate.py`...). Tạo một bản làm việc riêng ở commit còn đủ module. Với phép đo v4, chép thêm evaluator đã sửa từ `main`, vì bản ở commit cũ tính nhầm chỉ số nhện ([đính chính](progress/2026-11-30-g2-leaf-v4/errata-2026-12-24.md)):
+     ```powershell
+     git worktree add ../TomatoAI-701b220 701b220
+     Copy-Item docs/progress/2026-11-30-g2-leaf-v4/eval_v4_diag_ep30.py ../TomatoAI-701b220/docs/progress/2026-11-30-g2-leaf-v4/
+     Set-Location ../TomatoAI-701b220
+     ```
+     Bỏ dòng `Copy-Item` nếu muốn chạy lại nguyên trạng.
+   - Repo không kèm các đầu vào sau; cần chuẩn bị rồi sửa hằng đường dẫn ở đầu script nếu đặt chỗ khác: checkpoint `last.pt`, tập ảnh `test.rar`, các manifest trong `.scratch/`, `docs/progress/2026-11-26-g2-leaf-webtest/g2_preds_tagged.csv` và `infra/derived/dinov2-next-test-v1/slif-bacterial-photo-intake.csv`. Chỉ nạp checkpoint từ nguồn tin cậy; SHA-256 của `last.pt` v4 là `462e013cff6335272bb7881c4c0ca140f88875342ba7719206cc8c1c67e36c28`.
+   - Bộ script đánh giá:
      - `ai/g2_leaf_screen.py` và `ai/g2_leaf_audit.py` (sàng lọc và kiểm định dữ liệu G2-Leaf).
      - `docs/progress/2026-11-30-g2-leaf-v4/eval_v4_diag_ep30.py` (đánh giá 7 tập holdout + đo độ trễ CPU).
      - `docs/progress/2026-12-01-g2-leaf-v4-1/eval_v4_1_benchmark.py` và `eval_v4_1_hold_diag.py` (chấm điểm guardrail và sàn tụt lùi cứng).

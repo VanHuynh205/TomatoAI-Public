@@ -171,7 +171,7 @@ def validate_cnn_gru_export(
         or metadata.get("model_version") != version
         or metadata.get("size") != eval_size
         or metadata.get("artifact_kind") != artifact_kind
-        or metadata.get("test_time_horizontal_flip") is not True
+        or type(metadata.get("test_time_horizontal_flip")) is not bool
         or type(use_gru_head) is not bool
         or type(hidden_dim) is not int
         or hidden_dim <= 0
@@ -219,6 +219,7 @@ def validate_cnn_gru_export(
         "size": eval_size,
         "mean": mean,
         "std": std,
+        "test_time_horizontal_flip": metadata["test_time_horizontal_flip"],
         "temperature": float(temperature),
         "threshold": float(threshold),
         "artifact_kind": artifact_kind,
@@ -338,13 +339,27 @@ class CnnGruPredictor:
         )
         directory = _local(model_dir)
         self._all_class_ids: tuple[str, ...] = meta["class_ids"]
-        model = build_cnn_gru_model(
-            meta["architecture"],
-            len(self._all_class_ids),
-            use_gru_head=meta["use_gru_head"],
-            hidden_dim=meta["hidden_dim"],
-            proj_dim=meta["proj_dim"],
-        )
+        use_meta = meta["architecture"] == "convnext_tiny"
+        if use_meta:
+            # Build only the pure-PyTorch ConvNeXt-Tiny path on meta so lazy imports never touch meta device.
+            with torch.device("meta"):
+                model = build_cnn_gru_model(
+                    meta["architecture"],
+                    len(self._all_class_ids),
+                    use_gru_head=meta["use_gru_head"],
+                    hidden_dim=meta["hidden_dim"],
+                    proj_dim=meta["proj_dim"],
+                    inference_only=True,
+                )
+        else:
+            model = build_cnn_gru_model(
+                meta["architecture"],
+                len(self._all_class_ids),
+                use_gru_head=meta["use_gru_head"],
+                hidden_dim=meta["hidden_dim"],
+                proj_dim=meta["proj_dim"],
+                inference_only=True,
+            )
         state = load_file(directory / "model.safetensors", device="cpu")
         expected = model.state_dict()
         if state.keys() != expected.keys():
@@ -359,12 +374,25 @@ class CnnGruPredictor:
                 or not bool(torch.isfinite(saved).all())
             ):
                 raise ValueError(f"CNN-GRU state_dict tensor invalid: {key}")
+        if use_meta:
+            for buf_name, _ in model.named_buffers():
+                if buf_name not in expected:
+                    raise ValueError(f"Unexpected non-persistent buffer: {buf_name}")
+            model.to_empty(device="cpu")
         model.load_state_dict(state, strict=True)
+        if use_meta:
+            for name, tensor in (
+                *model.named_parameters(),
+                *model.named_buffers(),
+            ):
+                if tensor.is_meta:
+                    raise ValueError(f"Tensor remained on meta device: {name}")
         model.cpu().eval().requires_grad_(False)
 
         self._model = model
         self._model_version: str = meta["model_version"]
         self._exploratory_hold: bool = meta["exploratory_hold"]
+        self._test_time_hflip: bool = meta["test_time_horizontal_flip"]
         self._temperature: float = meta["temperature"]
         self._threshold: float = meta["threshold"]
         self._explain_uncertain: bool = explain_uncertain
@@ -395,10 +423,13 @@ class CnnGruPredictor:
         if not isinstance(image, Image.Image) or image.width <= 0 or image.height <= 0:
             raise ValueError("image must be a nonempty PIL image")
         pixels = self._transform(image).unsqueeze(0)
-        emb = (
-            self._model.encode_image(pixels).float()
-            + self._model.encode_image(pixels.flip(-1)).float()
-        ) / 2.0
+        if self._test_time_hflip:
+            emb = (
+                self._model.encode_image(pixels).float()
+                + self._model.encode_image(pixels.flip(-1)).float()
+            ) / 2.0
+        else:
+            emb = self._model.encode_image(pixels).float()
         return torch.nn.functional.normalize(emb[0], dim=0)
 
     @torch.inference_mode()
@@ -406,9 +437,12 @@ class CnnGruPredictor:
         if not isinstance(image, Image.Image) or image.width <= 0 or image.height <= 0:
             raise ValueError("image must be a nonempty PIL image")
         pixels = self._transform(image).unsqueeze(0)
-        logits = (
-            self._model(pixels).float() + self._model(pixels.flip(-1)).float()
-        ) / 2.0
+        if self._test_time_hflip:
+            logits = (
+                self._model(pixels).float() + self._model(pixels.flip(-1)).float()
+            ) / 2.0
+        else:
+            logits = self._model(pixels).float()
         ranked, negative_won_or_tied = _score_logits(
             logits, temperature=self._temperature, classes=self._all_class_ids
         )

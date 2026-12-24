@@ -1,11 +1,14 @@
 """Synthetic contract fixtures only; no horticultural advice or approved sources."""
 
+import json
 from copy import deepcopy
+from pathlib import Path
 from typing import Any
 
 import pytest
 from pydantic import BaseModel, ValidationError
 
+from backend.app import build_openapi
 from backend.schemas import (
     CareCard,
     CareResponse,
@@ -450,3 +453,11 @@ def test_duplicate_source_ids_are_rejected(care_payload: dict[str, Any]) -> None
 def test_care_allows_omitting_ungrounded_actions(care_payload: dict[str, Any]) -> None:
     care_payload["actions"] = []
     assert CareCard.model_validate(care_payload).actions == []
+
+
+def test_exported_openapi_contract_matches_the_backend() -> None:
+    # npm run api:check only compares this file with the TypeScript types.
+    contract = Path(__file__).resolve().parents[2] / "docs/contracts/openapi-v1.json"
+    assert json.loads(contract.read_text(encoding="utf-8")) == build_openapi(), (
+        "Run: python -m backend.openapi --output docs/contracts/openapi-v1.json"
+    )

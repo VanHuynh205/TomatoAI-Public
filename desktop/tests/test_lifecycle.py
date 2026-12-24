@@ -545,3 +545,52 @@ def test_close_during_request_exits_host_and_releases_port(
     record_testsuite_property(f"{mode}_host_pid", pid)
     record_testsuite_property(f"{mode}_port", port)
     record_testsuite_property(f"{mode}_close_to_exit_seconds", round(elapsed, 3))
+
+
+def test_splash_callback_fires_on_error(
+    host_case: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    launcher = importlib.import_module("desktop.launcher")
+    events: list[str] = []
+    monkeypatch.setattr(
+        launcher, "create_desktop_app", Mock(side_effect=ValueError("boom"))
+    )
+    monkeypatch.setattr(
+        launcher, "_show_startup_error", lambda _msg: events.append("dialog")
+    )
+    assert launcher.main(on_ui_ready=lambda: events.append("hide")) == 1
+    assert events[0] == "hide"
+    assert "dialog" in events
+
+
+def test_splash_callback_fires_on_webview_ready(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    launcher = importlib.import_module("desktop.launcher")
+    import webview.guilib
+    import webview.platforms
+
+    ready_events: list[str] = []
+
+    class NativeBase:
+        def on_webview_ready(self, sender: Any, args: Any) -> None:
+            ready_events.append("super_ready")
+
+    native: Any = ModuleType("webview.platforms.edgechromium")
+    native.EdgeChrome = NativeBase
+    monkeypatch.setitem(sys.modules, native.__name__, native)
+    monkeypatch.setattr(webview.platforms, "edgechromium", native, raising=False)
+    monkeypatch.setattr(
+        importlib.import_module("webview.guilib"),
+        "initialize",
+        lambda gui: SimpleNamespace(renderer="edgechromium"),
+    )
+    with launcher._secure_webview(
+        "http://127.0.0.1:8765", on_ui_ready=lambda: ready_events.append("hide")
+    ):
+        edge = native.EdgeChrome()
+        sender = SimpleNamespace(
+            CoreWebView2=SimpleNamespace(FrameNavigationStarting=Event())
+        )
+        edge.on_webview_ready(sender, SimpleNamespace(IsSuccess=True))
+    assert ready_events == ["hide", "super_ready"]

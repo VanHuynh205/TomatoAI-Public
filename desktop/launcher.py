@@ -8,7 +8,7 @@ import sys
 import threading
 import time
 import webbrowser
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from importlib.metadata import version
 from pathlib import Path
@@ -94,7 +94,9 @@ def _same_origin(url: str, origin: str) -> bool:
 
 
 @contextmanager
-def _secure_webview(origin: str) -> Iterator[threading.Event]:
+def _secure_webview(
+    origin: str, *, on_ui_ready: Callable[[], None] | None = None
+) -> Iterator[threading.Event]:
     import webview
     from webview.guilib import initialize
 
@@ -121,6 +123,8 @@ def _secure_webview(origin: str) -> Iterator[threading.Event]:
         def on_webview_ready(self, sender: Any, args: Any) -> None:
             if not args.IsSuccess:
                 failed.set()
+                if on_ui_ready is not None:
+                    on_ui_ready()
                 _show_startup_error(
                     "WebView2 không khởi tạo được. Hãy kiểm tra runtime offline."
                 )
@@ -128,6 +132,8 @@ def _secure_webview(origin: str) -> Iterator[threading.Event]:
                 return
             # Install frame guards before the base callback performs first navigation.
             sender.CoreWebView2.FrameNavigationStarting += self.on_navigation_start
+            if on_ui_ready is not None:
+                on_ui_ready()
             super().on_webview_ready(sender, args)
 
     settings = {
@@ -184,13 +190,19 @@ def _show_startup_error(message: str) -> None:
     ctypes.windll.user32.MessageBoxW(None, message, "Tomato — lỗi khởi động", 0x10)
 
 
-def main(*, model_dir: Path | None = None) -> int:
+def main(
+    *, model_dir: Path | None = None, on_ui_ready: Callable[[], None] | None = None
+) -> int:
     sock: socket.socket | None = None
     thread: threading.Thread | None = None
     server: uvicorn.Server | None = None
     runtime: Runtime | None = None
     close_deadline: float | None = None
     status = 1
+
+    def hide_splash() -> None:
+        if on_ui_ready is not None:
+            on_ui_ready()
 
     def closing() -> None:
         nonlocal close_deadline
@@ -213,6 +225,7 @@ def main(*, model_dir: Path | None = None) -> int:
                     raise ValueError("invalid onedir resource layout")
                 validate_release(release_dir)
             except (OSError, ValueError):
+                hide_splash()
                 _show_startup_error(
                     "Gói ứng dụng thiếu tài nguyên hoặc kiểm tra toàn vẹn thất bại. "
                     "Hãy cài lại bản phát hành đầy đủ. Ứng dụng không tự tải tài nguyên."
@@ -221,6 +234,7 @@ def main(*, model_dir: Path | None = None) -> int:
         try:
             require_webview2()
         except RuntimeError as error:
+            hide_splash()
             _show_startup_error(str(error))
             return 1
         import webview
@@ -255,6 +269,7 @@ def main(*, model_dir: Path | None = None) -> int:
                 timeout_graceful_shutdown=int(SHUTDOWN_TIMEOUT),
             )
         )
+        sock.listen(128)
         thread = threading.Thread(
             target=server.run,
             kwargs={"sockets": [sock]},
@@ -264,7 +279,12 @@ def main(*, model_dir: Path | None = None) -> int:
         thread.start()
         assert runtime is not None
         _wait_ready(thread, origin, webview.token, runtime)
-        with _secure_webview(origin) as native_failed:
+        webview_ctx = (
+            _secure_webview(origin)
+            if on_ui_ready is None
+            else _secure_webview(origin, on_ui_ready=on_ui_ready)
+        )
+        with webview_ctx as native_failed:
             window = webview.create_window(
                 "Tomato — nhận diện lá cà chua",
                 url=origin,
@@ -283,11 +303,13 @@ def main(*, model_dir: Path | None = None) -> int:
             status = 1 if native_failed.is_set() else 0
     except Exception:  # noqa: BLE001 -- startup failures use a sanitized native dialog
         # Do not expose paths, token, uploaded data or model exceptions in the dialog.
+        hide_splash()
         _show_startup_error(
             "Không thể mở ứng dụng. Kiểm tra WebView2, giao diện, mô hình và thẻ chăm sóc trong gói. "
             "Ứng dụng không tự tải tài nguyên."
         )
     finally:
+        hide_splash()
         user_closed = close_deadline is not None
         if runtime is not None:
             runtime.stopping.set()

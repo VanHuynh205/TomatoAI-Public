@@ -5,9 +5,18 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 from numbers import Integral, Real
+from typing import Any
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
+
+from ai.contracts import CLASSES
+
+LEAF_SPOT_GROUP_CLASSES: tuple[str, ...] = (
+    "bacterial_spot",
+    "septoria_leaf_spot",
+    "early_blight",
+)
 
 
 @dataclass(frozen=True)
@@ -339,3 +348,160 @@ def risk_coverage_summary(
             "negative_rejection_rate": neg_reject,
         })
     return rows
+
+
+def _resolve_leaf_spot_indices(
+    classes: Sequence[str], class_count: int
+) -> tuple[tuple[int, ...], int, int, int]:
+    class_list = list(classes)
+    if len(class_list) != class_count or len(set(class_list)) != class_count:
+        raise ValueError("classes must uniquely match logits columns")
+    try:
+        group_idx = tuple(class_list.index(c) for c in LEAF_SPOT_GROUP_CLASSES)
+        lb_idx = class_list.index("late_blight")
+        healthy_idx = class_list.index("healthy")
+        neg_idx = class_list.index("not_tomato_leaf")
+    except ValueError as error:
+        raise ValueError(
+            "classes must include bacterial_spot, septoria_leaf_spot, early_blight, "
+            "late_blight, healthy, and not_tomato_leaf"
+        ) from error
+    return group_idx, lb_idx, healthy_idx, neg_idx
+
+
+def leaf_spot_group_mask(
+    logits: ArrayLike,
+    temperature: float,
+    *,
+    single_threshold: float,
+    group_threshold: float,
+    classes: Sequence[str] = CLASSES,
+    max_neg_prob: float = 0.25,
+    max_late_blight_prob: float = 0.15,
+    max_healthy_prob: float = 0.35,
+) -> NDArray[np.bool_]:
+    """Return boolean mask for safe BS/SLS/EB leaf-spot grouping after OOS, LB & healthy vetoes."""
+    single_tau = _number(single_threshold)
+    group_tau = _number(group_threshold)
+    neg_cap = _number(max_neg_prob)
+    lb_cap = _number(max_late_blight_prob)
+    healthy_cap = _number(max_healthy_prob)
+    if not (
+        0.0 <= single_tau <= 1.0
+        and 0.0 <= group_tau <= 1.0
+        and 0.0 <= neg_cap <= 1.0
+        and 0.0 <= lb_cap <= 1.0
+        and 0.0 <= healthy_cap <= 1.0
+    ):
+        raise ValueError("Leaf-spot grouping thresholds must be in [0, 1]")
+
+    values = _centered_logits(logits)
+    group_idx, lb_idx, healthy_idx, neg_idx = _resolve_leaf_spot_indices(
+        classes, values.shape[1]
+    )
+    probs = scaled_probabilities(values, temperature)
+    max_raw = values.max(axis=1)
+    max_prob = probs.max(axis=1)
+    raw_argmax = values.argmax(axis=1)
+    # Reject OOS, late_blight, or healthy winner/tie before any leaf-spot grouping.
+    neg_won_or_tied = (raw_argmax == neg_idx) | (
+        (probs[:, neg_idx] == max_prob) & (values[:, neg_idx] == max_raw)
+    )
+    lb_won_or_tied = (raw_argmax == lb_idx) | (
+        (probs[:, lb_idx] == max_prob) & (values[:, lb_idx] == max_raw)
+    )
+    healthy_won_or_tied = (raw_argmax == healthy_idx) | (
+        (probs[:, healthy_idx] == max_prob) & (values[:, healthy_idx] == max_raw)
+    )
+    single_accepted = (~neg_won_or_tied) & (max_prob >= single_tau)
+    spot_leading = np.isin(raw_argmax, group_idx)
+    group_mass = probs[:, list(group_idx)].sum(axis=1)
+    mask = (
+        (~neg_won_or_tied)
+        & (~lb_won_or_tied)
+        & (~healthy_won_or_tied)
+        & (~single_accepted)
+        & spot_leading
+        & (probs[:, neg_idx] < neg_cap)
+        & (probs[:, lb_idx] < lb_cap)
+        & (probs[:, healthy_idx] < healthy_cap)
+        & (group_mass >= group_tau)
+    )
+    return np.asarray(mask, dtype=np.bool_)
+
+
+def evaluate_leaf_spot_grouping(
+    logits: ArrayLike,
+    targets: ArrayLike,
+    temperature: float,
+    *,
+    single_threshold: float,
+    group_threshold: float,
+    classes: Sequence[str] = CLASSES,
+    max_neg_prob: float = 0.25,
+    max_late_blight_prob: float = 0.15,
+    max_healthy_prob: float = 0.35,
+) -> dict[str, Any]:
+    """Report single-class acceptance and grouped leaf-spot capture separately with safety leaks."""
+    values = _centered_logits(logits)
+    labels = _targets(targets, len(values), values.shape[1])
+    group_idx, lb_idx, healthy_idx, neg_idx = _resolve_leaf_spot_indices(
+        classes, values.shape[1]
+    )
+    single_acc = acceptance_mask(
+        values, temperature, single_threshold, negative_class_index=neg_idx
+    )
+    grouped = leaf_spot_group_mask(
+        values,
+        temperature,
+        single_threshold=single_threshold,
+        group_threshold=group_threshold,
+        classes=classes,
+        max_neg_prob=max_neg_prob,
+        max_late_blight_prob=max_late_blight_prob,
+        max_healthy_prob=max_healthy_prob,
+    )
+    pred = values.argmax(axis=1)
+    in_group_true = np.isin(labels, group_idx)
+    grouped_count = int(grouped.sum())
+    grouped_true_spot = int((grouped & in_group_true).sum())
+    per_spot: dict[str, dict[str, int]] = {}
+    for idx in group_idx:
+        cls_mask = labels == idx
+        per_spot[classes[idx]] = {
+            "support": int(cls_mask.sum()),
+            "single_correct": int((cls_mask & single_acc & (pred == idx)).sum()),
+            "single_wrong_in_spot": int(
+                (cls_mask & single_acc & (pred != idx) & np.isin(pred, group_idx)).sum()
+            ),
+            "grouped_captured": int((cls_mask & grouped).sum()),
+            "uncertain_unrecovered": int((cls_mask & (~single_acc) & (~grouped)).sum()),
+        }
+    return {
+        "n": len(labels),
+        "single_threshold": float(single_threshold),
+        "group_threshold": float(group_threshold),
+        "max_neg_prob": float(max_neg_prob),
+        "max_late_blight_prob": float(max_late_blight_prob),
+        "max_healthy_prob": float(max_healthy_prob),
+        "single_accepted_count": int(single_acc.sum()),
+        "grouped_count": grouped_count,
+        "group_precision": (
+            float(grouped_true_spot / grouped_count) if grouped_count > 0 else None
+        ),
+        "per_spot_class": per_spot,
+        "safety_leaks": {
+            "late_blight_grouped": int((grouped & (labels == lb_idx)).sum()),
+            "healthy_grouped": int((grouped & (labels == healthy_idx)).sum()),
+            "not_tomato_leaf_grouped": int((grouped & (labels == neg_idx)).sum()),
+            "other_disease_grouped": int(
+                (
+                    grouped
+                    & (~in_group_true)
+                    & (labels != lb_idx)
+                    & (labels != healthy_idx)
+                    & (labels != neg_idx)
+                ).sum()
+            ),
+        },
+    }

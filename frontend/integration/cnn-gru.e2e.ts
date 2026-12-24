@@ -117,9 +117,9 @@ test('CNN-GRU runtime preserves malformed-image rejection', async ({ app, screen
 
 test('CNN-GRU shows below-threshold tomato leaf suggestion and opens care only on explicit click', async ({ app, browser, screen }) => {
   const manifest = loadCnnGruManifest();
-  const lowLeaf = resolve(
-    fileURLToPath(new URL('../../infra/test/Late_blight/tomato-late-blight-tomato-1556463954.jpg', import.meta.url)),
-  );
+  // The default sample is not redistributed; a fresh clone must point this at its own image.
+  const lowLeaf = resolve(process.env.TOMATO_E2E_LOW_LEAF_IMAGE
+    ?? fileURLToPath(new URL('../../infra/test/Late_blight/tomato-late-blight-tomato-1556463954.jpg', import.meta.url)));
   await app.open('/');
   await screen.getByLabel('Chọn ảnh lá', { exact: true }).setInputFiles(lowLeaf);
   const predPromise = browser.waitForResponse('**/api/v1/predict');

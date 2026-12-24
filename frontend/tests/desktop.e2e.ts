@@ -76,7 +76,7 @@ test('a stalled prediction times out and lets the user retry', { timeout: 45_000
     await screen.getByLabel('Chọn ảnh lá').setInputFiles(`${fixtures}/healthy.png`);
     await screen.getByRole('button', 'Nhận diện', { exact: true }).tap();
     await expect(screen.getByRole('status')).toHaveText('Đang nhận diện ảnh…');
-    await expect(screen.getByRole('alert')).toHaveText('Không thể kết nối dịch vụ nhận diện trên máy. Hãy khởi động lại ứng dụng.', { timeout: 35_000 });
+    await expect(screen.getByRole('alert')).toHaveText('Ứng dụng xử lý quá 30 giây nên đã dừng chờ. Hãy đợi một chút rồi thử lại.', { timeout: 35_000 });
     await expect(screen.getByRole('button', 'Nhận diện', { exact: true })).toBeEnabled();
     await expect(screen.getByRole('region', /^Thông tin chăm sóc: /)).toHaveCount(0);
     await app.screenshot('request-timeout');

@@ -114,3 +114,40 @@ runpy.run_module('desktop', run_name='__main__')
         "session reclaimed: True",
         "interpreter cleanup: True",
     ]
+
+
+def test_gc_reenabled_after_import_failure_and_splash_noop_unfrozen() -> None:
+    script = """
+import builtins
+import ctypes
+import gc
+import runpy
+from desktop.splash import StartupSplash
+
+splash = StartupSplash()
+splash.start()
+assert not splash.active
+splash.close()
+
+original_import = builtins.__import__
+def blocked_import(name, *args, **kwargs):
+    if name == 'torch' or name.startswith('torch.'):
+        raise ImportError('blocked')
+    return original_import(name, *args, **kwargs)
+builtins.__import__ = blocked_import
+ctypes.windll.user32.MessageBoxW = lambda *args: 0
+assert gc.isenabled()
+rc = runpy.run_module('desktop.__main__', run_name='not_main')['main']()
+assert rc == 1
+assert gc.isenabled()
+print('ok')
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", script],
+        cwd=Path(__file__).resolve().parents[2],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=30,
+    )
+    assert result.stdout.strip() == "ok"

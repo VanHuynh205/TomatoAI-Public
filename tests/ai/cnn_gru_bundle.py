@@ -25,6 +25,7 @@ def write_cnn_gru_bundle(
     class_ids: Sequence[str] = CLASSES,
     exploratory_hold: bool | None = None,
     guardrail_passed: bool | None = None,
+    test_time_horizontal_flip: bool = True,
     state: dict[str, torch.Tensor] | None = None,
 ) -> Path:
     target_dir.mkdir(parents=True, exist_ok=True)
@@ -53,7 +54,7 @@ def write_cnn_gru_bundle(
         "size": 288,
         "mean": list(IMAGENET_MEAN),
         "std": list(IMAGENET_STD),
-        "test_time_horizontal_flip": True,
+        "test_time_horizontal_flip": test_time_horizontal_flip,
         "temperature": temperature,
         "threshold": threshold,
         "artifact_kind": artifact_kind,

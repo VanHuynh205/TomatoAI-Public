@@ -2366,13 +2366,12 @@ def test_bg_composite_prob_registration_and_wiring(
             workers=0,
             device_name="cpu",
             classes=FRUIT,
-            bg_composite_prob=True,  # type: ignore[arg-type]
+            bg_composite_prob=True,
         )
 
     seen_probs: list[float] = []
-    orig_cls = _CnnGruTrainTransform
 
-    class _SpyTransform(orig_cls):
+    class _SpyTransform(_CnnGruTrainTransform):
         def __init__(self, *args: Any, **kwargs: Any) -> None:
             seen_probs.append(float(kwargs["bg_composite_prob"]))
             super().__init__(*args, **kwargs)
@@ -2466,7 +2465,7 @@ def test_sampler_domain_shares_validation_and_allocation(tmp_path: Path) -> None
             rows,
             samples=180,
             domain_shares={
-                "field": True,  # type: ignore[dict-item]
+                "field": True,
                 "greenhouse": 0.0,
                 "other": 0.0,
                 "controlled": 0.0,
@@ -3658,7 +3657,7 @@ def test_purge_exported_bundle_propagates_rmtree_oserror(
             return
         raise OSError("Simulated locked export dir")
 
-    monkeypatch.setattr(train_mod.shutil, "rmtree", _failing_rmtree)
+    monkeypatch.setattr("ai.cnn_gru_train.shutil.rmtree", _failing_rmtree)
     with pytest.raises(OSError, match="Simulated locked export dir"):
         train_mod._purge_exported_bundle(tmp_path, model_version="v1")
 
@@ -3848,7 +3847,7 @@ def test_per_class_sampler_and_transfer_order() -> None:
                 caps=base_caps,
                 domain_shares=base_shares,
                 classes=subset_classes,
-                **bad_kwargs,  # type: ignore[arg-type]
+                **bad_kwargs,
             )
 
 
@@ -3967,7 +3966,7 @@ def test_hard_pairs_batch_mean_zero_dilution() -> None:
         {"hard_pairs": ((0, 1),), "hard_pair_reduction": "invalid_mode"},
     ):
         with pytest.raises(ValueError):
-            prior_matched_ce_loss(logits, target, offset, **bad_kw)  # type: ignore[arg-type]
+            prior_matched_ce_loss(logits, target, offset, **bad_kw)
 
 
 def test_bg_composite_prob_by_class_and_desat(tmp_path: Path) -> None:
@@ -4174,7 +4173,7 @@ def test_val_select_eb_metrics_and_guardrail() -> None:
     # Fail-closed bounds: < 0.0, > 1.0, bool, NaN all raise ValueError.
     for bad_thr in (-0.01, 1.01, True, float("nan"), float("inf")):
         with pytest.raises(ValueError, match="Invalid guardrail threshold"):
-            selection_key(m, guardrail_thresholds={"min_eb_nonlab_precision": bad_thr})  # type: ignore[dict-item]
+            selection_key(m, guardrail_thresholds={"min_eb_nonlab_precision": bad_thr})
 
 
 def test_v4_1_run_config_compat_and_resume_guard(tmp_path: Path) -> None:
@@ -4390,6 +4389,69 @@ def test_train_records_save_checkpoint_and_drive_mirror_seconds(tmp_path: Path) 
             val = ep1[key]
             assert isinstance(val, (int, float)) and not isinstance(val, bool)
             assert math.isfinite(val) and val >= 0.0
+
+
+def test_train_cnn_gru_one_view_exports_and_loads_cleanly(tmp_path: Path) -> None:
+    """OshiTomato_v1 1-view contract: train/calib/export with test_time_horizontal_flip=False."""
+    from ai.cnn_gru_inference import CnnGruPredictor, validate_cnn_gru_export
+
+    data_dir = tmp_path / "data"
+    rows: list[dict[str, str]] = []
+    tiny_classes = ("bacterial_spot", "healthy", "not_tomato_leaf")
+    for split in ("train", "val_select", "val_calib"):
+        for ci, cls_name in enumerate(tiny_classes):
+            for idx in range(2):
+                rel = f"imgs/{split}_{cls_name}_{idx}.jpg"
+                p = data_dir / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                Image.new("RGB", (32, 32), color=(40 + ci * 70, 80, 60)).save(p)
+                rows.append(
+                    {
+                        "path": rel,
+                        "class_id": cls_name,
+                        "group": f"{split}:{cls_name}:{idx}",
+                        "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+                        "split": split,
+                        "source": "synth",
+                        "domain": "negative" if cls_name == "not_tomato_leaf" else "field",
+                    }
+                )
+    manifest = tmp_path / "manifest.csv"
+    with manifest.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(
+            f, fieldnames=["path", "class_id", "group", "sha256", "split", "source", "domain"]
+        )
+        w.writeheader()
+        w.writerows(rows)
+
+    out_dir = tmp_path / "out_1v"
+    res = train_cnn_gru(
+        manifest,
+        data_dir,
+        out_dir,
+        architecture="resnet50",
+        use_gru_head=False,
+        hidden_dim=16,
+        proj_dim=32,
+        pretrained_weights=None,
+        size=64,
+        epochs=2,
+        stage1_epochs=1,
+        cooldown_epochs=1,
+        samples=6,
+        batch_size=3,
+        workers=0,
+        classes=tiny_classes,
+        test_time_horizontal_flip=False,
+    )
+    assert res["calibration"] is not None
+    meta = validate_cnn_gru_export(out_dir / "model", class_ids=tiny_classes)
+    assert meta["test_time_horizontal_flip"] is False
+    pred = CnnGruPredictor(out_dir / "model", class_ids=tiny_classes).predict(
+        Image.new("RGB", (64, 64), (100, 120, 80))
+    )
+    assert len(pred.top_k) == 2
+
 
 
 

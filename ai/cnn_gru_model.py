@@ -8,12 +8,11 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any, Self
 
+import numpy as np
 import torch
 import torch.nn.functional as F
 from PIL import Image, ImageOps
 from torch import nn
-from torchvision import models  # type: ignore[import-untyped]
-from torchvision import transforms as T
 
 from ai.contracts import MAX_PIXELS
 
@@ -38,8 +37,14 @@ _META_STAGE_RE = re.compile(
 _TIMM_STAGE_RE = re.compile(
     r"^stages\.(\d+)\.blocks\.(\d+)\.(gamma|conv_dw|norm|mlp\.fc1|mlp\.fc2)(?:\.(weight|bias))?$"
 )
+_HF_DINOV3_STAGE_RE = re.compile(
+    r"^stages\.(\d+)\.layers\.(\d+)\.(gamma|depthwise_conv|layer_norm|pointwise_conv1|pointwise_conv2)(?:\.(weight|bias))?$"
+)
 _META_DOWNSAMPLE_RE = re.compile(r"^downsample_layers\.(\d+)\.(\d+)\.(weight|bias)$")
 _TIMM_DOWNSAMPLE_RE = re.compile(r"^stages\.(\d+)\.downsample\.(\d+)\.(weight|bias)$")
+_HF_DINOV3_DOWNSAMPLE_RE = re.compile(
+    r"^stages\.(\d+)\.downsample_layers\.(\d+)\.(weight|bias)$"
+)
 
 
 class _CnnGruEvalTransform:
@@ -53,13 +58,8 @@ class _CnnGruEvalTransform:
         self.mean = mean
         self.std = std
         self.fill = tuple(round(value * 255) for value in mean)
-        self._to_tensor = T.Compose(
-            [
-                T.PILToTensor(),
-                T.ConvertImageDtype(torch.float32),
-                T.Normalize(mean, std),
-            ]
-        )
+        self._mean_t = torch.tensor(mean, dtype=torch.float32).view(3, 1, 1)
+        self._std_t = torch.tensor(std, dtype=torch.float32).view(3, 1, 1)
 
     def __call__(self, image: Image.Image) -> torch.Tensor:
         if not isinstance(image, Image.Image) or image.width <= 0 or image.height <= 0:
@@ -75,7 +75,12 @@ class _CnnGruEvalTransform:
                     method=Image.Resampling.BICUBIC,
                     color=self.fill,
                 ) as padded:
-                    result: torch.Tensor = self._to_tensor(padded)
+                    # Match torchvision's PILToTensor -> ConvertImageDtype(float32) -> Normalize bit-for-bit.
+                    arr = np.array(padded, dtype=np.uint8, copy=True)
+                    tensor = (
+                        torch.from_numpy(arr).permute(2, 0, 1).to(dtype=torch.float32)
+                    )
+                    result = (tensor / 255.0).sub_(self._mean_t).div_(self._std_t)
             finally:
                 if rgb is not oriented:
                     rgb.close()
@@ -137,7 +142,7 @@ def convert_convnext_to_torchvision(
             raise ValueError("ConvNeXt state_dict must map string keys to tensors")  # noqa: TRY004
         if not bool(torch.isfinite(value).all()):
             raise ValueError(f"Non-finite tensor in ConvNeXt checkpoint: {raw_key}")
-        key = raw_key.removeprefix("module.")
+        key = raw_key.removeprefix("module.").removeprefix("model.")
         tensor = value.detach().clone()
 
         if key.startswith(("features.", "classifier.")):
@@ -158,6 +163,12 @@ def convert_convnext_to_torchvision(
             continue
 
         if (match := _TIMM_DOWNSAMPLE_RE.match(key)) is not None:
+            stage_idx = int(match.group(1))
+            layer_idx, param = match.group(2), match.group(3)
+            converted[f"features.{stage_idx * 2}.{layer_idx}.{param}"] = tensor
+            continue
+
+        if (match := _HF_DINOV3_DOWNSAMPLE_RE.match(key)) is not None:
             stage_idx = int(match.group(1))
             layer_idx, param = match.group(2), match.group(3)
             converted[f"features.{stage_idx * 2}.{layer_idx}.{param}"] = tensor
@@ -211,7 +222,33 @@ def convert_convnext_to_torchvision(
                 ] = tensor
             continue
 
-        if key in {"norm.weight", "norm.bias", "head.norm.weight", "head.norm.bias"}:
+        if (match := _HF_DINOV3_STAGE_RE.match(key)) is not None:
+            stage_s, block_idx, sub, param = match.groups()
+            tv_stage = int(stage_s) * 2 + 1
+            if sub == "gamma":
+                converted[f"features.{tv_stage}.{block_idx}.layer_scale"] = (
+                    tensor.reshape(-1, 1, 1)
+                )
+            else:
+                block_num = {
+                    "depthwise_conv": "0",
+                    "layer_norm": "2",
+                    "pointwise_conv1": "3",
+                    "pointwise_conv2": "5",
+                }[sub]
+                converted[
+                    f"features.{tv_stage}.{block_idx}.block.{block_num}.{param}"
+                ] = tensor
+            continue
+
+        if key in {
+            "norm.weight",
+            "norm.bias",
+            "head.norm.weight",
+            "head.norm.bias",
+            "layer_norm.weight",
+            "layer_norm.bias",
+        }:
             suffix = key.rsplit(".", 1)[1]
             converted[f"classifier.0.{suffix}"] = tensor
             continue
@@ -328,6 +365,7 @@ class _MixStyle(nn.Module):
         *,
         enabled: bool = True,
         cross_domain: bool = False,
+        exclude_domain_ids: Sequence[int] = (),
     ) -> None:
         super().__init__()
         if isinstance(p, bool) or not math.isfinite(p) or not (0.0 <= p <= 1.0):
@@ -336,50 +374,87 @@ class _MixStyle(nn.Module):
             raise ValueError("mixstyle_alpha must be positive and finite")
         if isinstance(eps, bool) or not math.isfinite(eps) or eps <= 0.0:
             raise ValueError("eps must be positive and finite")
+        if any(type(item) is not int for item in exclude_domain_ids):
+            raise ValueError("exclude_domain_ids must contain only integers")
         self.p = float(p)
         self.alpha = float(alpha)
         self.eps = float(eps)
         self.enabled = bool(enabled)
         self.cross_domain = bool(cross_domain)
+        self.exclude_domain_ids: tuple[int, ...] = tuple(sorted(set(exclude_domain_ids)))
 
     def forward(
         self, x: torch.Tensor, domain_ids: torch.Tensor | None = None
     ) -> torch.Tensor:
         if not self.enabled or not self.training or self.p <= 0.0 or x.size(0) < 2:
             return x
+        batch = x.size(0)
+        if domain_ids is None:
+            if self.cross_domain or self.exclude_domain_ids:
+                raise ValueError(
+                    "domain_ids is required when cross_domain=True or exclude_domain_ids is non-empty"
+                )
+        elif domain_ids.ndim != 1 or domain_ids.size(0) != batch:
+            raise ValueError("domain_ids must be a 1D tensor matching batch size")
         if float(torch.rand((), device="cpu").item()) >= self.p:
             return x
         with torch.amp.autocast(x.device.type, enabled=False):
             x_fp32 = x.float()
-            batch = x_fp32.size(0)
+            dom: torch.Tensor | None = (
+                domain_ids.detach().to(device=x_fp32.device)
+                if domain_ids is not None
+                else None
+            )
+
+            eligible = torch.ones(batch, dtype=torch.bool, device=x_fp32.device)
+            if dom is not None and self.exclude_domain_ids:
+                excl = torch.tensor(
+                    self.exclude_domain_ids, device=x_fp32.device, dtype=dom.dtype
+                )
+                eligible = ~torch.isin(dom, excl)
+                if int(eligible.sum().item()) < 2:
+                    return x
+
+            perm = torch.arange(batch, device=x_fp32.device)
+            active = eligible.clone()
+            if self.cross_domain and dom is not None:
+                partner_mask = (
+                    (dom.unsqueeze(1) != dom.unsqueeze(0))
+                    & eligible.unsqueeze(1)
+                    & eligible.unsqueeze(0)
+                )
+                has_partner = partner_mask.any(dim=1)
+                if not bool(has_partner.any()):
+                    return x
+                active = has_partner
+                perm[has_partner] = torch.multinomial(
+                    partner_mask[has_partner].to(dtype=torch.float32), 1
+                ).squeeze(1)
+            elif self.exclude_domain_ids and dom is not None:
+                elig_idx = eligible.nonzero(as_tuple=False).squeeze(1)
+                perm[elig_idx] = elig_idx[
+                    torch.randperm(elig_idx.numel(), device=x_fp32.device)
+                ]
+            else:
+                perm = torch.randperm(batch, device=x_fp32.device)
+
             mu = x_fp32.mean(dim=(-2, -1), keepdim=True)
             var = x_fp32.var(dim=(-2, -1), unbiased=False, keepdim=True)
             sig = (var + self.eps).sqrt()
-            x_normed = (x_fp32 - mu) / sig
+            # Detach before normalization (Zhou et al.) so gradients scale cleanly via sig_mix / sig_det.
             mu_det = mu.detach()
             sig_det = sig.detach()
+            x_normed = (x_fp32 - mu_det) / sig_det
             lmda = torch.distributions.Beta(self.alpha, self.alpha).sample(
                 (batch, 1, 1, 1)
             )
             lmda = lmda.to(device=x_fp32.device, dtype=x_fp32.dtype)
-            if self.cross_domain and domain_ids is not None:
-                if domain_ids.ndim != 1 or domain_ids.size(0) != batch:
-                    raise ValueError(
-                        "domain_ids must be a 1D tensor matching batch size"
-                    )
-                dom = domain_ids.detach().to(device=x_fp32.device)
-                diff_mask = dom.unsqueeze(1) != dom.unsqueeze(0)
-                perm = (
-                    torch.multinomial(diff_mask.to(dtype=torch.float32), 1).squeeze(1)
-                    if bool(diff_mask.any(dim=1).all())
-                    else torch.randperm(batch, device=x_fp32.device)
-                )
-            else:
-                perm = torch.randperm(batch, device=x_fp32.device)
             mu_mix = lmda * mu_det + (1.0 - lmda) * mu_det[perm]
             sig_mix = lmda * sig_det + (1.0 - lmda) * sig_det[perm]
             mixed: torch.Tensor = (x_normed * sig_mix + mu_mix).to(dtype=x.dtype)
-            return mixed
+            if bool(active.all()):
+                return mixed
+            return torch.where(active.view(batch, 1, 1, 1), mixed, x)
 
 
 class SpatialBiGruClassifier(nn.Module):
@@ -399,6 +474,7 @@ class SpatialBiGruClassifier(nn.Module):
         mixstyle_p: float = 0.35,
         mixstyle_alpha: float = 0.1,
         mixstyle_cross_domain: bool = False,
+        mixstyle_exclude_domain_ids: Sequence[int] = (),
     ) -> None:
         super().__init__()
         if architecture not in SUPPORTED_BACKBONES:
@@ -419,7 +495,10 @@ class SpatialBiGruClassifier(nn.Module):
         self.backbone = backbone
         self.mixstyle: _MixStyle | None = (
             _MixStyle(
-                p=mixstyle_p, alpha=mixstyle_alpha, cross_domain=mixstyle_cross_domain
+                p=mixstyle_p,
+                alpha=mixstyle_alpha,
+                cross_domain=mixstyle_cross_domain,
+                exclude_domain_ids=mixstyle_exclude_domain_ids,
             )
             if mixstyle
             else None
@@ -536,11 +615,103 @@ def _load_state_file(path: Path) -> dict[str, torch.Tensor]:
     return raw
 
 
+# Pure-PyTorch ConvNeXt-Tiny matching torchvision.models.convnext_tiny (BSD 3-Clause)
+# so CPU inference avoids importing torchvision.ops -> torch._dynamo -> torch.distributed.
+class _Permute(nn.Module):
+    def __init__(self, dims: list[int]) -> None:
+        super().__init__()
+        self.dims = dims
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return x.permute(self.dims)
+
+
+class _LayerNorm2d(nn.LayerNorm):
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = x.permute(0, 2, 3, 1)
+        x = F.layer_norm(x, self.normalized_shape, self.weight, self.bias, self.eps)
+        return x.permute(0, 3, 1, 2)
+
+
+class _InferenceCNBlock(nn.Module):
+    def __init__(self, dim: int, layer_scale: float = 1e-6) -> None:
+        super().__init__()
+        self.block = nn.Sequential(
+            nn.Conv2d(dim, dim, kernel_size=7, padding=3, groups=dim, bias=True),
+            _Permute([0, 2, 3, 1]),
+            nn.LayerNorm(dim, eps=1e-6),
+            nn.Linear(in_features=dim, out_features=4 * dim, bias=True),
+            nn.GELU(),
+            nn.Linear(in_features=4 * dim, out_features=dim, bias=True),
+            _Permute([0, 3, 1, 2]),
+        )
+        # Single factory call avoids torch._prims_common -> torch._dynamo under meta device.
+        self.layer_scale = nn.Parameter(
+            torch.full((dim, 1, 1), layer_scale, dtype=torch.float32)
+        )
+
+    def forward(self, input: torch.Tensor) -> torch.Tensor:
+        result: torch.Tensor = self.layer_scale * self.block(input)
+        result += input
+        return result
+
+
+class _InferenceConvNeXtTiny(nn.Module):
+    def __init__(self, layer_scale: float = 1e-6) -> None:
+        super().__init__()
+        block_setting: tuple[tuple[int, int | None, int], ...] = (
+            (96, 192, 3),
+            (192, 384, 3),
+            (384, 768, 9),
+            (768, None, 3),
+        )
+        layers: list[nn.Module] = [
+            nn.Sequential(
+                nn.Conv2d(
+                    3,
+                    block_setting[0][0],
+                    kernel_size=4,
+                    stride=4,
+                    padding=0,
+                    bias=True,
+                ),
+                _LayerNorm2d(block_setting[0][0], eps=1e-6),
+            )
+        ]
+        for in_channels, out_channels, num_layers in block_setting:
+            layers.append(
+                nn.Sequential(
+                    *[
+                        _InferenceCNBlock(in_channels, layer_scale)
+                        for _ in range(num_layers)
+                    ]
+                )
+            )
+            if out_channels is not None:
+                layers.append(
+                    nn.Sequential(
+                        _LayerNorm2d(in_channels, eps=1e-6),
+                        nn.Conv2d(in_channels, out_channels, kernel_size=2, stride=2),
+                    )
+                )
+        self.features = nn.Sequential(*layers)
+        self.avgpool: nn.Module = nn.AdaptiveAvgPool2d(1)
+        self.classifier: nn.Module = nn.Sequential(_LayerNorm2d(768, eps=1e-6))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = self.features(x)
+        x = self.avgpool(x)
+        result: torch.Tensor = self.classifier(x)
+        return result
+
+
 def _build_tv_backbone(
     architecture: str,
     pretrained_weights: str | None,
     stochastic_depth_prob: float | None,
 ) -> nn.Module:
+    from torchvision import models  # type: ignore[import-untyped]
+
     kwargs: dict[str, Any] = {}
     if stochastic_depth_prob is not None and architecture.startswith("convnext"):
         kwargs["stochastic_depth_prob"] = stochastic_depth_prob
@@ -586,6 +757,8 @@ def build_cnn_gru_model(
     mixstyle_p: float = 0.35,
     mixstyle_alpha: float = 0.1,
     mixstyle_cross_domain: bool = False,
+    mixstyle_exclude_domain_ids: Sequence[int] = (),
+    inference_only: bool = False,
 ) -> SpatialBiGruClassifier:
     """Build a torchvision CNN + SpatialBiGRU (or GAP ablation) classifier."""
     if architecture not in SUPPORTED_BACKBONES:
@@ -604,11 +777,27 @@ def build_cnn_gru_model(
         raise ValueError("mixstyle must be bool")
     if type(mixstyle_cross_domain) is not bool:
         raise ValueError("mixstyle_cross_domain must be bool")
+    if type(inference_only) is not bool:
+        raise ValueError("inference_only must be bool")
+    if inference_only and (
+        pretrained_weights is not None
+        or convnext_checkpoint is not None
+        or init_checkpoint is not None
+        or mixstyle
+        or stochastic_depth_prob is not None
+    ):
+        raise ValueError(
+            "inference_only cannot be combined with training weights, checkpoints, mixstyle, or stochastic_depth_prob"
+        )
     if mixstyle and not architecture.startswith("convnext"):
         raise ValueError("mixstyle is only supported for ConvNeXt backbones")
 
-    tv_model = _build_tv_backbone(
-        architecture, pretrained_weights, stochastic_depth_prob
+    tv_model: nn.Module = (
+        _InferenceConvNeXtTiny()
+        if inference_only and architecture == "convnext_tiny"
+        else _build_tv_backbone(
+            architecture, pretrained_weights, stochastic_depth_prob
+        )
     )
     if convnext_checkpoint is not None:
         raw_state = _load_state_file(convnext_checkpoint)
@@ -664,6 +853,7 @@ def build_cnn_gru_model(
         mixstyle_p=mixstyle_p,
         mixstyle_alpha=mixstyle_alpha,
         mixstyle_cross_domain=mixstyle_cross_domain,
+        mixstyle_exclude_domain_ids=mixstyle_exclude_domain_ids,
     )
     if convnext_gap_norm_state is not None:
         gap_norm: Any = model.head.gap_norm

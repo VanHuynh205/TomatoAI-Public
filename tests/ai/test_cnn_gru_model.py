@@ -431,3 +431,168 @@ def test_convnext_tiny_384_grid_and_weight_budget() -> None:
     assert logits.shape == (2, 9)
     total_bytes = sum(t.numel() * t.element_size() for t in model.state_dict().values())
     assert total_bytes <= 256_000_000
+
+
+def test_convert_convnext_to_torchvision_maps_dinov3_hf_keys_with_exact_parity(
+    tmp_path: Path,
+) -> None:
+    from transformers import DINOv3ConvNextConfig, DINOv3ConvNextModel
+
+    torch.manual_seed(13)
+    hf_model = DINOv3ConvNextModel(DINOv3ConvNextConfig()).eval()  # type: ignore[no-untyped-call]
+    # Use non-trivial layer_scale (0.5 instead of 1e-6) so every residual block contributes materially.
+    with torch.no_grad():
+        for name, param in hf_model.named_parameters():
+            if name.endswith(".gamma"):
+                param.fill_(0.5)
+    hf_state = hf_model.state_dict()
+    assert len(hf_state) == 180
+
+    converted = convert_convnext_to_torchvision(hf_state)
+    assert len(converted) == 180
+    assert "classifier.0.weight" in converted and "classifier.0.bias" in converted
+    assert "classifier.2.weight" not in converted
+    # Also accept optional "model." wrapper prefix (Transformers 5.x compatibility).
+    prefixed = convert_convnext_to_torchvision({f"model.{k}": v for k, v in hf_state.items()})
+    assert set(prefixed) == set(converted)
+
+    ckpt_path = tmp_path / "dinov3_convnext_tiny.pt"
+    torch.save(hf_state, ckpt_path)
+    gap_model = build_cnn_gru_model(
+        "convnext_tiny", 9, use_gru_head=False, convnext_checkpoint=ckpt_path
+    ).eval()
+
+    probe = torch.randn(1, 3, 224, 224)
+    with torch.inference_mode():
+        hf_pool = hf_model(pixel_values=probe).pooler_output
+        tv_emb = gap_model.encode_image(probe)
+    assert (hf_pool - tv_emb).abs().max().item() < 1e-6
+
+
+def test_mixstyle_excludes_negative_domain_and_detaches_before_norm() -> None:
+    from ai.cnn_gru_model import _MixStyle
+
+    torch.manual_seed(19)
+    ms = _MixStyle(
+        p=1.0, alpha=0.15, cross_domain=True, exclude_domain_ids=(4,)
+    ).train()
+
+    x_pos0 = torch.randn(1, 8, 4, 4)
+    x_pos1 = torch.randn(1, 8, 4, 4) * 1.5 + 0.5
+    x_neg = torch.randn(2, 8, 4, 4) * 50.0 + 100.0
+    x = torch.cat([x_pos0, x_pos1, x_neg], dim=0)
+    dom = torch.tensor([0, 1, 4, 4], dtype=torch.long)
+
+    with torch.no_grad():
+        out = ms(x, domain_ids=dom)
+    # Excluded negative rows stay bit-for-bit identical.
+    assert torch.equal(out[2:], x[2:])
+    # Positive rows mix only with each other, never contaminated by +100 OOS shift.
+    assert out[:2].abs().max().item() < 20.0
+    assert (out[:2] - x[:2]).abs().max().item() > 1e-4
+
+    # Single positive domain + negative must NOT fall back to randperm across OOS.
+    dom_single_pos = torch.tensor([0, 0, 4, 4], dtype=torch.long)
+    with torch.no_grad():
+        out_single = ms(x, domain_ids=dom_single_pos)
+    assert torch.equal(out_single, x)
+
+    # Calling with domain_ids=None when cross_domain or exclude_domain_ids is active must fail deterministically
+    # even at very low p (before random skip).
+    ms_low_p = _MixStyle(p=0.01, alpha=0.15, cross_domain=True, exclude_domain_ids=(4,)).train()
+    for _ in range(5):
+        with pytest.raises(ValueError, match="domain_ids"):
+            ms_low_p(x, domain_ids=None)
+
+    # Detach-before-norm check (Zhou et al.): gradient is pure scaling sig_mix / sig_det.
+    x_grad = torch.tensor(
+        [
+            [[[1.0, 3.0], [5.0, 7.0]]],
+            [[[10.0, 14.0], [18.0, 22.0]]],
+        ],
+        dtype=torch.float32,
+        requires_grad=True,
+    )
+    ms_det = _MixStyle(p=1.0, alpha=0.5, cross_domain=True).train()
+    y = ms_det(x_grad, domain_ids=torch.tensor([0, 1], dtype=torch.long))
+    # Sum over spatial dims of row 0: if mu/sig are detached before norm, d(sum(y[0]))/d(x[0]) is constant > 0.
+    y[0].sum().backward()
+    assert x_grad.grad is not None
+    grad0 = x_grad.grad[0, 0]
+    assert torch.allclose(grad0, grad0[0, 0].expand_as(grad0), atol=1e-6)
+    assert grad0[0, 0].item() > 0.5
+
+    # Wiring through build_cnn_gru_model keeps state_dict parameter-free.
+    model = build_cnn_gru_model(
+        "convnext_tiny",
+        9,
+        mixstyle=True,
+        mixstyle_p=1.0,
+        mixstyle_cross_domain=True,
+        mixstyle_exclude_domain_ids=(4,),
+    )
+    assert model.mixstyle is not None and model.mixstyle.exclude_domain_ids == (4,)
+    ref = build_cnn_gru_model("convnext_tiny", 9, mixstyle=False)
+    assert model.state_dict().keys() == ref.state_dict().keys()
+
+
+def test_inference_only_convnext_tiny_matches_torchvision_bitwise() -> None:
+    import io
+
+    from PIL import Image
+    from torchvision import transforms as T
+
+    from ai.cnn_gru_model import IMAGENET_MEAN, IMAGENET_STD, cnn_gru_eval_transform
+
+    tv_model = build_cnn_gru_model("convnext_tiny", 9, inference_only=False).eval()
+    pure_model = build_cnn_gru_model("convnext_tiny", 9, inference_only=True).eval()
+
+    tv_sd = tv_model.state_dict()
+    pure_sd = pure_model.state_dict()
+    assert list(tv_sd.keys()) == list(pure_sd.keys())
+    for k in tv_sd:
+        assert tv_sd[k].shape == pure_sd[k].shape
+        assert tv_sd[k].dtype == pure_sd[k].dtype
+    pure_model.load_state_dict(tv_sd, strict=True)
+
+    img = Image.new("RGB", (640, 360), (40, 120, 60))
+    exif = img.getexif()
+    exif[274] = 6
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=95, exif=exif.tobytes())
+    buf.seek(0)
+    loaded = Image.open(buf)
+    loaded.load()
+
+    fast_t = cnn_gru_eval_transform(384, IMAGENET_MEAN, IMAGENET_STD)(loaded)
+    from PIL import ImageOps
+
+    with ImageOps.exif_transpose(loaded) as oriented:
+        padded = ImageOps.pad(
+            oriented.convert("RGB"),
+            (384, 384),
+            method=Image.Resampling.BICUBIC,
+            color=tuple(round(v * 255) for v in IMAGENET_MEAN),
+        )
+        ref_t = T.Compose(
+            [
+                T.PILToTensor(),
+                T.ConvertImageDtype(torch.float32),
+                T.Normalize(IMAGENET_MEAN, IMAGENET_STD),
+            ]
+        )(padded)
+    assert torch.equal(fast_t, ref_t)
+
+    x = fast_t.unsqueeze(0)
+    with torch.inference_mode():
+        assert torch.equal(tv_model.extract_features(x), pure_model.extract_features(x))
+        assert torch.equal(tv_model(x), pure_model(x))
+
+    # inference_only rejects training options.
+    for kwargs in (
+        {"pretrained_weights": "DEFAULT"},
+        {"mixstyle": True},
+        {"stochastic_depth_prob": 0.1},
+    ):
+        with pytest.raises(ValueError, match="inference_only"):
+            build_cnn_gru_model("convnext_tiny", 9, inference_only=True, **kwargs)

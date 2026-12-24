@@ -15,6 +15,7 @@ const EXT_MIME: Record<string, string> = {
 };
 
 function errorMessage(error: unknown): string {
+  if (error instanceof DOMException && error.name === 'TimeoutError') return 'Ứng dụng xử lý quá 30 giây nên đã dừng chờ. Hãy đợi một chút rồi thử lại.';
   if (!(error instanceof ApiError)) return 'Không thể kết nối dịch vụ nhận diện trên máy. Hãy khởi động lại ứng dụng.';
   switch (error.code) {
     case 'busy': return 'Ứng dụng đang nhận diện ảnh trước. Chờ một chút rồi bấm Nhận diện để thử lại.';

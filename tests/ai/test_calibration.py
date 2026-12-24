@@ -350,3 +350,86 @@ def test_weighted_coverage_threshold_rejects_underflowing_negative_fraction_weig
             sample_weights=[Fraction(-1, 10**400), Fraction(1, 1)],
         )
 
+
+def test_leaf_spot_group_mask_enforces_oos_late_blight_healthy_and_single_gates() -> None:
+    # CLASSES order:
+    # 0: bacterial_spot, 1: early_blight, 2: late_blight, 3: leaf_mold,
+    # 4: septoria_leaf_spot, 5: spider_mites, 6: yellow_leaf_curl, 7: healthy, 8: not_tomato_leaf
+    probs = np.array(
+        [
+            # Row 0: BS/SLS/EB split (0.35 + 0.25 + 0.20 = 0.80), low LB/NEG -> MUST GROUP
+            [0.35, 0.25, 0.04, 0.02, 0.20, 0.02, 0.02, 0.05, 0.05],
+            # Row 1: Single-class BS already accepted (>= 0.75) -> MUST NOT GROUP
+            [0.80, 0.08, 0.01, 0.01, 0.05, 0.01, 0.01, 0.01, 0.02],
+            # Row 2: High late_blight mass (0.20 >= 0.15) -> MUST NOT HIDE LATE BLIGHT
+            [0.35, 0.22, 0.20, 0.01, 0.15, 0.01, 0.01, 0.02, 0.03],
+            # Row 3: High OOS prob (0.30 >= 0.25) -> MUST BE BLOCKED BY OOS VETO
+            [0.32, 0.20, 0.02, 0.01, 0.12, 0.01, 0.01, 0.01, 0.30],
+            # Row 4: OOS argmax -> MUST BE BLOCKED BY OOS GATE
+            [0.25, 0.15, 0.01, 0.01, 0.15, 0.01, 0.01, 0.01, 0.40],
+            # Row 5: Healthy argmax even though BS+SLS+EB=0.60 -> MUST NOT OVERRIDE HEALTHY
+            [0.22, 0.20, 0.01, 0.01, 0.18, 0.01, 0.01, 0.34, 0.02],
+            # Row 6: Group sum below group_threshold (0.60 < 0.70) -> MUST NOT GROUP
+            [0.25, 0.20, 0.05, 0.10, 0.15, 0.05, 0.05, 0.10, 0.05],
+        ],
+        dtype=np.float64,
+    )
+    logits = np.log(probs)
+    mask = core().leaf_spot_group_mask(
+        logits,
+        1.0,
+        single_threshold=0.75,
+        group_threshold=0.70,
+        max_neg_prob=0.25,
+        max_late_blight_prob=0.15,
+    )
+    assert mask.tolist() == [True, False, False, False, False, False, False]
+
+    summary = core().evaluate_leaf_spot_grouping(
+        logits,
+        [0, 0, 2, 8, 8, 7, 4],
+        1.0,
+        single_threshold=0.75,
+        group_threshold=0.70,
+        max_neg_prob=0.25,
+        max_late_blight_prob=0.15,
+    )
+    assert summary["single_accepted_count"] == 1
+    assert summary["grouped_count"] == 1
+    assert summary["group_precision"] == pytest.approx(1.0)
+    assert summary["safety_leaks"] == {
+        "late_blight_grouped": 0,
+        "healthy_grouped": 0,
+        "not_tomato_leaf_grouped": 0,
+        "other_disease_grouped": 0,
+    }
+    assert summary["per_spot_class"]["bacterial_spot"]["single_correct"] == 1
+    assert summary["per_spot_class"]["bacterial_spot"]["grouped_captured"] == 1
+    assert summary["per_spot_class"]["bacterial_spot"]["support"] == 2
+
+
+def test_leaf_spot_group_mask_vetoes_ties_with_healthy_and_late_blight_and_high_healthy_prob() -> None:
+    probs = np.array(
+        [
+            # Exact tie BS (0.38) == healthy (0.38), spot sum = 0.58 -> MUST VETO
+            [0.38, 0.10, 0.01, 0.01, 0.10, 0.005, 0.005, 0.38, 0.01],
+            # Exact tie BS (0.32) == late_blight (0.32), spot sum = 0.64 -> MUST VETO even with high lb cap
+            [0.32, 0.16, 0.32, 0.005, 0.16, 0.005, 0.01, 0.01, 0.01],
+            # BS leads (0.36) with spot sum = 0.58, but healthy = 0.35 >= max_healthy_prob=0.35 -> MUST VETO
+            [0.36, 0.12, 0.01, 0.01, 0.10, 0.02, 0.01, 0.35, 0.02],
+            # Clean leaf-spot split (BS=0.36, SLS=0.20, EB=0.14, healthy=0.10) -> MUST GROUP
+            [0.36, 0.14, 0.04, 0.04, 0.20, 0.04, 0.04, 0.10, 0.04],
+        ],
+        dtype=np.float64,
+    )
+    mask = core().leaf_spot_group_mask(
+        np.log(probs),
+        1.0,
+        single_threshold=0.75,
+        group_threshold=0.55,
+        max_neg_prob=0.25,
+        max_late_blight_prob=0.50,
+        max_healthy_prob=0.35,
+    )
+    assert mask.tolist() == [False, False, False, True]
+

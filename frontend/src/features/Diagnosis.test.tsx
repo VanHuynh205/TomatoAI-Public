@@ -124,6 +124,18 @@ it('shows busy without automatic retries and allows an explicit retry', async ()
   expect(await screen.findByRole('heading', { name: 'Lá khỏe theo nhãn dữ liệu' })).toBeVisible();
 });
 
+it('tells a timeout apart from a lost connection and allows a retry', async () => {
+  const client = api();
+  client.predict.mockRejectedValueOnce(new DOMException('timeout', 'TimeoutError')).mockRejectedValueOnce(new TypeError('Failed to fetch'));
+  render(<Diagnosis api={client} />);
+  await userEvent.upload(screen.getByLabelText('Chọn ảnh lá'), newFile());
+  await userEvent.click(screen.getByRole('button', { name: 'Nhận diện' }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('quá 30 giây');
+  expect(screen.getByRole('alert')).not.toHaveTextContent('khởi động lại');
+  await userEvent.click(screen.getByRole('button', { name: 'Nhận diện' }));
+  expect(await screen.findByText(/Không thể kết nối dịch vụ/)).toBeVisible();
+});
+
 it.each([[413, 'payload_too_large'], [503, 'model_unavailable'], [500, 'internal_error']] as const)('shows API %i as an error without a card', async (status, code) => {
   const client = api();
   client.predict.mockRejectedValue(new ApiError(status, code, 'server failure'));

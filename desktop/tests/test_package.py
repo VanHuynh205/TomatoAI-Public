@@ -4,6 +4,7 @@ import csv
 import hashlib
 import importlib
 import json
+import re
 import shutil
 import stat
 import subprocess
@@ -669,3 +670,21 @@ def test_cnn_gru_release_rejects_missing_deps_fixture_and_mixed_formats(
 
     with pytest.raises(ValueError, match=error):
         release.build_manifest(release_dir)
+
+
+def test_parallel_hash_rejects_last_file_single_byte_tamper(release_dir: Path) -> None:
+    release = importlib.import_module("desktop.release")
+    internal = release_dir / "_internal/notices"
+    # Exceed the parallel hashing threshold to exercise ThreadPoolExecutor.
+    for index in range(24):
+        (internal / f"EXTRA-{index:02d}.txt").write_text(f"notice {index}")
+    manifest = seal(release_dir)
+    last_name = max(manifest["files"])
+    last_path = release_dir / last_name
+    raw = bytearray(last_path.read_bytes())
+    raw[-1] ^= 0x01
+    last_path.write_bytes(bytes(raw))
+    with pytest.raises(
+        ValueError, match=f"manifest hash mismatch: {re.escape(last_name)}"
+    ):
+        release.validate_release(release_dir)
