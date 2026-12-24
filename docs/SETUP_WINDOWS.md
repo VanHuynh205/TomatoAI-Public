@@ -5,7 +5,7 @@
 ## Thay đổi setup so với bản `v0.1.0`
 
 - **Đường dẫn bundle mặc định mới:** `ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/` (thay cho `ai/artifacts/cnn-bigru-20261118-g2-convnext_tiny_axial_bigru/`).
-- **Tệp tải trọng số mới:** `TomatoDesktop-G2-v4-model.zip` tại [Release `v0.3.0-g2-leaf-v4-care-v1.1`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.3.0-g2-leaf-v4-care-v1.1).
+- **Tệp tải trọng số mới:** `TomatoDesktop-G2-v4-model.zip` tại [Release `v0.3.1-g2-leaf-v4-care-v1.1`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.3.1-g2-leaf-v4-care-v1.1).
 - **Nhãn hiển thị trên giao diện:** `G2 · 30/11/2026` (ảnh đầu vào `384 px`, ngưỡng `0.7506`, nhiệt độ `1.4411`).
 - Các yêu cầu nền tảng (`uv`, CPython `3.12.14` x64, Node.js `26+`, WebView2 Evergreen, `desktop/requirements-runtime-cpu.lock`) **giữ nguyên như trước**.
 
@@ -18,7 +18,7 @@ git clone https://github.com/VanHuynh205/TomatoAI-Public.git
 Set-Location TomatoAI-Public
 ```
 
-Tải `TomatoDesktop-G2-v4-model.zip` cùng `SHA256SUMS.txt` từ [Release `v0.3.0-g2-leaf-v4-care-v1.1`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.3.0-g2-leaf-v4-care-v1.1). Kiểm tra checksum bằng `Get-FileHash .\TomatoDesktop-G2-v4-model.zip -Algorithm SHA256`, sau đó giải nén ZIP vào **gốc repo** để đặt đủ ba tệp trong thư mục sau:
+Tải `TomatoDesktop-G2-v4-model.zip` cùng `SHA256SUMS.txt` từ [Release `v0.3.1-g2-leaf-v4-care-v1.1`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.3.1-g2-leaf-v4-care-v1.1). Kiểm tra checksum bằng `Get-FileHash .\TomatoDesktop-G2-v4-model.zip -Algorithm SHA256`, sau đó giải nén ZIP vào **gốc repo** để đặt đủ ba tệp trong thư mục sau:
 
 ```text
 ai/artifacts/g2-leaf-v4-20261130-g2_v4_b_fresh384/
@@ -45,7 +45,7 @@ Nếu báo thiếu bundle, kiểm tra đường dẫn `ai/artifacts/g2-leaf-v4-2
 
 ## Chạy app có sẵn
 
-1. Tải `TomatoDesktop-Windows-x64-g2-v4.zip` và `SHA256SUMS.txt` từ [Release `v0.3.0-g2-leaf-v4-care-v1.1`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.3.0-g2-leaf-v4-care-v1.1).
+1. Tải `TomatoDesktop-Windows-x64-g2-v4.zip` và `SHA256SUMS.txt` từ [Release `v0.3.1-g2-leaf-v4-care-v1.1`](https://github.com/VanHuynh205/TomatoAI-Public/releases/tag/v0.3.1-g2-leaf-v4-care-v1.1).
 2. Chạy `Get-FileHash .\TomatoDesktop-Windows-x64-g2-v4.zip -Algorithm SHA256`. Chuỗi băm phải trùng dòng mang cùng tên ZIP trong `SHA256SUMS.txt`.
 3. Giải nén toàn bộ ZIP và mở `TomatoDesktop\TomatoDesktop.exe`. Giữ `_internal/` và `release-manifest.json` cùng thư mục với EXE.
 4. Chọn ảnh JPEG, PNG, WebP hoặc BMP rồi bấm **Nhận diện**. Ứng dụng hiển thị nhãn mô hình `G2 · 30/11/2026` (`G2_v4_B_fresh384`, `384 px`) và tri thức `care-v1.1`. Kết quả dưới ngưỡng hiển thị gợi ý cần đối chiếu (chỉ mở thẻ chăm sóc khi người dùng chủ động bấm).
